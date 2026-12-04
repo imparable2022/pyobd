@@ -23,3 +23,7 @@ Freeze Frame rows include values and units during keyboard navigation
 Readiness monitors and cylinder results are spoken on two keyboard tabs
     Start Demo    Readiness
     Read Readiness And Misfire
+
+Live Data reads changing values and keeps focus through selection and favorite
+    Start Demo    Live Data
+    Read Live Sensor And Controls

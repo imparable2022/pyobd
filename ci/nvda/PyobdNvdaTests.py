@@ -18,7 +18,7 @@ FIXTURE = OUT / "fixture.json"
 def configure_case(page):
     global OUT, FIXTURE
     folders = {"Diagnostics": "diagnostics", "Freeze Frame": "freeze-frame",
-               "Readiness": "readiness"}
+               "Readiness": "readiness", "Live Data": "live-data"}
     OUT = EVIDENCE / folders[page]
     OUT.mkdir(parents=True, exist_ok=True)
     FIXTURE = OUT / "fixture.json"
@@ -54,7 +54,7 @@ def demo(page):
                 model.refresh_diagnostics()
             elif page == "Freeze Frame":
                 model.refresh_freeze_frame()
-            else:
+            elif page == "Readiness":
                 model.refresh_readiness()
             state["requested"] = True
             return
@@ -68,12 +68,18 @@ def demo(page):
             keys = ("pid", "name", "value", "unit")
             if len(data) < 5:
                 return
-        else:
+        elif page == "Readiness":
             monitors = model.readinessResults[:2]
             cylinders = model.misfireResults[:2]
             if len(monitors) != 2 or (state["monitors_written"] and len(cylinders) != 2):
                 return
-        if page == "Readiness":
+        if page == "Live Data":
+            live = model.liveData
+            rpm = next((row for row in live if row["pid"] == "010C"), None)
+            if not live or not rpm or rpm["value"] in ("", "---") or rpm["unit"] != "rpm":
+                return
+            rows = {"first": live[0], "rpm": rpm}
+        elif page == "Readiness":
             rows = {"monitors": monitors, "cylinders": cylinders}
         else:
             rows = [{key: str(row[key]) for key in keys} for row in data]
@@ -283,6 +289,73 @@ def read_readiness_and_misfire():
     spoken = press("return to first cylinder result", "upArrow")
     assert match_cylinder(spoken, first), f"Wrong cylinder or result: {first}: {spoken}"
     record("verified monitors, states, cylinders and results", **rows)
+
+
+def pid_in_speech(utterance, pid):
+    code = r"\s*".join(map(re.escape, pid.casefold()))
+    return bool(re.search(r"\bpid\s+" + code + r"\b", normalized(utterance)))
+
+
+def read_live_sensor_and_controls():
+    rows = json.loads(FIXTURE.read_text(encoding="utf-8"))
+    sensor = rows["rpm"]
+    assert sensor["pid"] == "010C" and sensor["unit"] == "rpm", sensor
+
+    def is_sensor(utterance):
+        return normalized(sensor["name"]) in normalized(utterance) and pid_in_speech(utterance, sensor["pid"])
+
+    reach_by_tab("first live reading", lambda speech: pid_in_speech(speech, rows["first"]["pid"]))
+    # Walk the real, unfiltered list so the favorite actually changes row order.
+    speech = press("read starting sensor", "NVDA+tab")
+    for _ in range(24):
+        if is_sensor(speech):
+            break
+        speech = press("next live sensor", "downArrow")
+    else:
+        raise AssertionError("Could not reach the engine RPM sensor")
+
+    values = set()
+    # Demo cycles through every supported PID before showing the next RPM sample.
+    deadline = time.monotonic() + 35
+    while time.monotonic() < deadline:
+        speech = press("report engine RPM and unit without moving focus", "NVDA+tab")
+        assert is_sensor(speech), f"Sensor focus changed while telemetry updated: {speech}"
+        raw = str(speech).casefold()
+        value = re.search(r"\bvalue\s*:?\s*(\d+(?:\s*(?:[.,]|point|dot)\s*\d+)?)\s+revolutions per minute\b", raw)
+        assert value, f"Engine RPM value and unit not spoken: {speech}"
+        values.add(normalized(value.group(1)))
+        if len(values) >= 2:
+            break
+    assert len(values) >= 2, f"Did not hear two distinct live readings: {values}"
+
+    def require_control(action, checked):
+        speech = press(f"report {action} state", "NVDA+tab")
+        words = normalized(speech)
+        assert is_sensor(speech) and f"{action} {normalized(sensor['name'])}" in words, speech
+        assert "check box" in words or "checkbox" in words, speech
+        off = bool(re.search(r"\b(not checked|unchecked)\b", words))
+        on = not off and bool(re.search(r"\bchecked\b", words))
+        assert on if checked else off, speech
+
+    press("focus the RPM selection", "rightArrow")
+    require_control("select", False)
+    press("select Engine RPM", "space")
+    require_control("select", True)
+    press("focus the RPM favorite", "rightArrow")
+    require_control("favorite", False)
+    press("favorite Engine RPM and reorder the list", "space")
+    require_control("favorite", True)
+    press("remove RPM favorite", "space")
+    require_control("favorite", False)
+    press("return to RPM selection", "leftArrow")
+    require_control("select", True)
+    press("deselect Engine RPM", "space")
+    require_control("select", False)
+    press("return to the RPM reading", "leftArrow")
+    assert is_sensor(press("reading focus restored", "NVDA+tab"))
+    press("leave the live list", "tab")
+    assert not is_sensor(press("confirm Tab left the sensor row", "NVDA+tab"))
+    record("verified live reading, selection, favorite, stable focus and Tab exit", values=sorted(values))
 
 
 def stop_demo():
