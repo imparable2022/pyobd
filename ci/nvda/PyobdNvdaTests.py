@@ -128,7 +128,9 @@ def start_demo():
     if not foreground_is_demo():
         _getLib("WindowsLib").taskSwitchToItemMatching(targetWindowNamePattern=title)
     assert foreground_is_demo(), "pyOBD demo did not receive foreground focus"
-    assert "pyobd" in normalized(press("foreground window", "NVDA+t")), "NVDA did not report pyOBD"
+    spoken = normalized(press("foreground window", "NVDA+t"))
+    # NVDA separates the app's mixed-case name when announcing the title.
+    assert re.search(r"\bpy\s*obd\s+v\s+\d", spoken), f"NVDA did not report pyOBD: {spoken}"
 
 
 def read_two_diagnostic_rows():
