@@ -875,6 +875,37 @@ class AppModel(QObject):
             "sampleCount": len(values),
         }
 
+    @Slot(str, int, result="QVariantList")
+    def graph_sample_rows(self, pid, window_seconds):
+        samples = list(self._history.get(pid, ()))
+        if samples and window_seconds > 0:
+            end = samples[-1][0]
+            start = end - window_seconds
+            samples = [sample for sample in samples if sample[0] >= start]
+        if not samples:
+            return []
+
+        end = samples[-1][0]
+        reading = self._readings.get(pid, {})
+        unit = str(reading.get("unit", ""))
+
+        def display(value):
+            return "{:.2f}".format(float(value)).rstrip("0").rstrip(".")
+
+        rows = []
+        for timestamp, value in samples:
+            seconds_ago = max(0.0, end - timestamp)
+            age = (
+                "{:.1f}".format(seconds_ago).rstrip("0").rstrip(".")
+                if seconds_ago < 10 else "{:.0f}".format(seconds_ago)
+            )
+            rows.append({
+                "age": age,
+                "value": display(value),
+                "unit": unit,
+            })
+        return rows
+
     @Property(str, notify=stateChanged)
     def graphViewMode(self):
         return self._graph_view_mode
