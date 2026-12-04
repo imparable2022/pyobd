@@ -50,7 +50,11 @@ def demo(page):
         if not model.connected:
             return
         if not state["requested"]:
-            model.select_page("Diagnostics" if page == "Code Lookup" else page)
+            if page == "Live Data":
+                # Keep the original startup page until NVDA enters Live Data.
+                (OUT / "demo-ready").touch()
+            else:
+                model.select_page("Diagnostics" if page == "Code Lookup" else page)
             if page == "Diagnostics":
                 model.refresh_diagnostics()
             elif page == "Freeze Frame":
@@ -158,6 +162,8 @@ def start_demo(page="Diagnostics"):
     configure_case(page)
     records.clear()
     FIXTURE.unlink(missing_ok=True)
+    ready = OUT / "demo-ready" if page == "Live Data" else FIXTURE
+    ready.unlink(missing_ok=True)
     app_log = (OUT / "app.log").open("w", encoding="utf-8")
     process = subprocess.Popen([sys.executable, __file__, page], cwd=ROOT, stdout=app_log,
                                stderr=subprocess.STDOUT,
@@ -165,11 +171,11 @@ def start_demo(page="Diagnostics"):
     deadline = time.monotonic() + 45
     while time.monotonic() < deadline:
         assert process.poll() is None, "pyOBD demo exited; see app.log"
-        if FIXTURE.is_file():
+        if ready.is_file():
             break
         time.sleep(0.25)
     else:
-        raise AssertionError("Demo did not produce the expected rows; see app.log")
+        raise AssertionError("Demo did not initialize the expected fixture; see app.log")
     title = re.compile(r"^pyOBD v", re.IGNORECASE)
     def foreground_is_demo():
         handle = win32gui.GetForegroundWindow()
@@ -186,6 +192,12 @@ def start_demo(page="Diagnostics"):
         spoken = normalized(press("foreground window", "NVDA+t"))
         if foreground_is_demo() and re.search(r"\bpy\s*obd\s+v\s+\d", spoken):
             return
+        if page == "Live Data" and foreground_is_demo() and not switched:
+            # Windows sees pyOBD while NVDA still sees the previous window.
+            press("refresh the actual foreground activation", "alt+tab")
+            if not foreground_is_demo():
+                windows.taskSwitchToItemMatching(targetWindowNamePattern=title)
+            switched = True
         time.sleep(0.25)
     raise AssertionError(f"NVDA and Windows never agreed on pyOBD as the active window: {spoken}")
 
@@ -309,6 +321,14 @@ def pid_in_speech(utterance, pid):
 
 
 def read_live_sensor_and_controls():
+    reach_by_tab("Live Data navigation button", lambda s: bool(
+        re.search(r"\blive data\s+button\b", normalized(s))
+    ), maximum=30)
+    press("open Live Data from the sidebar using the keyboard", "space")
+    deadline = time.monotonic() + 40
+    while not FIXTURE.is_file() and time.monotonic() < deadline:
+        time.sleep(0.2)
+    assert FIXTURE.is_file(), "Navigating to Live Data did not produce demo readings"
     rows = json.loads(FIXTURE.read_text(encoding="utf-8"))
     sensor = rows["rpm"]
     assert sensor["pid"] == "010C" and sensor["unit"] == "rpm", sensor
