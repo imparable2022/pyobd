@@ -18,7 +18,7 @@ ScrollView {
             Layout.fillWidth: true
             Layout.margins: 24
             Button { text: root.editing ? "Done" : "Edit Overview"; onClicked: root.editing = !root.editing }
-            Button { text: "Add widget"; visible: root.editing; onClicked: addDialog.open() }
+            Button { id: addOverviewWidgetButton; text: "Add widget"; visible: root.editing; onClicked: addDialog.open() }
             Button { text: "Restore default"; visible: root.editing; onClicked: appModel.restore_overview() }
             CheckBox {
                 visible: root.editing && appModel.vin !== "----"
@@ -163,22 +163,36 @@ ScrollView {
         Item { Layout.preferredHeight: 24 }
     }
 
-    Dialog {
+    AccessibleDialog {
         id: addDialog
+        opener: addOverviewWidgetButton
+        initialFocusItem: addWidgetList
         anchors.centerIn: Overlay.overlay
         width: 520
         height: 560
         modal: true
         title: "Add Overview widget"
         standardButtons: Dialog.Close
-        ListView {
+        AccessibleListView {
+            id: addWidgetList
+            accessibleName: "Available Overview widgets"
             anchors.fill: parent
             clip: true
             model: appModel.widgetCatalog
-            delegate: ItemDelegate {
+            onActiveFocusChanged: {
+                if (activeFocus && count) {
+                    currentIndex = Math.max(0, currentIndex)
+                    Qt.callLater(function() {
+                        if (currentItem) currentItem.forceActiveFocus(Qt.TabFocusReason)
+                    })
+                }
+            }
+            delegate: AccessibleListItem {
                 required property var modelData
                 width: ListView.view.width
+                focus: ListView.isCurrentItem
                 text: modelData.name + "  ·  " + modelData.pid
+                accessibleName: modelData.name + (modelData.pid ? ", " + modelData.pid : "")
                 onClicked: { appModel.add_overview_widget(modelData.pid); addDialog.close() }
             }
         }

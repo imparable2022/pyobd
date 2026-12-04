@@ -73,7 +73,7 @@ ColumnLayout {
             RowLayout {
                 visible: root.editing
                 Layout.fillWidth: true
-                Button { text: "Add gauge"; onClicked: addDialog.open() }
+                Button { id: addGaugeButton; text: "Add gauge"; onClicked: addDialog.open() }
                 Button { id: clearDashboardButton; text: "Clear all"; enabled: appModel.dashboardWidgets.length > 0; onClicked: clearDashboardDialog.open() }
                 Button { text: "Import"; onClicked: importDialog.open() }
                 Button { text: "Export"; onClicked: exportDialog.open() }
@@ -521,23 +521,37 @@ ColumnLayout {
         }
     }
 
-    Dialog {
+    AccessibleDialog {
         id: addDialog
+        opener: addGaugeButton
+        initialFocusItem: addGaugeList
         anchors.centerIn: Overlay.overlay
         width: 520
         height: 560
         modal: true
         title: "Add dashboard gauge"
         standardButtons: Dialog.Close
-        ListView {
+        AccessibleListView {
+            id: addGaugeList
+            accessibleName: "Available dashboard gauges"
             anchors.fill: parent
             model: appModel.dashboardCatalog
+            onActiveFocusChanged: {
+                if (activeFocus && count) {
+                    currentIndex = Math.max(0, currentIndex)
+                    Qt.callLater(function() {
+                        if (currentItem) currentItem.forceActiveFocus(Qt.TabFocusReason)
+                    })
+                }
+            }
             clip: true
             ScrollBar.vertical: ScrollBar { policy: ScrollBar.AlwaysOn }
-            delegate: ItemDelegate {
+            delegate: AccessibleListItem {
                 required property var modelData
                 width: ListView.view.width
+                focus: ListView.isCurrentItem
                 text: modelData.name + "  ·  " + modelData.pid
+                accessibleName: modelData.name + ", PID " + modelData.pid
                 onClicked: { appModel.add_dashboard_widget(modelData.pid); addDialog.close() }
             }
         }

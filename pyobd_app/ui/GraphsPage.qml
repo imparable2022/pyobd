@@ -82,7 +82,8 @@ ColumnLayout {
                 + ". " + summary.sampleCount + (summary.sampleCount === 1 ? " sample." : " samples.")
     }
 
-    function openSamples(pid) {
+    function openSamples(pid, opener) {
+        samplesDialog.opener = opener
         samplePid = pid
         sampleRows = appModel.graph_sample_rows(pid, windowSeconds)
         samplesDialog.open()
@@ -653,7 +654,7 @@ ColumnLayout {
                         Layout.preferredWidth: 120
                         enabled: dataRow.summary.sampleCount > 0
                         Accessible.name: "Ver muestras de " + (dataRow.summary.name || root.pidName(dataRow.pid))
-                        onClicked: root.openSamples(dataRow.pid)
+                        onClicked: root.openSamples(dataRow.pid, this)
                     }
                 }
             }
@@ -671,9 +672,10 @@ ColumnLayout {
         }
     }
 
-    Dialog {
+    AccessibleDialog {
         id: samplesDialog
         objectName: "graphSamplesDialog"
+        initialFocusItem: sampleList
         anchors.centerIn: Overlay.overlay
         width: 560
         height: 520
