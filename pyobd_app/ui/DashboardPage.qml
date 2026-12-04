@@ -55,7 +55,8 @@ ColumnLayout {
             spacing: 6
             RowLayout {
                 Layout.fillWidth: true
-                ComboBox {
+                AccessibleComboBox {
+                    accessibleName: "Dashboard"
                     Layout.preferredWidth: 210
                     model: appModel.dashboardNames
                     currentIndex: Math.max(0, appModel.dashboardNames.indexOf(appModel.currentDashboard))
@@ -375,7 +376,7 @@ ColumnLayout {
         modal: true
         standardButtons: Dialog.Save | Dialog.Cancel
         onAccepted: appModel.create_dashboard(newDashboardName.text)
-        TextField { id: newDashboardName; width: 360; placeholderText: "Dashboard name" }
+        AccessibleTextField { id: newDashboardName; accessibleName: "Dashboard name"; width: 360; placeholderText: "Dashboard name" }
     }
 
     AccessibleDialog {
@@ -388,7 +389,7 @@ ColumnLayout {
         modal: true
         standardButtons: Dialog.Save | Dialog.Cancel
         onAccepted: appModel.rename_dashboard(renameDashboardName.text)
-        TextField { id: renameDashboardName; width: 360 }
+        AccessibleTextField { id: renameDashboardName; accessibleName: "Dashboard name"; width: 360 }
     }
 
     AccessibleDialog {
@@ -451,32 +452,32 @@ ColumnLayout {
             columnSpacing: 12
 
             Label { text: "Main PID" }
-            ComboBox { id: mainPidChoice; Layout.fillWidth: true; model: appModel.dashboardCatalog; textRole: "name"; valueRole: "pid" }
+            AccessibleComboBox { id: mainPidChoice; accessibleName: "Main PID"; Layout.fillWidth: true; model: appModel.dashboardCatalog; textRole: "name"; valueRole: "pid" }
             Label { text: "Widget name" }
-            TextField { id: titleField; Layout.fillWidth: true }
+            AccessibleTextField { id: titleField; accessibleName: "Widget name"; Layout.fillWidth: true }
             Label { text: "Display" }
-            ComboBox { id: displayChoice; Layout.fillWidth: true; model: ["digital", "dial", "combined"] }
+            AccessibleComboBox { id: displayChoice; accessibleName: "Display"; Layout.fillWidth: true; model: ["digital", "dial", "combined"] }
             Label { text: "Center PID"; visible: displayChoice.currentText === "combined" }
             ColumnLayout {
                 visible: displayChoice.currentText === "combined"
                 Layout.fillWidth: true
                 CheckBox { id: sameCenterPid; text: "Same as main PID" }
-                ComboBox { id: centerPidChoice; enabled: !sameCenterPid.checked; Layout.fillWidth: true; model: appModel.dashboardCatalog; textRole: "name"; valueRole: "pid" }
+                AccessibleComboBox { id: centerPidChoice; accessibleName: "Center PID"; enabled: !sameCenterPid.checked; Layout.fillWidth: true; model: appModel.dashboardCatalog; textRole: "name"; valueRole: "pid" }
             }
             Label { text: "Shape" }
-            ComboBox { id: shapeChoice; Layout.fillWidth: true; model: ["rounded", "circle", "rectangle"] }
+            AccessibleComboBox { id: shapeChoice; accessibleName: "Shape"; Layout.fillWidth: true; model: ["rounded", "circle", "rectangle"] }
             Label { text: "Colour" }
-            ComboBox { id: colourChoice; Layout.fillWidth: true; model: ["blue", "green", "orange", "red", "purple", "cyan"] }
+            AccessibleComboBox { id: colourChoice; accessibleName: "Colour"; Layout.fillWidth: true; model: ["blue", "green", "orange", "red", "purple", "cyan"] }
             Label { text: "Width" }
-            SpinBox { id: widthSpin; Layout.fillWidth: true; from: displayChoice.currentText === "digital" ? 120 : 240; to: 800; editable: true }
+            AccessibleSpinBox { id: widthSpin; accessibleName: "Width"; Layout.fillWidth: true; from: displayChoice.currentText === "digital" ? 120 : 240; to: 800; editable: true }
             Label { text: "Height" }
-            SpinBox { id: heightSpin; Layout.fillWidth: true; from: displayChoice.currentText === "digital" ? 100 : 240; to: 600; editable: true }
+            AccessibleSpinBox { id: heightSpin; accessibleName: "Height"; Layout.fillWidth: true; from: displayChoice.currentText === "digital" ? 100 : 240; to: 600; editable: true }
             Label { text: "Dial minimum"; visible: displayChoice.currentText !== "digital" }
-            TextField { id: minimumField; visible: displayChoice.currentText !== "digital"; Layout.fillWidth: true }
+            AccessibleTextField { id: minimumField; accessibleName: "Dial minimum"; visible: displayChoice.currentText !== "digital"; Layout.fillWidth: true }
             Label { text: "Dial maximum"; visible: displayChoice.currentText !== "digital" }
-            TextField { id: maximumField; visible: displayChoice.currentText !== "digital"; Layout.fillWidth: true }
+            AccessibleTextField { id: maximumField; accessibleName: "Dial maximum"; visible: displayChoice.currentText !== "digital"; Layout.fillWidth: true }
             Label { text: "Dial divisions"; visible: displayChoice.currentText !== "digital" }
-            SpinBox { id: divisionsSpin; visible: displayChoice.currentText !== "digital"; Layout.fillWidth: true; from: 2; to: 20; editable: true }
+            AccessibleSpinBox { id: divisionsSpin; accessibleName: "Dial divisions"; visible: displayChoice.currentText !== "digital"; Layout.fillWidth: true; from: 2; to: 20; editable: true }
 
             RowLayout {
                 Layout.columnSpan: 2

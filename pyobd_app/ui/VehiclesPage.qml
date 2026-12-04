@@ -79,21 +79,22 @@ RowLayout {
                     columnSpacing: 14
                     rowSpacing: 10
                     Label { text: "VIN" }
-                    TextField { id: vinField; Layout.fillWidth: true; maximumLength: 17; enabled: root.profileId.length > 0 }
+                    AccessibleTextField { id: vinField; accessibleName: "VIN"; Layout.fillWidth: true; maximumLength: 17; enabled: root.profileId.length > 0 }
                     Label { text: "Nickname" }
-                    TextField { id: nicknameField; Layout.fillWidth: true; enabled: root.profileId.length > 0 }
+                    AccessibleTextField { id: nicknameField; accessibleName: "Nickname"; Layout.fillWidth: true; enabled: root.profileId.length > 0 }
                     Label { text: "Year" }
-                    TextField { id: yearField; Layout.fillWidth: true; maximumLength: 4; inputMethodHints: Qt.ImhDigitsOnly; enabled: root.profileId.length > 0 }
+                    AccessibleTextField { id: yearField; accessibleName: "Year"; Layout.fillWidth: true; maximumLength: 4; inputMethodHints: Qt.ImhDigitsOnly; enabled: root.profileId.length > 0 }
                     Label { text: "Make" }
-                    TextField { id: makeField; Layout.fillWidth: true; enabled: root.profileId.length > 0 }
+                    AccessibleTextField { id: makeField; accessibleName: "Make"; Layout.fillWidth: true; enabled: root.profileId.length > 0 }
                     Label { text: "Model" }
-                    TextField { id: modelField; Layout.fillWidth: true; enabled: root.profileId.length > 0 }
+                    AccessibleTextField { id: modelField; accessibleName: "Model"; Layout.fillWidth: true; enabled: root.profileId.length > 0 }
                 }
                 Label { text: "Notes" }
-                TextArea { id: notesField; Layout.fillWidth: true; Layout.preferredHeight: 130; wrapMode: TextEdit.Wrap; enabled: root.profileId.length > 0 }
+                AccessibleTextArea { id: notesField; accessibleName: "Notes"; Layout.fillWidth: true; Layout.preferredHeight: 130; wrapMode: TextEdit.Wrap; enabled: root.profileId.length > 0 }
                 Label { text: "Default dashboard" }
-                ComboBox {
+                AccessibleComboBox {
                     id: defaultDashboard
+                    accessibleName: "Default dashboard"
                     Layout.fillWidth: true
                     enabled: root.profileId.length > 0
                     model: ["No default"].concat(appModel.dashboardNames)

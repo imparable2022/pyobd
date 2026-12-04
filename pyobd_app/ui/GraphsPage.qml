@@ -186,8 +186,9 @@ ColumnLayout {
             RowLayout {
                 Layout.fillWidth: true
                 Label { text: "Add live graph"; font.bold: true; color: "#172033" }
-                ComboBox {
+                AccessibleComboBox {
                     id: pidSelector
+                    accessibleName: "Sensor to graph"
                     Layout.preferredWidth: 320
                     model: appModel.dashboardCatalog
                     textRole: "name"
@@ -211,8 +212,9 @@ ColumnLayout {
             RowLayout {
                 Layout.fillWidth: true
                 Label { text: "Preset"; color: "#64748b" }
-                ComboBox {
+                AccessibleComboBox {
                     id: presetChoice
+                    accessibleName: "Graph preset"
                     Layout.preferredWidth: 220
                     model: ["Select preset"].concat(appModel.graphPresetNames)
                     onActivated: if (currentIndex > 0) appModel.select_graph_preset(currentText)
@@ -229,8 +231,9 @@ ColumnLayout {
                 Button { text: "Delete"; enabled: appModel.currentGraphPreset.length > 0; onClicked: deletePresetDialog.open() }
                 Item { Layout.fillWidth: true }
                 Label { text: "Time range"; color: "#64748b" }
-                ComboBox {
+                AccessibleComboBox {
                     id: timeWindow
+                    accessibleName: "Time range"
                     textRole: "label"
                     valueRole: "seconds"
                     model: [{label: "Auto", seconds: 0}, {label: "15 s", seconds: 15},
@@ -241,8 +244,9 @@ ColumnLayout {
             RowLayout {
                 Layout.fillWidth: true
                 Label { text: "Vista"; color: "#64748b" }
-                ComboBox {
+                AccessibleComboBox {
                     id: viewChoice
+                    accessibleName: "Vista"
                     objectName: "graphViewChoice"
                     Layout.preferredWidth: 200
                     textRole: "label"
@@ -253,7 +257,6 @@ ColumnLayout {
                         {label: "Ambos", value: "both"}
                     ]
                     currentIndex: Math.max(0, ["graphs", "table", "both"].indexOf(root.viewMode))
-                    Accessible.name: "Vista"
                     onActivated: appModel.set_graph_view_mode(currentValue)
                 }
                 Item { Layout.fillWidth: true }
@@ -772,7 +775,7 @@ ColumnLayout {
         standardButtons: Dialog.Cancel | Dialog.Save
         onOpened: savePresetName.text = ""
         onAccepted: appModel.save_graph_preset(savePresetName.text)
-        TextField { id: savePresetName; width: 320; placeholderText: "Preset name" }
+        AccessibleTextField { id: savePresetName; accessibleName: "Preset name"; width: 320; placeholderText: "Preset name" }
     }
     Dialog {
         id: renamePresetDialog
@@ -781,7 +784,7 @@ ColumnLayout {
         modal: true
         standardButtons: Dialog.Cancel | Dialog.Save
         onAccepted: appModel.rename_graph_preset(presetName.text)
-        TextField { id: presetName; width: 320; placeholderText: "Preset name" }
+        AccessibleTextField { id: presetName; accessibleName: "Preset name"; width: 320; placeholderText: "Preset name" }
     }
     Dialog {
         id: deletePresetDialog
