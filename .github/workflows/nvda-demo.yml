@@ -5,6 +5,7 @@ on:
     paths:
       - 'pyobd_app/**'
       - 'ci/nvda/**'
+      - 'tests/**'
       - '.github/workflows/nvda-demo.yml'
   workflow_dispatch:
 
