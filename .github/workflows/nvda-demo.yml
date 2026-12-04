@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        journey: [regressions, live-data, code-lookup]
+        journey: [regressions, live-data, code-lookup, recording-dialog]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -63,7 +63,7 @@ jobs:
           New-Item -ItemType Directory -Force reader-evidence | Out-Null
           Copy-Item ci/nvda/PyobdNvdaTests.py,ci/nvda/pyobdNvda.robot -Destination nvda/tests/system/robot/
           $selection = if ($env:PYOBD_JOURNEY -eq 'regressions') {
-            @('--include', 'pyobd', '--exclude', 'live-data', '--exclude', 'code-lookup')
+            @('--include', 'pyobd', '--exclude', 'live-data', '--exclude', 'code-lookup', '--exclude', 'recording-dialog')
           } else {
             @('--include', $env:PYOBD_JOURNEY)
           }

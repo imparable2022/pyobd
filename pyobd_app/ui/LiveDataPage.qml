@@ -53,7 +53,9 @@ ColumnLayout {
             Label { text: appModel.selectedLiveCount + " selected"; color: "#64748b" }
             Button { text: "Clear"; enabled: appModel.selectedLiveCount > 0 && !appModel.recordingActive; onClicked: appModel.clear_live_selection() }
             Button {
+                id: recordButton
                 text: appModel.recordingActive ? "Stop recording" : "Record selected"
+                Accessible.name: text
                 enabled: appModel.recordingActive || appModel.selectedLiveCount > 0
                 highlighted: appModel.recordingActive
                 onClicked: appModel.recordingActive ? appModel.stop_recording() : recordingDialog.open()
@@ -275,12 +277,28 @@ ColumnLayout {
         width: 440
         modal: true
         title: "New live-data recording"
+        focus: true
+        onOpened: {
+            for (const action of [Dialog.Save, Dialog.Cancel]) {
+                const button = standardButton(action)
+                if (button) button.Accessible.name = button.text
+            }
+            recordingName.forceActiveFocus(Qt.TabFocusReason)
+        }
+        onClosed: if (recordButton.visible && recordButton.enabled) recordButton.forceActiveFocus(Qt.TabFocusReason)
         standardButtons: Dialog.Save | Dialog.Cancel
         onAccepted: appModel.start_recording(recordingName.text)
         ColumnLayout {
             anchors.fill: parent
-            Label { text: "Recording name"; font.bold: true }
-            TextField { id: recordingName; Layout.fillWidth: true; text: "Live Data Session"; selectByMouse: true }
+            Label { id: recordingNameLabel; text: "Recording name"; font.bold: true; Accessible.ignored: true }
+            TextField {
+                id: recordingName
+                Layout.fillWidth: true
+                text: "Live Data Session"
+                selectByMouse: true
+                Accessible.name: recordingNameLabel.text
+                Accessible.description: recordingDialog.title
+            }
             Label { text: appModel.selectedLiveCount + " PID(s) will be recorded to CSV"; color: "#64748b" }
         }
     }

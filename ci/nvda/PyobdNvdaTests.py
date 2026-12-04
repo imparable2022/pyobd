@@ -19,7 +19,7 @@ def configure_case(page):
     global OUT, FIXTURE
     folders = {"Diagnostics": "diagnostics", "Freeze Frame": "freeze-frame",
                "Readiness": "readiness", "Live Data": "live-data",
-               "Code Lookup": "code-lookup"}
+               "Code Lookup": "code-lookup", "Recording Dialog": "recording-dialog"}
     OUT = EVIDENCE / folders[page]
     OUT.mkdir(parents=True, exist_ok=True)
     FIXTURE = OUT / "fixture.json"
@@ -50,7 +50,7 @@ def demo(page):
         if not model.connected:
             return
         if not state["requested"]:
-            if page == "Live Data":
+            if page in ("Live Data", "Recording Dialog"):
                 # Keep the original startup page until NVDA enters Live Data.
                 (OUT / "demo-ready").touch()
             else:
@@ -82,7 +82,7 @@ def demo(page):
             rows = model.lookup_diagnostic_codes("P030")[:2]
             if len(rows) != 2:
                 return
-        elif page == "Live Data":
+        elif page in ("Live Data", "Recording Dialog"):
             live = model.liveData
             rpm = next((row for row in live if row["pid"] == "010C"), None)
             if not live or not rpm or rpm["value"] in ("", "---") or rpm["unit"] != "rpm":
@@ -162,7 +162,7 @@ def start_demo(page="Diagnostics"):
     configure_case(page)
     records.clear()
     FIXTURE.unlink(missing_ok=True)
-    ready = OUT / "demo-ready" if page == "Live Data" else FIXTURE
+    ready = OUT / "demo-ready" if page in ("Live Data", "Recording Dialog") else FIXTURE
     ready.unlink(missing_ok=True)
     app_log = (OUT / "app.log").open("w", encoding="utf-8")
     process = subprocess.Popen([sys.executable, __file__, page], cwd=ROOT, stdout=app_log,
@@ -192,7 +192,7 @@ def start_demo(page="Diagnostics"):
         spoken = normalized(press("foreground window", "NVDA+t"))
         if foreground_is_demo() and re.search(r"\bpy\s*obd\s+v\s+\d", spoken):
             return
-        if page == "Live Data" and foreground_is_demo() and not switched:
+        if page in ("Live Data", "Recording Dialog") and foreground_is_demo() and not switched:
             # Windows sees pyOBD while NVDA still sees the previous window.
             press("refresh the actual foreground activation", "alt+tab")
             if not foreground_is_demo():
@@ -320,7 +320,7 @@ def pid_in_speech(utterance, pid):
     return bool(re.search(r"\bpid\s+" + code + r"\b", normalized(utterance)))
 
 
-def read_live_sensor_and_controls():
+def _reach_live_reading():
     reach_by_tab("Live Data navigation button", lambda s: bool(
         re.search(r"\blive data\s+button\b", normalized(s))
     ), maximum=30)
@@ -332,9 +332,6 @@ def read_live_sensor_and_controls():
     rows = json.loads(FIXTURE.read_text(encoding="utf-8"))
     sensor = rows["rpm"]
     assert sensor["pid"] == "010C" and sensor["unit"] == "rpm", sensor
-
-    def is_sensor(utterance):
-        return normalized(sensor["name"]) in normalized(utterance) and pid_in_speech(utterance, sensor["pid"])
 
     initial = press("report the initial Live Data focus", "NVDA+tab")
     if "search by sensor name or pid" not in normalized(initial):
@@ -358,6 +355,16 @@ def read_live_sensor_and_controls():
         initial = press("confirm real search focus after Windows reactivation", "NVDA+tab")
     assert "search by sensor name or pid" in normalized(initial), initial
     reach_by_tab("first live reading", lambda speech: pid_in_speech(speech, rows["first"]["pid"]))
+    return rows
+
+
+def read_live_sensor_and_controls():
+    rows = _reach_live_reading()
+    sensor = rows["rpm"]
+
+    def is_sensor(utterance):
+        return normalized(sensor["name"]) in normalized(utterance) and pid_in_speech(utterance, sensor["pid"])
+
     # Walk the real, unfiltered list so the favorite actually changes row order.
     speech = press("read starting sensor", "NVDA+tab")
     for _ in range(24):
@@ -442,6 +449,34 @@ def verify_code_lookup_dialog():
     returned = press("verify focus returned to Code lookup", "NVDA+tab")
     assert opener(returned), returned
     record("verified search, result navigation and restored focus", rows=rows)
+
+
+def verify_recording_dialog():
+    first = _reach_live_reading()["first"]
+    press("focus the first sensor selection", "rightArrow")
+    selected = press("select one demo sensor", "space")
+    focused = press("confirm sensor is selected", "NVDA+tab")
+    assert "select" in normalized(focused) and pid_in_speech(focused, first["pid"]), (selected, focused)
+    assert re.search(r"\bchecked\b", normalized(focused)) and not re.search(
+        r"\b(not checked|unchecked)\b", normalized(focused)
+    ), focused
+
+    def button(label):
+        return lambda speech: bool(re.search(r"\b" + label + r"\s+button\b", normalized(speech)))
+
+    opener = button("record selected")
+    reach_by_tab("Record selected button", opener, key="shift+tab", maximum=15)
+    for key in ("escape", "space"):
+        opened = press("open the recording dialog", "space")
+        name = press("read the recording name field", "NVDA+tab")
+        assert "new live data recording" in normalized(opened + " " + name), (opened, name)
+        assert "recording name" in normalized(name), name
+        if key == "space":
+            reach_by_tab("Cancel button in recording dialog", button("cancel"), maximum=5)
+        press("cancel the recording without saving", key)
+        returned = press("verify focus returned to Record selected", "NVDA+tab")
+        assert opener(returned), returned
+    record("verified recording title, field, Escape, Cancel and focus restoration")
 
 
 def stop_demo():

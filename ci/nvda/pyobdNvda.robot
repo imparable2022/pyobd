@@ -33,3 +33,8 @@ Code lookup announces its title, results and restored focus
     [Tags]    code-lookup
     Start Demo    Code Lookup
     Verify Code Lookup Dialog
+
+Recording dialog names its field and restores focus after cancellation
+    [Tags]    recording-dialog
+    Start Demo    Recording Dialog
+    Verify Recording Dialog
