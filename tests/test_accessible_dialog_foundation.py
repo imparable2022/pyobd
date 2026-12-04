@@ -16,8 +16,11 @@ class AccessibleDialogFoundationTests(unittest.TestCase):
         self.assertIn("property Item initialFocusItem", qml)
         self.assertIn("property int initialStandardButton", qml)
         self.assertIn("forceActiveFocus(Qt.TabFocusReason)", qml)
-        self.assertIn("onOpened: Qt.callLater", qml)
-        self.assertIn("onClosed: Qt.callLater", qml)
+        self.assertIn("Connections {", qml)
+        self.assertIn("function onOpened()", qml)
+        self.assertIn("function onClosed()", qml)
+        self.assertIn("root.focusInitialControl()", qml)
+        self.assertIn("root.restoreOpenerFocus()", qml)
 
     def test_dashboard_simple_dialogs_use_shared_focus_contract(self):
         qml = self.read("DashboardPage.qml")
