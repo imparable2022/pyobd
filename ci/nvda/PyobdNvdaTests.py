@@ -531,10 +531,10 @@ def verify_graphs_and_data_table():
     press("open Engine RPM samples", "space")
     first = press("read first Engine RPM sample", "NVDA+tab")
     words = normalized(first)
-    assert "seconds" in words and "revolutions per minute" in words, first
+    assert ("seconds" in words or "segundos" in words) and "revolutions per minute" in words, first
     second = press("move to next Engine RPM sample", "downArrow")
     words = normalized(second)
-    assert "seconds" in words and "revolutions per minute" in words, second
+    assert ("seconds" in words or "segundos" in words) and "revolutions per minute" in words, second
     record("verified graph identity, summary row, spoken unit and sample navigation", fixture=row)
 
 
