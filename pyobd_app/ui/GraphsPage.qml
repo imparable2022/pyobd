@@ -191,7 +191,8 @@ ColumnLayout {
                 height: visible ? 420 : 0
                 radius: 16
                 color: "white"
-                border.color: "#dce3ec"
+                border.color: combinedCanvas.activeFocus ? "#1858a8" : "#dce3ec"
+                border.width: combinedCanvas.activeFocus ? 2 : 1
                 ColumnLayout {
                     anchors.fill: parent
                     anchors.margins: 16
@@ -212,6 +213,17 @@ ColumnLayout {
                     }
                     Canvas {
                         id: combinedCanvas
+                        objectName: "combinedGraphCanvas"
+                        activeFocusOnTab: true
+                        Accessible.role: Accessible.Chart
+                        Accessible.name: {
+                            const names = []
+                            for (const pid of root.graphPids)
+                                names.push(root.pidName(pid))
+                            return "Combined: " + names.join(", ")
+                        }
+                        Accessible.focusable: true
+                        Accessible.focused: activeFocus
                         property var seriesCache: Object.create(null)
                         Layout.fillWidth: true
                         Layout.fillHeight: true
@@ -294,7 +306,8 @@ ColumnLayout {
                     height: visible ? 320 : 0
                     radius: 16
                     color: "white"
-                    border.color: "#dce3ec"
+                    border.color: graphCanvas.activeFocus ? "#1858a8" : "#dce3ec"
+                    border.width: graphCanvas.activeFocus ? 2 : 1
 
                     ColumnLayout {
                         anchors.fill: parent
@@ -320,6 +333,12 @@ ColumnLayout {
 
                             Canvas {
                                 id: graphCanvas
+                                objectName: "liveGraphCanvas"
+                                activeFocusOnTab: true
+                                Accessible.role: Accessible.Chart
+                                Accessible.name: root.pidName(graphCard.pid)
+                                Accessible.focusable: true
+                                Accessible.focused: activeFocus
                                 property bool hasSamples: false
                                 property bool samplesDirty: true
                                 property var samples: []
