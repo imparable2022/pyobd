@@ -17,9 +17,9 @@ FIXTURE = OUT / "fixture.json"
 
 def configure_case(page):
     global OUT, FIXTURE
-    if page not in ("Diagnostics", "Freeze Frame"):
-        raise ValueError(page)
-    OUT = EVIDENCE / ("freeze-frame" if page == "Freeze Frame" else "diagnostics")
+    folders = {"Diagnostics": "diagnostics", "Freeze Frame": "freeze-frame",
+               "Readiness": "readiness"}
+    OUT = EVIDENCE / folders[page]
     OUT.mkdir(parents=True, exist_ok=True)
     FIXTURE = OUT / "fixture.json"
 
@@ -43,7 +43,7 @@ def demo(page):
         return 2
 
     timer = QTimer()
-    state = {"requested": False}
+    state = {"requested": False, "monitors_written": False}
 
     def populate_fixture():
         if not model.connected:
@@ -52,8 +52,10 @@ def demo(page):
             model.select_page(page)
             if page == "Diagnostics":
                 model.refresh_diagnostics()
-            else:
+            elif page == "Freeze Frame":
                 model.refresh_freeze_frame()
+            else:
+                model.refresh_readiness()
             state["requested"] = True
             return
         if page == "Diagnostics":
@@ -61,16 +63,30 @@ def demo(page):
             keys = ("code", "description", "category")
             if len(data) < 2:
                 return
-        else:
+        elif page == "Freeze Frame":
             data = model.freezeFrameResults[:5]
             keys = ("pid", "name", "value", "unit")
             if len(data) < 5:
                 return
-        rows = [{key: str(row[key]) for key in keys} for row in data]
+        else:
+            monitors = model.readinessResults[:2]
+            cylinders = model.misfireResults[:2]
+            if len(monitors) != 2 or (state["monitors_written"] and len(cylinders) != 2):
+                return
+        if page == "Readiness":
+            rows = {"monitors": monitors, "cylinders": cylinders}
+        else:
+            rows = [{key: str(row[key]) for key in keys} for row in data]
         temp = FIXTURE.with_suffix(".tmp")
         temp.write_text(json.dumps(rows), encoding="utf-8")
-        temp.replace(FIXTURE)
-        timer.stop()
+        try:
+            temp.replace(FIXTURE)
+        except PermissionError:
+            return  # Windows can briefly hold the old snapshot open for reading.
+        if page == "Readiness":
+            state["monitors_written"] = True
+        if page != "Readiness" or len(cylinders) == 2:
+            timer.stop()
 
     # Preparation only. The actual traversal is driven exclusively by NVDA.
     model.connect_vehicle("Demo", "", "", "AUTO", "1", "5", "NORMAL", "METRIC")
@@ -209,6 +225,64 @@ def read_freeze_frame_rows():
     previous = press("return to engine load", "upArrow")
     assert captures_freeze_row(previous, rows[-2]), previous
     record("verified temperature and engine load", rows=rows[-2:])
+
+
+def phrase_heard(speech, name, state):
+    # Match an entire name followed by its state: "Ready" must not
+    # accidentally match "Not ready", and cylinder numbers must not drift.
+    expected = normalized(f"{name} {state}")
+    return f" {expected} " in f" {normalized(speech)} "
+
+
+def reach_by_tab(stage, matches, key="tab", maximum=28):
+    for _ in range(maximum):
+        speech = press(stage, key)
+        if matches(speech):
+            return
+        if matches(press(stage + " report focus", "NVDA+tab")):
+            return
+    raise AssertionError(f"Could not reach {stage} with the keyboard")
+
+
+def read_readiness_and_misfire():
+    rows = json.loads(FIXTURE.read_text(encoding="utf-8"))
+    first, second = rows["monitors"]
+    match_monitor = lambda utterance, row: phrase_heard(utterance, row["name"], row["status"])
+    reach_by_tab("first readiness monitor", lambda utterance: match_monitor(utterance, first))
+    spoken = press("next readiness monitor", "rightArrow")
+    assert match_monitor(spoken, second), f"Wrong readiness monitor or state: {second}: {spoken}"
+    spoken = press("return to first readiness monitor", "leftArrow")
+    assert match_monitor(spoken, first), f"Wrong readiness monitor or state: {first}: {spoken}"
+
+    for _ in range(6):
+        speech = press("back to result tabs", "shift+tab")
+        spoken = normalized(speech + " " + press("report result tab", "NVDA+tab"))
+        if re.search(r"\bmisfire results\b.*\btab\b", spoken):
+            break
+        if re.search(r"\breadiness\b.*\btab\b", spoken):
+            moved = normalized(press("move to Misfire Results", "rightArrow")
+                               + " " + press("report Misfire Results", "NVDA+tab"))
+            assert re.search(r"\bmisfire results\b.*\btab\b", moved), moved
+            break
+    else:
+        raise AssertionError("Could not reach the result tabs from the monitor grid")
+    press("activate Misfire Results", "space")
+    deadline = time.monotonic() + 15
+    while time.monotonic() < deadline:
+        rows = json.loads(FIXTURE.read_text(encoding="utf-8"))
+        if len(rows["cylinders"]) == 2:
+            break
+        time.sleep(0.15)
+    else:
+        raise AssertionError("Keyboard activation did not load the demo cylinder results")
+    first, second = rows["cylinders"]
+    match_cylinder = lambda utterance, row: phrase_heard(utterance, f"Cylinder {row['cylinder']}", row["result"])
+    reach_by_tab("first cylinder result", lambda utterance: match_cylinder(utterance, first), maximum=10)
+    spoken = press("next cylinder result", "downArrow")
+    assert match_cylinder(spoken, second), f"Wrong cylinder or result: {second}: {spoken}"
+    spoken = press("return to first cylinder result", "upArrow")
+    assert match_cylinder(spoken, first), f"Wrong cylinder or result: {first}: {spoken}"
+    record("verified monitors, states, cylinders and results", **rows)
 
 
 def stop_demo():

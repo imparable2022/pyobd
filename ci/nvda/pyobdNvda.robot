@@ -19,3 +19,7 @@ Diagnostic rows are spoken during keyboard navigation
 Freeze Frame rows include values and units during keyboard navigation
     Start Demo    Freeze Frame
     Read Freeze Frame Rows
+
+Readiness monitors and cylinder results are spoken on two keyboard tabs
+    Start Demo    Readiness
+    Read Readiness And Misfire
