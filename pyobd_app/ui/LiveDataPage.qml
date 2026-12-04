@@ -103,6 +103,13 @@ ColumnLayout {
             if (!count) return
             currentIndex = Math.max(0, Math.min(index, count - 1))
             if (currentItem) currentItem.focusReading()
+            revealCurrent()
+        }
+
+        function revealCurrent() {
+            if (!activeFocus || currentIndex < 0) return
+            forceLayout()
+            positionViewAtIndex(currentIndex, ListView.Contain)
         }
         ScrollBar.vertical: ScrollBar {
             policy: ScrollBar.AlwaysOn
@@ -169,15 +176,23 @@ ColumnLayout {
                     focusPolicy: Qt.ClickFocus
                     Accessible.role: Accessible.CheckBox
                     Accessible.name: "Favorite " + row.sensorLabel
+                    checkable: true
+                    checked: row.favorite
                     Accessible.checkable: true
-                    Accessible.checked: row.favorite
+                    Accessible.checked: checked
                     Accessible.focused: activeFocus
-                    Accessible.onToggleAction: appModel.toggle_favorite(row.pid)
+                    Accessible.onToggleAction: toggleFavorite()
+                    function toggleFavorite() {
+                        appModel.toggle_favorite(row.pid)
+                        // The focused row can move to or from the favorites section.
+                        // Wait for ListView's move before scrolling its new index into view.
+                        Qt.callLater(liveList.revealCurrent)
+                    }
                     Keys.onLeftPressed: selection.enabled
                         ? selection.forceActiveFocus(Qt.TabFocusReason) : row.focusReading()
                     text: row.favorite ? "★" : "☆"
                     flat: true
-                    onClicked: appModel.toggle_favorite(row.pid)
+                    onClicked: toggleFavorite()
                 }
                 Label {
                     Accessible.ignored: true

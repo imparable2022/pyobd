@@ -333,6 +333,7 @@ def read_live_sensor_and_controls():
         words = normalized(speech)
         assert is_sensor(speech) and f"{action} {normalized(sensor['name'])}" in words, speech
         assert "check box" in words or "checkbox" in words, speech
+        assert "off screen" not in words, f"Focused sensor control is off screen: {speech}"
         off = bool(re.search(r"\b(not checked|unchecked)\b", words))
         on = not off and bool(re.search(r"\bchecked\b", words))
         assert on if checked else off, speech
