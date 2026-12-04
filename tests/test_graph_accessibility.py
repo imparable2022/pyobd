@@ -56,6 +56,13 @@ class GraphAccessibilityTests(unittest.TestCase):
         self.assertIn('"maximum": display(max(values))', self.model)
         self.assertIn('self._preferences["graph_view_mode"] = mode', self.model)
 
+    def test_each_data_row_offers_accessible_sample_inspection(self):
+        self.assertIn('text: "Ver muestras"', self.qml)
+        self.assertIn('objectName: "graphSamplesDialog"', self.qml)
+        self.assertIn('objectName: "graphSampleList"', self.qml)
+        self.assertIn('Accessible.name: "Hace " + modelData.age + " segundos"', self.qml)
+        self.assertIn("def graph_sample_rows(self, pid, window_seconds):", self.model)
+
     def test_graph_focus_is_visually_indicated(self):
         self.assertIn('border.color: combinedCanvas.activeFocus ? "#1858a8" : "#dce3ec"', self.qml)
         self.assertIn('border.color: graphCanvas.activeFocus ? "#1858a8" : "#dce3ec"', self.qml)
