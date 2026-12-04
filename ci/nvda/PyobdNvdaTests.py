@@ -170,12 +170,19 @@ def start_demo(page="Diagnostics"):
         handle = win32gui.GetForegroundWindow()
         _, pid = win32process.GetWindowThreadProcessId(handle)
         return pid == process.pid and bool(title.search(win32gui.GetWindowText(handle)))
-    if not foreground_is_demo():
-        _getLib("WindowsLib").taskSwitchToItemMatching(targetWindowNamePattern=title)
-    assert foreground_is_demo(), "pyOBD demo did not receive foreground focus"
-    spoken = normalized(press("foreground window", "NVDA+t"))
-    # NVDA separates the app's mixed-case name when announcing the title.
-    assert re.search(r"\bpy\s*obd\s+v\s+\d", spoken), f"NVDA did not report pyOBD: {spoken}"
+    windows = _getLib("WindowsLib")
+    switched = False
+    deadline = time.monotonic() + 12
+    spoken = ""
+    while time.monotonic() < deadline:
+        if not foreground_is_demo() and not switched:
+            windows.taskSwitchToItemMatching(targetWindowNamePattern=title)
+            switched = True
+        spoken = normalized(press("foreground window", "NVDA+t"))
+        if foreground_is_demo() and re.search(r"\bpy\s*obd\s+v\s+\d", spoken):
+            return
+        time.sleep(0.25)
+    raise AssertionError(f"NVDA and Windows never agreed on pyOBD as the active window: {spoken}")
 
 
 def read_two_diagnostic_rows():

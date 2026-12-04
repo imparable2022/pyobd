@@ -25,5 +25,6 @@ Readiness monitors and cylinder results are spoken on two keyboard tabs
     Read Readiness And Misfire
 
 Live Data reads changing values and keeps focus through selection and favorite
+    [Tags]    live-data
     Start Demo    Live Data
     Read Live Sensor And Controls

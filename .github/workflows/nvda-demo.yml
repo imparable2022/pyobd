@@ -17,8 +17,13 @@ concurrency:
 
 jobs:
   nvda:
+    name: NVDA Windows (${{ matrix.journey }})
     runs-on: windows-2025
     timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        journey: [regressions, live-data]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -53,17 +58,19 @@ jobs:
         env:
           PYOBD_ROOT: ${{ github.workspace }}
           PYOBD_EVIDENCE: ${{ github.workspace }}/reader-evidence
+          PYOBD_JOURNEY: ${{ matrix.journey }}
         run: |
           New-Item -ItemType Directory -Force reader-evidence | Out-Null
           Copy-Item ci/nvda/PyobdNvdaTests.py,ci/nvda/pyobdNvda.robot -Destination nvda/tests/system/robot/
+          $selection = if ($env:PYOBD_JOURNEY -eq 'live-data') { @('--include', 'live-data') } else { @('--exclude', 'live-data') }
           Push-Location nvda
           try {
-            python -m robot --argumentfile tests/system/robotArgs.robot --variable whichNVDA:installed --include pyobd --outputdir ../reader-evidence tests/system/robot/pyobdNvda.robot
+            python -m robot --argumentfile tests/system/robotArgs.robot --variable whichNVDA:installed @selection --outputdir ../reader-evidence tests/system/robot/pyobdNvda.robot
             if ($LASTEXITCODE) { exit $LASTEXITCODE }
           } finally { Pop-Location }
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: pyobd-nvda-evidence
+          name: pyobd-nvda-evidence-${{ matrix.journey }}
           path: reader-evidence/
           retention-days: 7
