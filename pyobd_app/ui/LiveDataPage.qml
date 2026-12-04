@@ -271,13 +271,14 @@ ColumnLayout {
         }
     }
 
-    Dialog {
+    AccessibleDialog {
         id: recordingDialog
+        opener: recordButton
+        initialFocusItem: recordingName
         anchors.centerIn: Overlay.overlay
         width: 440
         modal: true
         title: "New live-data recording"
-        focus: true
         onOpened: {
             for (const action of [Dialog.Save, Dialog.Cancel]) {
                 const button = standardButton(action)
@@ -285,19 +286,19 @@ ColumnLayout {
             }
             recordingName.forceActiveFocus(Qt.TabFocusReason)
         }
-        onClosed: if (recordButton.visible && recordButton.enabled) recordButton.forceActiveFocus(Qt.TabFocusReason)
         standardButtons: Dialog.Save | Dialog.Cancel
         onAccepted: appModel.start_recording(recordingName.text)
         ColumnLayout {
             anchors.fill: parent
             Label { id: recordingNameLabel; text: "Recording name"; font.bold: true; Accessible.ignored: true }
-            TextField {
+            AccessibleTextField {
                 id: recordingName
+                accessibleName: recordingNameLabel.text
+                accessibleDescription: recordingDialog.title
                 Layout.fillWidth: true
                 text: "Live Data Session"
                 selectByMouse: true
-                Accessible.name: recordingNameLabel.text
-                Accessible.description: recordingDialog.title
+
             }
             Label { text: appModel.selectedLiveCount + " PID(s) will be recorded to CSV"; color: "#64748b" }
         }

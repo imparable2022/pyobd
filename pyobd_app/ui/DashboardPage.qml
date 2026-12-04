@@ -24,7 +24,8 @@ ColumnLayout {
         return 0
     }
 
-    function openProperties(card) {
+    function openProperties(card, opener) {
+        propertiesDialog.opener = opener
         selectedWidgetId = card.widgetId
         mainPidChoice.currentIndex = catalogIndex(card.pid)
         centerPidChoice.currentIndex = catalogIndex(card.centerPid || card.pid)
@@ -199,7 +200,7 @@ ColumnLayout {
                                 Layout.preferredWidth: 52
                                 ToolTip.visible: hovered
                                 ToolTip.text: "Gauge properties"
-                                onClicked: root.openProperties(card)
+                                onClicked: root.openProperties(card, this)
                             }
                             ToolButton {
                                 visible: root.editing
@@ -439,8 +440,9 @@ ColumnLayout {
         Label { text: "Remove every gauge from “" + appModel.currentDashboard + "”?" }
     }
 
-    Dialog {
+    AccessibleDialog {
         id: propertiesDialog
+        initialFocusItem: mainPidChoice
         property bool cancelled: false
         property bool saved: false
 

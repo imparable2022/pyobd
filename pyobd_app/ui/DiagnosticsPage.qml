@@ -23,7 +23,7 @@ ColumnLayout {
             Accessible.name: text
             onClicked: lookupDialog.open()
         }
-        Button { text: "Clear codes"; enabled: appModel.connected; onClicked: clearDialog.open() }
+        Button { id: clearCodesButton; text: "Clear codes"; enabled: appModel.connected; onClicked: clearDialog.open() }
         Item { Layout.fillWidth: true }
         Label { text: appModel.diagnosticCodes.length + " codes"; color: "#64748b" }
     }
@@ -103,8 +103,10 @@ ColumnLayout {
             }
         }
     }
-    Dialog {
+    AccessibleDialog {
         id: clearDialog
+        opener: clearCodesButton
+        initialStandardButton: Dialog.Cancel
         anchors.centerIn: Overlay.overlay
         title: "Clear diagnostic codes?"
         modal: true
@@ -112,17 +114,17 @@ ColumnLayout {
         onAccepted: appModel.clear_diagnostics()
         Label { text: "This also resets readiness monitors and may remove freeze-frame data."; wrapMode: Text.Wrap; width: 420 }
     }
-    Dialog {
+    AccessibleDialog {
         id: lookupDialog
+        opener: lookupButton
+        initialFocusItem: lookupSearch
         property var results: []
         anchors.centerIn: Overlay.overlay
         width: Math.min(760, Overlay.overlay.width - 48)
         height: Math.min(620, Overlay.overlay.height - 48)
         title: "Diagnostic trouble code lookup"
         modal: true
-        focus: true
         standardButtons: Dialog.Close
-        onClosed: if (lookupButton.visible) lookupButton.forceActiveFocus(Qt.TabFocusReason)
         onOpened: {
             lookupSearch.text = ""
             results = appModel.lookup_diagnostic_codes("")
@@ -130,12 +132,12 @@ ColumnLayout {
         }
         ColumnLayout {
             anchors.fill: parent
-            TextField {
+            AccessibleTextField {
                 id: lookupSearch
+                accessibleName: "Search code or description"
                 Layout.fillWidth: true
                 placeholderText: "Search code or description"
-                Accessible.name: placeholderText
-                Accessible.description: lookupDialog.title
+                accessibleDescription: lookupDialog.title
                 onTextChanged: {
                     lookupDialog.results = appModel.lookup_diagnostic_codes(text)
                     lookupList.currentIndex = lookupDialog.results.length ? 0 : -1

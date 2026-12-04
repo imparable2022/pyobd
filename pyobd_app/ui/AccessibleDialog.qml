@@ -33,6 +33,9 @@ Dialog {
             opener.forceActiveFocus(Qt.TabFocusReason)
     }
 
-    onOpened: Qt.callLater(function() { root.focusInitialControl() })
-    onClosed: Qt.callLater(function() { root.restoreOpenerFocus() })
+    Connections {
+        target: root
+        function onOpened() { Qt.callLater(function() { root.focusInitialControl() }) }
+        function onClosed() { Qt.callLater(function() { root.restoreOpenerFocus() }) }
+    }
 }

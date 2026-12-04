@@ -226,9 +226,9 @@ ColumnLayout {
                         }
                     }
                 }
-                Button { text: "Save as"; enabled: root.graphPids.length > 0; onClicked: savePresetDialog.open() }
-                Button { text: "Rename"; enabled: appModel.currentGraphPreset.length > 0; onClicked: { presetName.text = appModel.currentGraphPreset; renamePresetDialog.open() } }
-                Button { text: "Delete"; enabled: appModel.currentGraphPreset.length > 0; onClicked: deletePresetDialog.open() }
+                Button { id: savePresetButton; text: "Save as"; enabled: root.graphPids.length > 0; onClicked: savePresetDialog.open() }
+                Button { id: renamePresetButton; text: "Rename"; enabled: appModel.currentGraphPreset.length > 0; onClicked: { presetName.text = appModel.currentGraphPreset; renamePresetDialog.open() } }
+                Button { id: deletePresetButton; text: "Delete"; enabled: appModel.currentGraphPreset.length > 0; onClicked: deletePresetDialog.open() }
                 Item { Layout.fillWidth: true }
                 Label { text: "Time range"; color: "#64748b" }
                 AccessibleComboBox {
@@ -767,8 +767,10 @@ ColumnLayout {
         }
     }
 
-    Dialog {
+    AccessibleDialog {
         id: savePresetDialog
+        opener: savePresetButton
+        initialFocusItem: savePresetName
         anchors.centerIn: Overlay.overlay
         title: "Save graph preset"
         modal: true
@@ -777,8 +779,10 @@ ColumnLayout {
         onAccepted: appModel.save_graph_preset(savePresetName.text)
         AccessibleTextField { id: savePresetName; accessibleName: "Preset name"; width: 320; placeholderText: "Preset name" }
     }
-    Dialog {
+    AccessibleDialog {
         id: renamePresetDialog
+        opener: renamePresetButton
+        initialFocusItem: presetName
         anchors.centerIn: Overlay.overlay
         title: "Rename graph preset"
         modal: true
@@ -786,8 +790,10 @@ ColumnLayout {
         onAccepted: appModel.rename_graph_preset(presetName.text)
         AccessibleTextField { id: presetName; accessibleName: "Preset name"; width: 320; placeholderText: "Preset name" }
     }
-    Dialog {
+    AccessibleDialog {
         id: deletePresetDialog
+        opener: deletePresetButton
+        initialStandardButton: Dialog.Cancel
         anchors.centerIn: Overlay.overlay
         title: "Delete graph preset?"
         modal: true
