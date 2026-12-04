@@ -112,6 +112,22 @@ ColumnLayout {
         Accessible.description: count ? root.keyboardHint : appModel.connected
             ? "No supported PIDs match this filter" : "Connect an adapter to view live data"
 
+        function enterReading() {
+            if (!activeFocus || !count) return
+            if (currentIndex < 0) currentIndex = 0
+            forceLayout()
+            if (currentItem && !currentItem.activeFocus) {
+                currentItem.focusReading()
+                revealCurrent()
+            }
+        }
+
+        // The view can become focused while its asynchronous model is still
+        // being populated. Hand Tab focus to the first real reading once ready.
+        onActiveFocusChanged: if (activeFocus) Qt.callLater(enterReading)
+        onCountChanged: if (activeFocus) Qt.callLater(enterReading)
+        onCurrentItemChanged: if (activeFocus) Qt.callLater(enterReading)
+
         function moveTo(index) {
             if (!count) return
             currentIndex = Math.max(0, Math.min(index, count - 1))
