@@ -8,6 +8,12 @@ ColumnLayout {
 
     readonly property string keyboardHint: "Up and Down: readings. Right and Left: selection and favorite. Space: toggle. Tab: leave the list."
 
+    Shortcut {
+        sequence: "Ctrl+F"
+        enabled: root.visible
+        onActivated: search.forceActiveFocus(Qt.ShortcutFocusReason)
+    }
+
     function spokenUnit(unit) {
         const known = {"%": "percent", "C": "degrees Celsius", "F": "degrees Fahrenheit",
                        "rpm": "revolutions per minute", "km/h": "kilometers per hour",

@@ -26,10 +26,9 @@ def configure_case(page):
 
 def demo(page):
     configure_case(page)
-    from PySide6.QtCore import QUrl, QTimer, Qt
+    from PySide6.QtCore import QUrl, QTimer
     from PySide6.QtGui import QGuiApplication
     from PySide6.QtQml import QQmlApplicationEngine
-    from PySide6.QtQuick import QQuickItem
     from PySide6.QtQuickControls2 import QQuickStyle
     from pyobd_app.app_model import AppModel
 
@@ -79,12 +78,6 @@ def demo(page):
             rpm = next((row for row in live if row["pid"] == "010C"), None)
             if not live or not rpm or rpm["value"] in ("", "---") or rpm["unit"] != "rpm":
                 return
-            search = engine.rootObjects()[0].findChild(QQuickItem, "liveSensorSearch")
-            if search is None:
-                return
-            # Seed only the starting control, before measuring any keystrokes.
-            # Windows can focus the window itself before Qt gives a control focus.
-            search.forceActiveFocus(Qt.OtherFocusReason)
             rows = {"first": live[0], "rpm": rpm}
         elif page == "Readiness":
             rows = {"monitors": monitors, "cylinders": cylinders}
@@ -311,6 +304,7 @@ def read_live_sensor_and_controls():
     def is_sensor(utterance):
         return normalized(sensor["name"]) in normalized(utterance) and pid_in_speech(utterance, sensor["pid"])
 
+    press("open sensor search with the app shortcut", "control+f")
     initial = press("confirm focus on the real sensor search field", "NVDA+tab")
     assert "search by sensor name or pid" in normalized(initial), initial
     reach_by_tab("first live reading", lambda speech: pid_in_speech(speech, rows["first"]["pid"]))
