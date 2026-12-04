@@ -20,7 +20,7 @@ def configure_case(page):
     folders = {"Diagnostics": "diagnostics", "Freeze Frame": "freeze-frame",
                "Readiness": "readiness", "Live Data": "live-data",
                "Graphs": "graphs", "Code Lookup": "code-lookup",
-               "Recording Dialog": "recording-dialog"}
+               "Recording Dialog": "recording-dialog", "Navigation": "navigation"}
     OUT = EVIDENCE / folders[page]
     OUT.mkdir(parents=True, exist_ok=True)
     FIXTURE = OUT / "fixture.json"
@@ -44,6 +44,18 @@ def demo(page):
         model.shutdown()
         return 2
 
+    navigation_state = OUT / "navigation.json"
+    if page == "Navigation":
+        def write_navigation_state():
+            temp = navigation_state.with_suffix(".tmp")
+            temp.write_text(json.dumps({"page": model.page}), encoding="utf-8")
+            try:
+                temp.replace(navigation_state)
+            except PermissionError:
+                pass
+        model.pageChanged.connect(write_navigation_state)
+        write_navigation_state()
+
     timer = QTimer()
     state = {"requested": False, "monitors_written": False}
 
@@ -51,6 +63,11 @@ def demo(page):
         if not model.connected:
             return
         if not state["requested"]:
+            if page == "Navigation":
+                (OUT / "demo-ready").touch()
+                state["requested"] = True
+                timer.stop()
+                return
             if page in ("Live Data", "Recording Dialog"):
                 # Keep the original startup page until NVDA enters Live Data.
                 (OUT / "demo-ready").touch()
@@ -180,8 +197,10 @@ def start_demo(page="Diagnostics"):
     configure_case(page)
     records.clear()
     FIXTURE.unlink(missing_ok=True)
-    ready = OUT / "demo-ready" if page in ("Live Data", "Recording Dialog") else FIXTURE
+    ready = OUT / "demo-ready" if page in ("Live Data", "Recording Dialog", "Navigation") else FIXTURE
     ready.unlink(missing_ok=True)
+    if page == "Navigation":
+        (OUT / "navigation.json").unlink(missing_ok=True)
     app_log = (OUT / "app.log").open("w", encoding="utf-8")
     process = subprocess.Popen([sys.executable, __file__, page], cwd=ROOT, stdout=app_log,
                                stderr=subprocess.STDOUT,
@@ -537,6 +556,66 @@ def verify_graphs_and_data_table():
     assert ("seconds" in words or "segundos" in words) and "revolutions per minute" in words, second
     record("verified graph identity, summary row, spoken unit and sample navigation", fixture=row)
 
+
+
+def verify_global_navigation():
+    pages = [
+        "Overview", "Dashboard", "Live Data", "Graphs", "Diagnostics",
+        "Readiness", "Freeze Frame", "Vehicles", "Sessions", "Settings",
+    ]
+    state_file = OUT / "navigation.json"
+
+    def is_navigation_button(label, speech):
+        words = normalized(speech)
+        return bool(re.search(
+            r"\\b" + re.escape(normalized(label)) + r"\\s+button\\b", words
+        ))
+
+    def wait_for_page(label):
+        deadline = time.monotonic() + 8
+        current = ""
+        while time.monotonic() < deadline:
+            try:
+                current = json.loads(state_file.read_text(encoding="utf-8")).get("page", "")
+            except (OSError, json.JSONDecodeError):
+                current = ""
+            if current == label:
+                return
+            time.sleep(0.1)
+        raise AssertionError(f"Activating {label} did not change the application page: {current}")
+
+    reach_by_tab(
+        "Overview navigation button",
+        lambda speech: is_navigation_button("Overview", speech),
+        maximum=30,
+    )
+    focused = press("report Overview navigation focus", "NVDA+tab")
+    assert is_navigation_button("Overview", focused), focused
+
+    for index, label in enumerate(pages):
+        if index:
+            spoken = press(f"move to {label} navigation button", "tab")
+            if not is_navigation_button(label, spoken):
+                spoken += " " + press(f"report {label} navigation focus", "NVDA+tab")
+            assert is_navigation_button(label, spoken), spoken
+
+        press(f"activate {label} from the sidebar", "space")
+        wait_for_page(label)
+        retained = press(f"verify focus stayed on {label}", "NVDA+tab")
+        assert is_navigation_button(label, retained), (
+            f"Focus was lost after opening {label}: {retained}"
+        )
+
+    for label in reversed(pages[:-1]):
+        spoken = press(f"reverse to {label} navigation button", "shift+tab")
+        if not is_navigation_button(label, spoken):
+            spoken += " " + press(f"report reverse {label} focus", "NVDA+tab")
+        assert is_navigation_button(label, spoken), spoken
+
+    record(
+        "verified global sidebar navigation, page activation and focus retention",
+        pages=pages,
+    )
 
 
 def stop_demo():
