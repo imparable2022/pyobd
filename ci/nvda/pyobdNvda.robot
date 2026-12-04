@@ -34,6 +34,11 @@ Code lookup announces its title, results and restored focus
     Start Demo    Code Lookup
     Verify Code Lookup Dialog
 
+Graphs expose identity, data summaries and sample history to NVDA
+    [Tags]    graphs
+    Start Demo    Graphs
+    Verify Graphs And Data Table
+
 # Cancel through both keyboard paths; this journey never saves a recording.
 Recording dialog names its field and restores focus after cancellation
     [Tags]    recording-dialog
