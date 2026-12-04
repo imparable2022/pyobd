@@ -391,6 +391,8 @@ def verify_code_lookup_dialog():
 
     def matches(utterance, row):
         words = normalized(utterance)
+        # The speech log spells out the slash used in the P0300 label.
+        words = re.sub(r"\brandom slash multiple\b", "random multiple", words)
         code = r"\s*".join(map(re.escape, row["code"].casefold()))
         return bool(re.search(r"\b" + code + r"\b", words)
                     and normalized(row["description"]) in words)
