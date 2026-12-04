@@ -1,0 +1,17 @@
+*** Settings ***
+Library    NvdaLib.py
+Library    PyobdNvdaTests.py
+Test Setup    Start NVDA    standard-dontShowWelcomeDialog.ini
+Test Teardown    Close Test
+Force Tags    pyobd    nvda
+
+*** Keywords ***
+Close Test
+    Run Keyword And Ignore Error    Stop Demo
+    Run Keyword And Ignore Error    Dump Speech To Log
+    Quit NVDA
+
+*** Test Cases ***
+Diagnostic rows are spoken during keyboard navigation
+    Start Demo
+    Read Two Diagnostic Rows
