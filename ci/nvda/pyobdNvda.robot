@@ -44,3 +44,8 @@ Recording dialog names its field and restores focus after cancellation
     [Tags]    recording-dialog
     Start Demo    Recording Dialog
     Verify Recording Dialog
+
+Global sidebar navigation announces every section and preserves focus
+    [Tags]    navigation
+    Start Demo    Navigation
+    Verify Global Navigation
