@@ -311,8 +311,10 @@ def read_live_sensor_and_controls():
     def is_sensor(utterance):
         return normalized(sensor["name"]) in normalized(utterance) and pid_in_speech(utterance, sensor["pid"])
 
-    press("open sensor search with the app shortcut", "control+f")
-    initial = press("confirm focus on the real sensor search field", "NVDA+tab")
+    initial = press("report the initial Live Data focus", "NVDA+tab")
+    if "search by sensor name or pid" not in normalized(initial):
+        press("open sensor search with the app shortcut", "control+f")
+        initial = press("confirm focus on the real sensor search field", "NVDA+tab")
     assert "search by sensor name or pid" in normalized(initial), initial
     reach_by_tab("first live reading", lambda speech: pid_in_speech(speech, rows["first"]["pid"]))
     # Walk the real, unfiltered list so the favorite actually changes row order.

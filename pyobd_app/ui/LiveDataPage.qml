@@ -8,10 +8,16 @@ ColumnLayout {
 
     readonly property string keyboardHint: "Up and Down: readings. Right and Left: selection and favorite. Space: toggle. Tab: leave the list."
 
+    function focusSearch() {
+        if (root.visible) search.forceActiveFocus(Qt.ShortcutFocusReason)
+    }
+
+    // On entry, place the keyboard in the page rather than on an unnamed window.
+    Component.onCompleted: Qt.callLater(root.focusSearch)
     Shortcut {
         sequence: "Ctrl+F"
         enabled: root.visible
-        onActivated: search.forceActiveFocus(Qt.ShortcutFocusReason)
+        onActivated: root.focusSearch()
     }
 
     function spokenUnit(unit) {
