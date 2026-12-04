@@ -19,7 +19,8 @@ def configure_case(page):
     global OUT, FIXTURE
     folders = {"Diagnostics": "diagnostics", "Freeze Frame": "freeze-frame",
                "Readiness": "readiness", "Live Data": "live-data",
-               "Code Lookup": "code-lookup", "Recording Dialog": "recording-dialog"}
+               "Graphs": "graphs", "Code Lookup": "code-lookup",
+               "Recording Dialog": "recording-dialog"}
     OUT = EVIDENCE / folders[page]
     OUT.mkdir(parents=True, exist_ok=True)
     FIXTURE = OUT / "fixture.json"
@@ -55,6 +56,9 @@ def demo(page):
                 (OUT / "demo-ready").touch()
             else:
                 model.select_page("Diagnostics" if page == "Code Lookup" else page)
+                if page == "Graphs":
+                    model.add_graph_pid("010C")
+                    model.set_graph_view_mode("both")
             if page == "Diagnostics":
                 model.refresh_diagnostics()
             elif page == "Freeze Frame":
@@ -88,6 +92,20 @@ def demo(page):
             if not live or not rpm or rpm["value"] in ("", "---") or rpm["unit"] != "rpm":
                 return
             rows = {"first": live[0], "rpm": rpm}
+        elif page == "Graphs":
+            reading = model.reading_for_pid("010C")
+            summary = model.graph_summary("010C", 15)
+            samples = model.graph_sample_rows("010C", 15)
+            if (reading.get("value") in ("", "---") or reading.get("unit") != "rpm"
+                    or summary.get("sampleCount", 0) < 2 or len(samples) < 2):
+                return
+            rows = {
+                "pid": "010C",
+                "name": reading.get("label", "Engine RPM"),
+                "unit": reading.get("unit", ""),
+                "summary": summary,
+                "samples": samples[-2:],
+            }
         elif page == "Readiness":
             rows = {"monitors": monitors, "cylinders": cylinders}
         else:
@@ -477,6 +495,48 @@ def verify_recording_dialog():
         returned = press("verify focus returned to Record selected", "NVDA+tab")
         assert opener(returned), returned
     record("verified recording title, field, Escape, Cancel and focus restoration")
+
+
+
+def verify_graphs_and_data_table():
+    row = json.loads(FIXTURE.read_text(encoding="utf-8"))
+    assert row["pid"] == "010C" and row["unit"] == "rpm", row
+    name = normalized(row["name"])
+
+    def is_rpm_graph(speech):
+        words = normalized(speech)
+        return name in words and ("chart" in words or "graphic" in words or "graph" in words)
+
+    reach_by_tab("Engine RPM graph", is_rpm_graph, maximum=35)
+
+    def is_summary_row(speech):
+        words = normalized(speech)
+        return (
+            name in words
+            and pid_in_speech(speech, row["pid"])
+            and "current" in words
+            and "minimum" in words
+            and "average" in words
+            and "maximum" in words
+            and "revolutions per minute" in words
+        )
+
+    reach_by_tab("Engine RPM data-table row", is_summary_row, maximum=20)
+
+    def samples_button(speech):
+        words = normalized(speech)
+        return "ver muestras de" in words and name in words and "button" in words
+
+    reach_by_tab("View samples for Engine RPM", samples_button, maximum=6)
+    press("open Engine RPM samples", "space")
+    first = press("read first Engine RPM sample", "NVDA+tab")
+    words = normalized(first)
+    assert "seconds" in words and "revolutions per minute" in words, first
+    second = press("move to next Engine RPM sample", "downArrow")
+    words = normalized(second)
+    assert "seconds" in words and "revolutions per minute" in words, second
+    record("verified graph identity, summary row, spoken unit and sample navigation", fixture=row)
+
 
 
 def stop_demo():
