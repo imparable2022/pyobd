@@ -1,0 +1,14 @@
+name: pyOBD completion email probe - intentional failure
+on:
+  push:
+    branches: [test/actions-email-notifications]
+    paths: ['.github/workflows/email-probe-failure.yml']
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: |
+          echo 'Intentional failure for the notification test'
+          exit 1
