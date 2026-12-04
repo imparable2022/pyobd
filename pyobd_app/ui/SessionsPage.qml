@@ -22,9 +22,9 @@ ColumnLayout {
         Label { text: appModel.recordedSessions.length + " recorded sessions"; color: "#64748b"; Layout.fillWidth: true }
         Label { text: appModel.replayStatus; color: "#64748b" }
         Button { text: appModel.replayActive ? "Stop" : "Replay"; enabled: appModel.replayActive || !!selectedSession.csv_path; onClicked: appModel.replayActive ? appModel.stop_session_replay() : appModel.start_session_replay(selectedSession.csv_path) }
-        Button { text: "Rename"; enabled: !!selectedSession.csv_path; onClicked: { renameField.text = selectedSession.name || ""; renameDialog.open() } }
+        Button { id: renameSessionButton; text: "Rename"; enabled: !!selectedSession.csv_path; onClicked: { renameField.text = selectedSession.name || ""; renameDialog.open() } }
         Button { text: "Export"; enabled: !!selectedSession.csv_path; onClicked: exportDialog.open() }
-        Button { text: "Delete"; enabled: !!selectedSession.csv_path; onClicked: deleteDialog.open() }
+        Button { id: deleteSessionButton; text: "Delete"; enabled: !!selectedSession.csv_path; onClicked: deleteDialog.open() }
         Button { text: "Open folder"; onClicked: appModel.open_app_link("recordings") }
     }
 
@@ -74,8 +74,10 @@ ColumnLayout {
         }
     }
 
-    Dialog {
+    AccessibleDialog {
         id: renameDialog
+        opener: renameSessionButton
+        initialFocusItem: renameField
         anchors.centerIn: Overlay.overlay
         title: "Rename session"
         modal: true
@@ -83,8 +85,10 @@ ColumnLayout {
         onAccepted: appModel.rename_session(root.selectedSession.csv_path, renameField.text)
         TextField { id: renameField; width: 360 }
     }
-    Dialog {
+    AccessibleDialog {
         id: deleteDialog
+        opener: deleteSessionButton
+        initialStandardButton: Dialog.No
         anchors.centerIn: Overlay.overlay
         title: "Delete session?"
         modal: true

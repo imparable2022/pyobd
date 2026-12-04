@@ -53,7 +53,7 @@ RowLayout {
                 }
             }
             Button { text: "New vehicle"; highlighted: true; Layout.fillWidth: true; onClicked: appModel.create_vehicle_profile() }
-            Button { text: "Delete"; enabled: root.profileId.length > 0; Layout.fillWidth: true; onClicked: deleteDialog.open() }
+            Button { id: deleteVehicleButton; text: "Delete"; enabled: root.profileId.length > 0; Layout.fillWidth: true; onClicked: deleteDialog.open() }
         }
     }
 
@@ -117,8 +117,10 @@ RowLayout {
         }
     }
 
-    Dialog {
+    AccessibleDialog {
         id: deleteDialog
+        opener: deleteVehicleButton
+        initialStandardButton: Dialog.No
         anchors.centerIn: Overlay.overlay
         title: "Delete vehicle profile?"
         modal: true

@@ -61,9 +61,9 @@ ColumnLayout {
                     currentIndex: Math.max(0, appModel.dashboardNames.indexOf(appModel.currentDashboard))
                     onActivated: appModel.select_dashboard(currentText)
                 }
-                Button { text: "New"; onClicked: newDashboardDialog.open() }
-                Button { text: "Rename"; onClicked: { renameDashboardName.text = appModel.currentDashboard; renameDashboardDialog.open() } }
-                Button { text: "Delete"; enabled: appModel.dashboardNames.length > 1; onClicked: deleteDashboardDialog.open() }
+                Button { id: newDashboardButton; text: "New"; onClicked: newDashboardDialog.open() }
+                Button { id: renameDashboardButton; text: "Rename"; onClicked: { renameDashboardName.text = appModel.currentDashboard; renameDashboardDialog.open() } }
+                Button { id: deleteDashboardButton; text: "Delete"; enabled: appModel.dashboardNames.length > 1; onClicked: deleteDashboardDialog.open() }
                 Button { text: root.editing ? "Done" : "Edit Dashboard"; onClicked: root.editing = !root.editing }
                 Item { Layout.fillWidth: true }
                 Label { text: appModel.dashboardMessage; color: "#64748b"; elide: Text.ElideRight }
@@ -72,7 +72,7 @@ ColumnLayout {
                 visible: root.editing
                 Layout.fillWidth: true
                 Button { text: "Add gauge"; onClicked: addDialog.open() }
-                Button { text: "Clear all"; enabled: appModel.dashboardWidgets.length > 0; onClicked: clearDashboardDialog.open() }
+                Button { id: clearDashboardButton; text: "Clear all"; enabled: appModel.dashboardWidgets.length > 0; onClicked: clearDashboardDialog.open() }
                 Button { text: "Import"; onClicked: importDialog.open() }
                 Button { text: "Export"; onClicked: exportDialog.open() }
                 Button { text: "Restore"; onClicked: appModel.restore_dashboard() }
@@ -365,8 +365,10 @@ ColumnLayout {
         }
     }
 
-    Dialog {
+    AccessibleDialog {
         id: newDashboardDialog
+        opener: newDashboardButton
+        initialFocusItem: newDashboardName
         anchors.centerIn: Overlay.overlay
         width: 420
         title: "New dashboard"
@@ -376,8 +378,10 @@ ColumnLayout {
         TextField { id: newDashboardName; width: 360; placeholderText: "Dashboard name" }
     }
 
-    Dialog {
+    AccessibleDialog {
         id: renameDashboardDialog
+        opener: renameDashboardButton
+        initialFocusItem: renameDashboardName
         anchors.centerIn: Overlay.overlay
         width: 420
         title: "Rename dashboard"
@@ -387,8 +391,10 @@ ColumnLayout {
         TextField { id: renameDashboardName; width: 360 }
     }
 
-    Dialog {
+    AccessibleDialog {
         id: deleteDashboardDialog
+        opener: deleteDashboardButton
+        initialStandardButton: Dialog.No
         anchors.centerIn: Overlay.overlay
         title: "Delete dashboard?"
         modal: true
@@ -397,8 +403,10 @@ ColumnLayout {
         Label { text: "Delete “" + appModel.currentDashboard + "”?" }
     }
 
-    Dialog {
+    AccessibleDialog {
         id: clearDashboardDialog
+        opener: clearDashboardButton
+        initialStandardButton: Dialog.No
         anchors.centerIn: Overlay.overlay
         title: "Clear dashboard?"
         modal: true
