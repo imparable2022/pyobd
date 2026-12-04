@@ -27,6 +27,7 @@ ColumnLayout {
             spacing: 12
             TextField {
                 id: search
+                objectName: "liveSensorSearch"
                 Layout.fillWidth: true
                 placeholderText: "Search by sensor name or PID"
                 Accessible.name: "Search by sensor name or PID"
