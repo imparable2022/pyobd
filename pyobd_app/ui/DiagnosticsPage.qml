@@ -60,21 +60,40 @@ ColumnLayout {
         ScrollBar.vertical: ScrollBar { policy: ScrollBar.AlwaysOn }
         spacing: 8
         model: appModel.diagnosticCodes
+        objectName: "diagnosticCodeList"
+        activeFocusOnTab: count > 0
+        keyNavigationEnabled: true
+        Accessible.role: Accessible.List
+        Accessible.name: "Diagnostic codes"
+        Keys.onPressed: event => {
+            if (count === 0 || (event.key !== Qt.Key_Home && event.key !== Qt.Key_End))
+                return
+            currentIndex = event.key === Qt.Key_Home ? 0 : count - 1
+            event.accepted = true
+        }
+
         delegate: Rectangle {
             required property var modelData
+            Accessible.role: Accessible.ListItem
+            Accessible.name: [modelData.code, modelData.description, modelData.category]
+                             .filter(value => !!value).join(", ")
+            Accessible.focusable: true
+            Accessible.focused: activeFocus
+            focus: ListView.isCurrentItem
             width: diagnosticList.width
             height: 84
             radius: 12
             color: "white"
-            border.color: "#dce3ec"
+            border.color: activeFocus ? "#1858a8" : "#dce3ec"
+            border.width: activeFocus ? 2 : 1
             RowLayout {
                 anchors.fill: parent
                 anchors.margins: 14
-                Label { text: modelData.code; font.pixelSize: 20; font.bold: true; color: "#b91c1c"; Layout.preferredWidth: 100 }
+                Label { Accessible.ignored: true; text: modelData.code; font.pixelSize: 20; font.bold: true; color: "#b91c1c"; Layout.preferredWidth: 100 }
                 ColumnLayout {
                     Layout.fillWidth: true
-                    Label { text: modelData.description; font.bold: true; color: "#172033"; wrapMode: Text.Wrap; Layout.fillWidth: true }
-                    Label { text: modelData.category; color: "#64748b" }
+                    Label { Accessible.ignored: true; text: modelData.description; font.bold: true; color: "#172033"; wrapMode: Text.Wrap; Layout.fillWidth: true }
+                    Label { Accessible.ignored: true; text: modelData.category; color: "#64748b" }
                 }
             }
         }
