@@ -34,6 +34,7 @@ Code lookup announces its title, results and restored focus
     Start Demo    Code Lookup
     Verify Code Lookup Dialog
 
+# Cancel through both keyboard paths; this journey never saves a recording.
 Recording dialog names its field and restores focus after cancellation
     [Tags]    recording-dialog
     Start Demo    Recording Dialog
