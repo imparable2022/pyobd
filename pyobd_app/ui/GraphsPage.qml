@@ -11,6 +11,8 @@ ColumnLayout {
     readonly property bool showGraphs: viewMode !== "table"
     readonly property bool showTable: viewMode !== "graphs"
     property int summaryRevision: 0
+    property string samplePid: ""
+    property var sampleRows: []
     readonly property int windowSeconds: timeWindow.currentValue || 0
     readonly property var graphColours: ["#2878f0", "#16a34a", "#d97706", "#7e22ce", "#0891b2", "#dc2626"]
     spacing: 0
@@ -78,6 +80,12 @@ ColumnLayout {
                 + ". Average " + root.spokenMeasure(summary.average, summary.unit)
                 + ". Maximum " + root.spokenMeasure(summary.maximum, summary.unit)
                 + ". " + summary.sampleCount + (summary.sampleCount === 1 ? " sample." : " samples.")
+    }
+
+    function openSamples(pid) {
+        samplePid = pid
+        sampleRows = appModel.graph_sample_rows(pid, windowSeconds)
+        samplesDialog.open()
     }
 
     onPausedChanged: if (!paused) summaryRevision++
@@ -522,6 +530,7 @@ ColumnLayout {
                 Label { text: "Mínimo"; Layout.preferredWidth: 150; font.bold: true; color: "#475569"; horizontalAlignment: Text.AlignRight }
                 Label { text: "Promedio"; Layout.preferredWidth: 150; font.bold: true; color: "#475569"; horizontalAlignment: Text.AlignRight }
                 Label { text: "Máximo"; Layout.preferredWidth: 150; font.bold: true; color: "#475569"; horizontalAlignment: Text.AlignRight }
+                Label { text: "Muestras"; Layout.preferredWidth: 120; font.bold: true; color: "#475569"; horizontalAlignment: Text.AlignHCenter }
             }
         }
 
@@ -636,6 +645,13 @@ ColumnLayout {
                         Layout.preferredWidth: 150
                         horizontalAlignment: Text.AlignRight
                     }
+                    Button {
+                        text: "Ver muestras"
+                        Layout.preferredWidth: 120
+                        enabled: dataRow.summary.sampleCount > 0
+                        Accessible.name: "Ver muestras de " + (dataRow.summary.name || root.pidName(dataRow.pid))
+                        onClicked: root.openSamples(dataRow.pid)
+                    }
                 }
             }
 
@@ -648,6 +664,102 @@ ColumnLayout {
 
             ScrollBar.vertical: ScrollBar {
                 policy: ScrollBar.AsNeeded
+            }
+        }
+    }
+
+    Dialog {
+        id: samplesDialog
+        objectName: "graphSamplesDialog"
+        anchors.centerIn: Overlay.overlay
+        width: 560
+        height: 520
+        modal: true
+        title: "Muestras: " + root.pidName(root.samplePid)
+        standardButtons: Dialog.Close
+        onOpened: if (sampleList.count) Qt.callLater(sampleList.focusFirst)
+
+        ColumnLayout {
+            anchors.fill: parent
+            spacing: 8
+            Label {
+                Layout.fillWidth: true
+                text: root.sampleRows.length
+                      ? root.sampleRows.length + (root.sampleRows.length === 1 ? " muestra" : " muestras")
+                      : "No hay muestras en el intervalo seleccionado"
+                color: "#64748b"
+            }
+            ListView {
+                id: sampleList
+                objectName: "graphSampleList"
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                clip: true
+                model: root.sampleRows
+                activeFocusOnTab: true
+                Accessible.role: Accessible.List
+                Accessible.name: "Muestras de " + root.pidName(root.samplePid)
+
+                function focusFirst() {
+                    if (!count) return
+                    currentIndex = Math.max(0, currentIndex)
+                    forceLayout()
+                    if (currentItem) currentItem.forceActiveFocus(Qt.TabFocusReason)
+                }
+
+                function moveTo(index) {
+                    if (!count) return
+                    currentIndex = Math.max(0, Math.min(index, count - 1))
+                    forceLayout()
+                    if (currentItem) currentItem.forceActiveFocus(Qt.TabFocusReason)
+                    positionViewAtIndex(currentIndex, ListView.Contain)
+                }
+
+                onActiveFocusChanged: if (activeFocus) Qt.callLater(focusFirst)
+
+                delegate: FocusScope {
+                    id: sampleRow
+                    required property int index
+                    required property var modelData
+                    width: sampleList.width
+                    height: 44
+                    focus: ListView.isCurrentItem
+                    Accessible.role: Accessible.ListItem
+                    Accessible.name: "Hace " + modelData.age + " segundos"
+                    Accessible.description: root.spokenMeasure(modelData.value, modelData.unit)
+                    Accessible.focusable: true
+                    Accessible.focused: activeFocus
+                    Keys.onUpPressed: sampleList.moveTo(index - 1)
+                    Keys.onDownPressed: sampleList.moveTo(index + 1)
+                    Keys.onPressed: event => {
+                        if (event.key === Qt.Key_Home || event.key === Qt.Key_End) {
+                            sampleList.moveTo(event.key === Qt.Key_Home ? 0 : sampleList.count - 1)
+                            event.accepted = true
+                        }
+                    }
+
+                    Rectangle {
+                        anchors.fill: parent
+                        color: sampleRow.index % 2 ? "#f8fafc" : "white"
+                        border.color: sampleRow.activeFocus ? "#1858a8" : "#e8edf4"
+                        border.width: sampleRow.activeFocus ? 2 : 1
+                    }
+                    RowLayout {
+                        anchors.fill: parent
+                        anchors.leftMargin: 12
+                        anchors.rightMargin: 12
+                        Label {
+                            Accessible.ignored: true
+                            text: "Hace " + sampleRow.modelData.age + " s"
+                            Layout.fillWidth: true
+                        }
+                        Label {
+                            Accessible.ignored: true
+                            text: root.visualMeasure(sampleRow.modelData.value, sampleRow.modelData.unit)
+                            font.bold: true
+                        }
+                    }
+                }
             }
         }
     }
