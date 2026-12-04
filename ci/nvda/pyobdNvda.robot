@@ -15,3 +15,7 @@ Close Test
 Diagnostic rows are spoken during keyboard navigation
     Start Demo
     Read Two Diagnostic Rows
+
+Freeze Frame rows include values and units during keyboard navigation
+    Start Demo    Freeze Frame
+    Read Freeze Frame Rows

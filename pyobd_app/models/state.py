@@ -125,6 +125,7 @@ class FreezeFrameReading:
     pid: str
     name: str
     value: str
+    unit: str = ""
 
     def as_mapping(self) -> Dict[str, str]:
         return asdict(self)

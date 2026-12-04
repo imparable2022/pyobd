@@ -9,12 +9,23 @@ import time
 import unicodedata
 
 ROOT = Path(os.environ["PYOBD_ROOT"])
-OUT = Path(os.environ["PYOBD_EVIDENCE"])
+EVIDENCE = Path(os.environ["PYOBD_EVIDENCE"])
+OUT = EVIDENCE
 OUT.mkdir(parents=True, exist_ok=True)
 FIXTURE = OUT / "fixture.json"
 
 
-def demo():
+def configure_case(page):
+    global OUT, FIXTURE
+    if page not in ("Diagnostics", "Freeze Frame"):
+        raise ValueError(page)
+    OUT = EVIDENCE / ("freeze-frame" if page == "Freeze Frame" else "diagnostics")
+    OUT.mkdir(parents=True, exist_ok=True)
+    FIXTURE = OUT / "fixture.json"
+
+
+def demo(page):
+    configure_case(page)
     from PySide6.QtCore import QUrl, QTimer
     from PySide6.QtGui import QGuiApplication
     from PySide6.QtQml import QQmlApplicationEngine
@@ -38,14 +49,24 @@ def demo():
         if not model.connected:
             return
         if not state["requested"]:
-            model.select_page("Diagnostics")
-            model.refresh_diagnostics()
+            model.select_page(page)
+            if page == "Diagnostics":
+                model.refresh_diagnostics()
+            else:
+                model.refresh_freeze_frame()
             state["requested"] = True
             return
-        if len(model.diagnosticCodes) < 2:
-            return
-        rows = [{key: str(row[key]) for key in ("code", "description", "category")}
-                for row in model.diagnosticCodes[:2]]
+        if page == "Diagnostics":
+            data = model.diagnosticCodes[:2]
+            keys = ("code", "description", "category")
+            if len(data) < 2:
+                return
+        else:
+            data = model.freezeFrameResults[:5]
+            keys = ("pid", "name", "value", "unit")
+            if len(data) < 5:
+                return
+        rows = [{key: str(row[key]) for key in keys} for row in data]
         temp = FIXTURE.with_suffix(".tmp")
         temp.write_text(json.dumps(rows), encoding="utf-8")
         temp.replace(FIXTURE)
@@ -62,7 +83,7 @@ def demo():
 
 
 if __name__ == "__main__":
-    sys.exit(demo())
+    sys.exit(demo(sys.argv[1]))
 
 
 import NvdaLib
@@ -105,11 +126,13 @@ def press(stage, keys):
     return speech
 
 
-def start_demo():
+def start_demo(page="Diagnostics"):
     global process, app_log
+    configure_case(page)
+    records.clear()
     FIXTURE.unlink(missing_ok=True)
     app_log = (OUT / "app.log").open("w", encoding="utf-8")
-    process = subprocess.Popen([sys.executable, __file__], cwd=ROOT, stdout=app_log,
+    process = subprocess.Popen([sys.executable, __file__, page], cwd=ROOT, stdout=app_log,
                                stderr=subprocess.STDOUT,
                                env={**os.environ, "PYTHONPATH": str(ROOT)})
     deadline = time.monotonic() + 45
@@ -119,7 +142,7 @@ def start_demo():
             break
         time.sleep(0.25)
     else:
-        raise AssertionError("Demo did not produce two diagnostic rows; see app.log")
+        raise AssertionError("Demo did not produce the expected rows; see app.log")
     title = re.compile(r"^pyOBD v", re.IGNORECASE)
     def foreground_is_demo():
         handle = win32gui.GetForegroundWindow()
@@ -150,6 +173,40 @@ def read_two_diagnostic_rows():
     first = press("return to the first diagnostic row", "upArrow")
     assert captures_row(first, rows[0]), f"NVDA did not announce the first complete row again: {first}"
     record("verified both rows", rows=rows)
+
+
+def captures_freeze_row(text, row):
+    spoken = normalized(text)
+    pid = r"\s*".join(map(re.escape, row["pid"].casefold()))
+    value = normalized(row["value"])
+    # NVDA may insert “point” or “dot” into the spoken decimal.
+    spoken_value = re.sub(r"(?<=\d) (?:point|dot) (?=\d)", " ", spoken)
+    unit = {"%": "percent", "C": "degrees Celsius", "u": "u"}[row["unit"]]
+    return bool(re.search(r"\b" + pid + r"\b", spoken)
+                and normalized(row["name"]) in spoken
+                and re.search(r"\b" + re.escape(value + " " + normalized(unit)) + r"\b", spoken_value))
+
+
+def read_freeze_frame_rows():
+    rows = json.loads(FIXTURE.read_text(encoding="utf-8"))
+    assert len(rows) == 5 and [r["pid"] for r in rows[-2:]] == ["0204", "0205"], rows
+    assert [r["unit"] for r in rows[-2:]] == ["%", "C"], rows
+    first_pid = r"\s*".join(map(re.escape, rows[0]["pid"].casefold()))
+    for _ in range(28):
+        spoken = press("tab toward freeze frame list", "tab")
+        spoken += " " + press("report focused freeze frame item", "NVDA+tab")
+        if re.search(r"\b" + first_pid + r"\b", normalized(spoken)):
+            assert normalized(rows[0]["name"]) in normalized(spoken), spoken
+            break
+    else:
+        raise AssertionError("NVDA did not reach the first Freeze Frame row")
+    for i in range(1, len(rows)):
+        spoken = press(f"move to freeze frame row {i + 1}", "downArrow")
+        if i >= 3:
+            assert captures_freeze_row(spoken, rows[i]), f"Missing freeze frame data or units: {rows[i]}: {spoken}"
+    previous = press("return to engine load", "upArrow")
+    assert captures_freeze_row(previous, rows[-2]), previous
+    record("verified temperature and engine load", rows=rows[-2:])
 
 
 def stop_demo():
