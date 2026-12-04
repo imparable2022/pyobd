@@ -196,7 +196,9 @@ def read_freeze_frame_rows():
         spoken = press("tab toward freeze frame list", "tab")
         spoken += " " + press("report focused freeze frame item", "NVDA+tab")
         if re.search(r"\b" + first_pid + r"\b", normalized(spoken)):
-            assert normalized(rows[0]["name"]) in normalized(spoken), spoken
+            # NVDA separates the plural initialism "DTCs" into "DT Cs".
+            heard = re.sub(r"\bdt cs\b", "dtcs", normalized(spoken))
+            assert normalized(rows[0]["name"]) in heard, spoken
             break
     else:
         raise AssertionError("NVDA did not reach the first Freeze Frame row")
