@@ -320,6 +320,22 @@ def read_live_sensor_and_controls():
     if "search by sensor name or pid" not in normalized(initial):
         press("open sensor search with the app shortcut", "control+f")
         initial = press("confirm focus on the real sensor search field", "NVDA+tab")
+    # Windows occasionally exposes only the top-level Qt window after launch.
+    # Refresh its real foreground activation once; all measured input still
+    # happens through NVDA on the real search field and sensor controls.
+    if "search by sensor name or pid" not in normalized(initial) and "unknown focused" in normalized(initial):
+        press("switch out of the window with unavailable accessibility focus", "alt+tab")
+        hwnd = win32gui.GetForegroundWindow()
+        _, foreground_pid = win32process.GetWindowThreadProcessId(hwnd)
+        assert foreground_pid != process.pid, "Could not switch away from pyOBD"
+        _getLib("WindowsLib").taskSwitchToItemMatching(
+            targetWindowNamePattern=re.compile(r"^pyOBD v", re.IGNORECASE)
+        )
+        hwnd = win32gui.GetForegroundWindow()
+        _, foreground_pid = win32process.GetWindowThreadProcessId(hwnd)
+        assert foreground_pid == process.pid, "Focus did not return to the test instance of pyOBD"
+        press("focus search after Windows reactivation", "control+f")
+        initial = press("confirm real search focus after Windows reactivation", "NVDA+tab")
     assert "search by sensor name or pid" in normalized(initial), initial
     reach_by_tab("first live reading", lambda speech: pid_in_speech(speech, rows["first"]["pid"]))
     # Walk the real, unfiltered list so the favorite actually changes row order.
