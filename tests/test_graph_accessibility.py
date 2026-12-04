@@ -13,9 +13,9 @@ class GraphAccessibilityTests(unittest.TestCase):
         cls.qml = GRAPHS_QML.read_text(encoding="utf-8")
         cls.model = APP_MODEL.read_text(encoding="utf-8")
 
-    def test_individual_graph_exposes_chart_name_and_keyboard_focus(self):
+    def test_individual_graph_exposes_graphic_name_and_keyboard_focus(self):
         self.assertIn('objectName: "liveGraphCanvas"', self.qml)
-        self.assertIn("Accessible.role: Accessible.Chart", self.qml)
+        self.assertIn("Accessible.role: Accessible.Graphic", self.qml)
         self.assertIn("Accessible.name: root.pidName(graphCard.pid)", self.qml)
         self.assertIn("activeFocusOnTab: true", self.qml)
         self.assertIn("Accessible.focusable: true", self.qml)
@@ -24,7 +24,7 @@ class GraphAccessibilityTests(unittest.TestCase):
     def test_combined_graph_names_its_series(self):
         self.assertIn('objectName: "combinedGraphCanvas"', self.qml)
         self.assertIn('return "Combined: " + names.join(", ")', self.qml)
-        self.assertGreaterEqual(self.qml.count("Accessible.role: Accessible.Chart"), 2)
+        self.assertGreaterEqual(self.qml.count("Accessible.role: Accessible.Graphic"), 2)
 
     def test_view_selector_uses_the_agreed_labels(self):
         self.assertIn('{label: "Gráficos", value: "graphs"}', self.qml)
