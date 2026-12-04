@@ -32,23 +32,27 @@ RowLayout {
             anchors.fill: parent
             anchors.margins: 16
             Label { text: "Saved vehicles"; font.pixelSize: 20; font.bold: true; color: "#172033" }
-            ListView {
+            AccessibleListView {
                 id: vehicleList
+                accessibleName: "Saved vehicles"
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 clip: true
                 spacing: 8
                 model: appModel.vehicleProfiles
                 ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
-                delegate: ItemDelegate {
+                delegate: AccessibleListItem {
                     required property var modelData
                     width: vehicleList.width
                     height: 64
+                    focus: ListView.isCurrentItem
+                    accessibleName: modelData.display_name + ", " + (modelData.vin || "No VIN")
+                    accessibleDescription: highlighted ? "Active vehicle" : ""
                     highlighted: appModel.activeVehicleProfileID === modelData.profile_id
                     onClicked: appModel.select_vehicle_profile(modelData.profile_id)
                     contentItem: Column {
-                        Label { text: modelData.display_name; font.bold: true; color: "#172033"; elide: Text.ElideRight; width: parent.width }
-                        Label { text: modelData.vin || "No VIN"; color: "#64748b"; elide: Text.ElideRight; width: parent.width }
+                        Label { Accessible.ignored: true; text: modelData.display_name; font.bold: true; color: "#172033"; elide: Text.ElideRight; width: parent.width }
+                        Label { Accessible.ignored: true; text: modelData.vin || "No VIN"; color: "#64748b"; elide: Text.ElideRight; width: parent.width }
                     }
                 }
             }

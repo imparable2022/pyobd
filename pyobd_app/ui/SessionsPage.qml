@@ -46,8 +46,9 @@ ColumnLayout {
         }
     }
 
-    ListView {
+    AccessibleListView {
         id: sessionList
+        accessibleName: "Recorded sessions"
         Layout.fillWidth: true
         Layout.fillHeight: true
         Layout.minimumHeight: 0
@@ -57,19 +58,28 @@ ColumnLayout {
         clip: true
         model: appModel.recordedSessions
         ScrollBar.vertical: ScrollBar { policy: ScrollBar.AlwaysOn }
-        delegate: ItemDelegate {
+        delegate: AccessibleListItem {
             required property int index
             required property var modelData
             width: sessionList.width
             height: 62
+            focus: ListView.isCurrentItem
+            accessibleName: [
+                modelData.name || "Untitled session",
+                modelData.vehicle || "Unassigned vehicle",
+                "Recorded " + (modelData.started_at || "unknown"),
+                (modelData.samples || 0) + " samples",
+                "Duration " + root.durationLabel(modelData.duration_seconds)
+            ].join(", ")
+            accessibleDescription: highlighted ? "Selected session" : ""
             highlighted: root.selectedSession.csv_path === modelData.csv_path
             onClicked: root.selectedSession = modelData
             contentItem: RowLayout {
-                Label { text: modelData.name || "Untitled session"; Layout.fillWidth: true; font.bold: true; elide: Text.ElideRight }
-                Label { text: modelData.vehicle || "Unassigned"; Layout.preferredWidth: 170; elide: Text.ElideRight; color: "#64748b" }
-                Label { text: modelData.started_at || "Unknown"; Layout.preferredWidth: 190; elide: Text.ElideRight; color: "#64748b" }
-                Label { text: modelData.samples || 0; Layout.preferredWidth: 80; horizontalAlignment: Text.AlignRight }
-                Label { text: root.durationLabel(modelData.duration_seconds); Layout.preferredWidth: 90; horizontalAlignment: Text.AlignRight }
+                Label { Accessible.ignored: true; text: modelData.name || "Untitled session"; Layout.fillWidth: true; font.bold: true; elide: Text.ElideRight }
+                Label { Accessible.ignored: true; text: modelData.vehicle || "Unassigned"; Layout.preferredWidth: 170; elide: Text.ElideRight; color: "#64748b" }
+                Label { Accessible.ignored: true; text: modelData.started_at || "Unknown"; Layout.preferredWidth: 190; elide: Text.ElideRight; color: "#64748b" }
+                Label { Accessible.ignored: true; text: modelData.samples || 0; Layout.preferredWidth: 80; horizontalAlignment: Text.AlignRight }
+                Label { Accessible.ignored: true; text: root.durationLabel(modelData.duration_seconds); Layout.preferredWidth: 90; horizontalAlignment: Text.AlignRight }
             }
         }
     }
