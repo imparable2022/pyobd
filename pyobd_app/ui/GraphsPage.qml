@@ -315,7 +315,7 @@ ColumnLayout {
                         id: combinedCanvas
                         objectName: "combinedGraphCanvas"
                         activeFocusOnTab: true
-                        Accessible.role: Accessible.Chart
+                        Accessible.role: Accessible.Graphic
                         Accessible.name: {
                             const names = []
                             for (const pid of root.graphPids)
@@ -435,7 +435,7 @@ ColumnLayout {
                                 id: graphCanvas
                                 objectName: "liveGraphCanvas"
                                 activeFocusOnTab: true
-                                Accessible.role: Accessible.Chart
+                                Accessible.role: Accessible.Graphic
                                 Accessible.name: root.pidName(graphCard.pid)
                                 Accessible.focusable: true
                                 Accessible.focused: activeFocus
