@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        journey: [regressions, live-data]
+        journey: [regressions, live-data, code-lookup]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -62,7 +62,11 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force reader-evidence | Out-Null
           Copy-Item ci/nvda/PyobdNvdaTests.py,ci/nvda/pyobdNvda.robot -Destination nvda/tests/system/robot/
-          $selection = if ($env:PYOBD_JOURNEY -eq 'live-data') { @('--include', 'live-data') } else { @('--include', 'pyobd', '--exclude', 'live-data') }
+          $selection = if ($env:PYOBD_JOURNEY -eq 'regressions') {
+            @('--include', 'pyobd', '--exclude', 'live-data', '--exclude', 'code-lookup')
+          } else {
+            @('--include', $env:PYOBD_JOURNEY)
+          }
           Push-Location nvda
           try {
             python -m robot --argumentfile tests/system/robotArgs.robot --variable whichNVDA:installed @selection --outputdir ../reader-evidence tests/system/robot/pyobdNvda.robot

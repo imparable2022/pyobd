@@ -18,7 +18,8 @@ FIXTURE = OUT / "fixture.json"
 def configure_case(page):
     global OUT, FIXTURE
     folders = {"Diagnostics": "diagnostics", "Freeze Frame": "freeze-frame",
-               "Readiness": "readiness", "Live Data": "live-data"}
+               "Readiness": "readiness", "Live Data": "live-data",
+               "Code Lookup": "code-lookup"}
     OUT = EVIDENCE / folders[page]
     OUT.mkdir(parents=True, exist_ok=True)
     FIXTURE = OUT / "fixture.json"
@@ -49,7 +50,7 @@ def demo(page):
         if not model.connected:
             return
         if not state["requested"]:
-            model.select_page(page)
+            model.select_page("Diagnostics" if page == "Code Lookup" else page)
             if page == "Diagnostics":
                 model.refresh_diagnostics()
             elif page == "Freeze Frame":
@@ -73,7 +74,11 @@ def demo(page):
             cylinders = model.misfireResults[:2]
             if len(monitors) != 2 or (state["monitors_written"] and len(cylinders) != 2):
                 return
-        if page == "Live Data":
+        if page == "Code Lookup":
+            rows = model.lookup_diagnostic_codes("P030")[:2]
+            if len(rows) != 2:
+                return
+        elif page == "Live Data":
             live = model.liveData
             rpm = next((row for row in live if row["pid"] == "010C"), None)
             if not live or not rpm or rpm["value"] in ("", "---") or rpm["unit"] != "rpm":
@@ -369,6 +374,36 @@ def read_live_sensor_and_controls():
     press("leave the live list", "tab")
     assert not is_sensor(press("confirm Tab left the sensor row", "NVDA+tab"))
     record("verified live reading, selection, favorite, stable focus and Tab exit", values=sorted(values))
+
+
+def verify_code_lookup_dialog():
+    rows = json.loads(FIXTURE.read_text(encoding="utf-8"))
+    assert [row["code"] for row in rows] == ["P0300", "P0301"], rows
+    opener = lambda spoken: bool(re.search(r"\bcode lookup\s+button\b", normalized(spoken)))
+    reach_by_tab("Code lookup button", opener, maximum=30)
+    opened = press("open Code lookup by keyboard", "space")
+    focused = press("report initial focus in the dialog", "NVDA+tab")
+    assert "diagnostic trouble code lookup" in normalized(opened + " " + focused), (opened, focused)
+    assert "search code or description" in normalized(focused), focused
+
+    for key in ("p", "0", "3", "0"):
+        press("type P030 search from the keyboard", key)
+
+    def matches(utterance, row):
+        words = normalized(utterance)
+        code = r"\s*".join(map(re.escape, row["code"].casefold()))
+        return bool(re.search(r"\b" + code + r"\b", words)
+                    and normalized(row["description"]) in words)
+
+    reach_by_tab("first matching code", lambda speech: matches(speech, rows[0]), maximum=8)
+    second = press("next matching code", "downArrow")
+    assert matches(second, rows[1]), second
+    first = press("return to first matching code", "upArrow")
+    assert matches(first, rows[0]), first
+    press("close Code lookup with Escape", "escape")
+    returned = press("verify focus returned to Code lookup", "NVDA+tab")
+    assert opener(returned), returned
+    record("verified search, result navigation and restored focus", rows=rows)
 
 
 def stop_demo():

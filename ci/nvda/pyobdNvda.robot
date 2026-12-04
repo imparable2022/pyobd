@@ -28,3 +28,8 @@ Live Data reads changing values and keeps focus through selection and favorite
     [Tags]    live-data
     Start Demo    Live Data
     Read Live Sensor And Controls
+
+Code lookup announces its title, results and restored focus
+    [Tags]    code-lookup
+    Start Demo    Code Lookup
+    Verify Code Lookup Dialog
