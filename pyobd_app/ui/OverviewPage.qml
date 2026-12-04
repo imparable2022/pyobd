@@ -40,13 +40,31 @@ ScrollView {
             Repeater {
                 model: appModel.overviewWidgets
                 delegate: Rectangle {
+                    id: widgetCard
                     required property int index
                     required property var modelData
                     width: modelData.size === "wide" ? widgetFlow.width : (widgetFlow.width - widgetFlow.spacing) / 2
                     height: root.editing ? 226 : 190
                     radius: 16
                     color: "white"
-                    border.color: "#dce3ec"
+                    border.color: semanticValue.activeFocus ? "#1858a8" : "#dce3ec"
+                    border.width: semanticValue.activeFocus ? 2 : 1
+
+                    AccessibleValueDisplay {
+                        id: semanticValue
+                        anchors.fill: parent
+                        visible: !root.editing && modelData.type !== "shortcut"
+                        accessibleRole: modelData.type === "graph" ? Accessible.Graphic : Accessible.StaticText
+                        accessibleName: modelData.type === "graph"
+                                        ? modelData.title
+                                        : modelData.title + ", " + (modelData.value || "Unavailable")
+                                          + (modelData.unit ? " " + modelData.unit : "")
+                        accessibleDescription: modelData.type === "graph"
+                                               ? "Current " + (modelData.value || "Unavailable")
+                                                 + (modelData.unit ? " " + modelData.unit : "")
+                                                 + (modelData.pid ? ". PID " + modelData.pid : "")
+                                               : (modelData.pid ? "PID " + modelData.pid : "")
+                    }
 
                     ColumnLayout {
                         anchors.fill: parent
@@ -54,18 +72,19 @@ ScrollView {
                         spacing: 8
                         RowLayout {
                             Layout.fillWidth: true
-                            Label { text: modelData.title; color: "#172033"; font.pixelSize: 16; font.bold: true; Layout.fillWidth: true }
-                            Label { text: modelData.pid || modelData.type; color: "#64748b"; font.pixelSize: 11 }
+                            Label { Accessible.ignored: true; text: modelData.title; color: "#172033"; font.pixelSize: 16; font.bold: true; Layout.fillWidth: true }
+                            Label { Accessible.ignored: true; text: modelData.pid || modelData.type; color: "#64748b"; font.pixelSize: 11 }
                         }
 
                         Row {
                             visible: modelData.type === "pid"
                             spacing: 8
-                            Label { text: modelData.value; color: modelData.available ? "#172033" : "#94a3b8"; font.pixelSize: 38; font.bold: true }
-                            Label { anchors.baseline: parent.children[0].baseline; text: modelData.unit; color: "#64748b" }
+                            Label { Accessible.ignored: true; text: modelData.value; color: modelData.available ? "#172033" : "#94a3b8"; font.pixelSize: 38; font.bold: true }
+                            Label { Accessible.ignored: true; anchors.baseline: parent.children[0].baseline; text: modelData.unit; color: "#64748b" }
                         }
 
                         ProgressBar {
+                            Accessible.ignored: true
                             visible: modelData.type === "pid"
                             Layout.fillWidth: true
                             value: modelData.progress
@@ -73,6 +92,7 @@ ScrollView {
 
                         Canvas {
                             id: compactGraph
+                            Accessible.ignored: true
                             visible: modelData.type === "graph"
                             Layout.fillWidth: true
                             Layout.fillHeight: true
@@ -106,6 +126,7 @@ ScrollView {
                         }
 
                         Label {
+                            Accessible.ignored: true
                             visible: modelData.type !== "pid" && modelData.type !== "graph" && modelData.type !== "shortcut"
                             Layout.fillWidth: true
                             Layout.fillHeight: true

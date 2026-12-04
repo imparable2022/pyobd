@@ -137,8 +137,26 @@ ColumnLayout {
                             ? Math.min(width, height) / 2
                             : (shape === "rectangle" ? 0 : 18)
                     color: "white"
-                    border.width: root.editing ? 2 : 1
-                    border.color: root.editing ? accent : "#dce3ec"
+                    border.width: root.editing || semanticValue.activeFocus ? 2 : 1
+                    border.color: root.editing ? accent : (semanticValue.activeFocus ? "#1858a8" : "#dce3ec")
+
+                    AccessibleValueDisplay {
+                        id: semanticValue
+                        anchors.fill: parent
+                        visible: !root.editing
+                        accessibleName: card.locked
+                                        ? card.title + ", locked"
+                                        : card.title + ", " + card.readingValue
+                                          + (card.unit ? " " + card.unit : "")
+                        accessibleDescription: card.locked
+                                               ? card.lockReason
+                                               : "PID " + card.pid
+                                                 + (card.centerPid
+                                                    ? ". Center " + card.centerReadingValue
+                                                      + (card.centerUnit ? " " + card.centerUnit : "")
+                                                      + ", PID " + card.centerPid
+                                                    : "")
+                    }
 
                     DragHandler {
                         target: card
@@ -161,6 +179,7 @@ ColumnLayout {
                             visible: card.shape !== "circle" || root.editing
                             Layout.fillWidth: true
                             Label {
+                                Accessible.ignored: true
                                 visible: card.shape !== "circle"
                                 text: card.title
                                 font.bold: true
@@ -172,7 +191,7 @@ ColumnLayout {
                                 elide: Text.ElideRight
                                 clip: true
                             }
-                            Label { visible: card.shape !== "circle"; text: card.pid; color: "#64748b"; font.pixelSize: 11 }
+                            Label { Accessible.ignored: true; visible: card.shape !== "circle"; text: card.pid; color: "#64748b"; font.pixelSize: 11 }
                             Item { visible: card.shape === "circle"; Layout.fillWidth: true }
                             ToolButton {
                                 visible: root.editing
@@ -211,13 +230,14 @@ ColumnLayout {
                             Layout.fillWidth: true
                             Layout.fillHeight: true
                             Layout.alignment: Qt.AlignCenter
-                            Label { anchors.horizontalCenter: parent.horizontalCenter; text: card.readingValue; font.pixelSize: 44; font.bold: true; color: "#172033" }
-                            Label { anchors.horizontalCenter: parent.horizontalCenter; text: card.unit; color: "#64748b"; font.pixelSize: 16 }
+                            Label { Accessible.ignored: true; anchors.horizontalCenter: parent.horizontalCenter; text: card.readingValue; font.pixelSize: 44; font.bold: true; color: "#172033" }
+                            Label { Accessible.ignored: true; anchors.horizontalCenter: parent.horizontalCenter; text: card.unit; color: "#64748b"; font.pixelSize: 16 }
                         }
 
                     }
 
                     Label {
+                        Accessible.ignored: true
                         visible: card.shape === "circle"
                         width: card.width * 0.62
                         anchors.horizontalCenter: parent.horizontalCenter
@@ -245,12 +265,14 @@ ColumnLayout {
                             width: Math.max(120, parent.width - 40)
                             spacing: 8
                             Label {
+                                Accessible.ignored: true
                                 anchors.horizontalCenter: parent.horizontalCenter
                                 text: "Locked"
                                 font.pixelSize: 18
                                 font.bold: true
                             }
                             Label {
+                                Accessible.ignored: true
                                 width: parent.width
                                 text: card.title
                                 font.bold: true
@@ -258,6 +280,7 @@ ColumnLayout {
                                 elide: Text.ElideRight
                             }
                             Label {
+                                Accessible.ignored: true
                                 width: parent.width
                                 text: card.lockReason
                                 color: "#64748b"

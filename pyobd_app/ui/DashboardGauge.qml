@@ -3,6 +3,7 @@ import QtQuick.Controls
 
 Item {
     id: root
+    Accessible.ignored: true
     property real gaugeValue: 0
     property real minimum: 0
     property real maximum: 100
@@ -82,6 +83,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         anchors.verticalCenterOffset: -height * 0.45
         Label {
+            Accessible.ignored: true
             width: parent.width
             text: root.displayValue
             font.pixelSize: 28
@@ -93,6 +95,6 @@ Item {
             elide: Text.ElideRight
             clip: true
         }
-        Label { width: parent.width; text: root.unit; color: "#64748b"; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight; clip: true }
+        Label { Accessible.ignored: true; width: parent.width; text: root.unit; color: "#64748b"; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight; clip: true }
     }
 }
