@@ -180,6 +180,22 @@
       "source": "HO2S Heater Control Circuit High",
       "translation": "Circuito de control del calefactor del sensor de oxígeno (HO2S): señal alta"
     },
+    "P0070": {
+      "source": "Ambient Air Temperature Sensor Circuit",
+      "translation": "Sensor de temperatura del aire ambiente: circuito"
+    },
+    "P0072": {
+      "source": "Ambient Air Temperature Sensor Circuit Low",
+      "translation": "Sensor de temperatura del aire ambiente: señal baja en el circuito"
+    },
+    "P0073": {
+      "source": "Ambient Air Temperature Sensor Circuit High",
+      "translation": "Sensor de temperatura del aire ambiente: señal alta en el circuito"
+    },
+    "P0074": {
+      "source": "Ambient Air Temperature Sensor Circuit Intermittent",
+      "translation": "Sensor de temperatura del aire ambiente: circuito intermitente"
+    },
     "P0075": {
       "source": "Intake Valve Control Solenoid Circuit",
       "translation": "Circuito del solenoide de control de la válvula de admisión"
@@ -328,6 +344,150 @@
       "source": "Throttle/Pedal Position Sensor/Switch 'A' Circuit Intermittent",
       "translation": "Circuito A del sensor o interruptor de posición del acelerador o pedal: funcionamiento intermitente"
     },
+    "P0130": {
+      "source": "O2 Sensor Circuit",
+      "translation": "Sensor de oxígeno: circuito"
+    },
+    "P0131": {
+      "source": "O2 Sensor Circuit Low Voltage",
+      "translation": "Sensor de oxígeno: voltaje bajo en el circuito"
+    },
+    "P0132": {
+      "source": "O2 Sensor Circuit High Voltage",
+      "translation": "Sensor de oxígeno: voltaje alto en el circuito"
+    },
+    "P0133": {
+      "source": "O2 Sensor Circuit Slow Response",
+      "translation": "Sensor de oxígeno: respuesta lenta del circuito"
+    },
+    "P0134": {
+      "source": "O2 Sensor Circuit No Activity Detected",
+      "translation": "Sensor de oxígeno: no se detectó actividad en el circuito"
+    },
+    "P0135": {
+      "source": "O2 Sensor Heater Circuit",
+      "translation": "Calefactor del sensor de oxígeno: circuito"
+    },
+    "P0136": {
+      "source": "O2 Sensor Circuit",
+      "translation": "Sensor de oxígeno: circuito"
+    },
+    "P0137": {
+      "source": "O2 Sensor Circuit Low Voltage",
+      "translation": "Sensor de oxígeno: voltaje bajo en el circuito"
+    },
+    "P0138": {
+      "source": "O2 Sensor Circuit High Voltage",
+      "translation": "Sensor de oxígeno: voltaje alto en el circuito"
+    },
+    "P0139": {
+      "source": "O2 Sensor Circuit Slow Response",
+      "translation": "Sensor de oxígeno: respuesta lenta del circuito"
+    },
+    "P0140": {
+      "source": "O2 Sensor Circuit No Activity Detected",
+      "translation": "Sensor de oxígeno: no se detectó actividad en el circuito"
+    },
+    "P0141": {
+      "source": "O2 Sensor Heater Circuit",
+      "translation": "Calefactor del sensor de oxígeno: circuito"
+    },
+    "P0142": {
+      "source": "O2 Sensor Circuit",
+      "translation": "Sensor de oxígeno: circuito"
+    },
+    "P0143": {
+      "source": "O2 Sensor Circuit Low Voltage",
+      "translation": "Sensor de oxígeno: voltaje bajo en el circuito"
+    },
+    "P0144": {
+      "source": "O2 Sensor Circuit High Voltage",
+      "translation": "Sensor de oxígeno: voltaje alto en el circuito"
+    },
+    "P0145": {
+      "source": "O2 Sensor Circuit Slow Response",
+      "translation": "Sensor de oxígeno: respuesta lenta del circuito"
+    },
+    "P0146": {
+      "source": "O2 Sensor Circuit No Activity Detected",
+      "translation": "Sensor de oxígeno: no se detectó actividad en el circuito"
+    },
+    "P0147": {
+      "source": "O2 Sensor Heater Circuit",
+      "translation": "Calefactor del sensor de oxígeno: circuito"
+    },
+    "P0150": {
+      "source": "O2 Sensor Circuit",
+      "translation": "Sensor de oxígeno: circuito"
+    },
+    "P0151": {
+      "source": "O2 Sensor Circuit Low Voltage",
+      "translation": "Sensor de oxígeno: voltaje bajo en el circuito"
+    },
+    "P0152": {
+      "source": "O2 Sensor Circuit High Voltage",
+      "translation": "Sensor de oxígeno: voltaje alto en el circuito"
+    },
+    "P0153": {
+      "source": "O2 Sensor Circuit Slow Response",
+      "translation": "Sensor de oxígeno: respuesta lenta del circuito"
+    },
+    "P0154": {
+      "source": "O2 Sensor Circuit No Activity Detected",
+      "translation": "Sensor de oxígeno: no se detectó actividad en el circuito"
+    },
+    "P0155": {
+      "source": "O2 Sensor Heater Circuit",
+      "translation": "Calefactor del sensor de oxígeno: circuito"
+    },
+    "P0156": {
+      "source": "O2 Sensor Circuit",
+      "translation": "Sensor de oxígeno: circuito"
+    },
+    "P0157": {
+      "source": "O2 Sensor Circuit Low Voltage",
+      "translation": "Sensor de oxígeno: voltaje bajo en el circuito"
+    },
+    "P0158": {
+      "source": "O2 Sensor Circuit High Voltage",
+      "translation": "Sensor de oxígeno: voltaje alto en el circuito"
+    },
+    "P0159": {
+      "source": "O2 Sensor Circuit Slow Response",
+      "translation": "Sensor de oxígeno: respuesta lenta del circuito"
+    },
+    "P0160": {
+      "source": "O2 Sensor Circuit No Activity Detected",
+      "translation": "Sensor de oxígeno: no se detectó actividad en el circuito"
+    },
+    "P0161": {
+      "source": "O2 Sensor Heater Circuit",
+      "translation": "Calefactor del sensor de oxígeno: circuito"
+    },
+    "P0162": {
+      "source": "O2 Sensor Circuit",
+      "translation": "Sensor de oxígeno: circuito"
+    },
+    "P0163": {
+      "source": "O2 Sensor Circuit Low Voltage",
+      "translation": "Sensor de oxígeno: voltaje bajo en el circuito"
+    },
+    "P0164": {
+      "source": "O2 Sensor Circuit High Voltage",
+      "translation": "Sensor de oxígeno: voltaje alto en el circuito"
+    },
+    "P0165": {
+      "source": "O2 Sensor Circuit Slow Response",
+      "translation": "Sensor de oxígeno: respuesta lenta del circuito"
+    },
+    "P0166": {
+      "source": "O2 Sensor Circuit No Activity Detected",
+      "translation": "Sensor de oxígeno: no se detectó actividad en el circuito"
+    },
+    "P0167": {
+      "source": "O2 Sensor Heater Circuit",
+      "translation": "Calefactor del sensor de oxígeno: circuito"
+    },
     "P0170": {
       "source": "Fuel Trim",
       "translation": "Corrección de la mezcla de combustible"
@@ -387,6 +547,14 @@
     "P0194": {
       "source": "Fuel Rail Pressure Sensor Circuit Intermittent",
       "translation": "Circuito del sensor de presión del riel de combustible: funcionamiento intermitente"
+    },
+    "P0195": {
+      "source": "Engine Oil Temperature Sensor",
+      "translation": "Sensor de temperatura del aceite del motor"
+    },
+    "P0199": {
+      "source": "Engine Oil Temperature Sensor Intermittent",
+      "translation": "Sensor de temperatura del aceite del motor: funcionamiento intermitente"
     },
     "P0200": {
       "source": "Injector Circuit/Open",
@@ -459,6 +627,26 @@
     "P0224": {
       "source": "Throttle/Pedal Position Sensor/Switch 'B' Circuit Intermittent",
       "translation": "Circuito B del sensor o interruptor de posición del acelerador o pedal: funcionamiento intermitente"
+    },
+    "P0225": {
+      "source": "Throttle/Pedal Position Sensor/Switch 'C' Circuit",
+      "translation": "Sensor o interruptor C de posición de la mariposa o el pedal: circuito"
+    },
+    "P0226": {
+      "source": "Throttle/Pedal Position Sensor/Switch 'C' Circuit Range/Performance",
+      "translation": "Sensor o interruptor C de posición de la mariposa o el pedal: rango o rendimiento del circuito"
+    },
+    "P0227": {
+      "source": "Throttle/Pedal Position Sensor/Switch 'C' Circuit Low",
+      "translation": "Sensor o interruptor C de posición de la mariposa o el pedal: señal baja en el circuito"
+    },
+    "P0228": {
+      "source": "Throttle/Pedal Position Sensor/Switch 'C' Circuit High",
+      "translation": "Sensor o interruptor C de posición de la mariposa o el pedal: señal alta en el circuito"
+    },
+    "P0229": {
+      "source": "Throttle/Pedal Position Sensor/Switch 'C' Circuit Intermittent",
+      "translation": "Sensor o interruptor C de posición de la mariposa o el pedal: circuito intermitente"
     },
     "P0261": {
       "source": "Cylinder 1 Injector Circuit Low",
@@ -788,6 +976,10 @@
       "source": "Camshaft Position Sensor 'A' Circuit Intermittent",
       "translation": "Circuito del sensor A de posición del árbol de levas: funcionamiento intermitente"
     },
+    "P0350": {
+      "source": "Ignition Coil Primary/Secondary Circuit",
+      "translation": "Bobina de encendido: circuito primario o secundario"
+    },
     "P0351": {
       "source": "Ignition Coil 'A' Primary/Secondary Circuit",
       "translation": "Circuito primario o secundario de la bobina de encendido A"
@@ -1084,9 +1276,69 @@
       "source": "Vehicle Speed Sensor 'A'",
       "translation": "Sensor de velocidad del vehículo A"
     },
+    "P0514": {
+      "source": "Battery Temperature Sensor Circuit Range/Performance",
+      "translation": "Sensor de temperatura de la batería: rango o rendimiento del circuito"
+    },
+    "P0515": {
+      "source": "Battery Temperature Sensor Circuit",
+      "translation": "Sensor de temperatura de la batería: circuito"
+    },
+    "P0516": {
+      "source": "Battery Temperature Sensor Circuit Low",
+      "translation": "Sensor de temperatura de la batería: señal baja en el circuito"
+    },
+    "P0517": {
+      "source": "Battery Temperature Sensor Circuit High",
+      "translation": "Sensor de temperatura de la batería: señal alta en el circuito"
+    },
     "P0520": {
       "source": "Engine Oil Pressure Sensor/Switch Circuit",
       "translation": "Circuito del sensor o interruptor de presión del aceite del motor"
+    },
+    "P0544": {
+      "source": "Exhaust Gas Temperature Sensor Circuit",
+      "translation": "Sensor de temperatura de los gases de escape: circuito"
+    },
+    "P0545": {
+      "source": "Exhaust Gas Temperature Sensor Circuit Low",
+      "translation": "Sensor de temperatura de los gases de escape: señal baja en el circuito"
+    },
+    "P0546": {
+      "source": "Exhaust Gas Temperature Sensor Circuit High",
+      "translation": "Sensor de temperatura de los gases de escape: señal alta en el circuito"
+    },
+    "P0547": {
+      "source": "Exhaust Gas Temperature Sensor Circuit",
+      "translation": "Sensor de temperatura de los gases de escape: circuito"
+    },
+    "P0548": {
+      "source": "Exhaust Gas Temperature Sensor Circuit Low",
+      "translation": "Sensor de temperatura de los gases de escape: señal baja en el circuito"
+    },
+    "P0549": {
+      "source": "Exhaust Gas Temperature Sensor Circuit High",
+      "translation": "Sensor de temperatura de los gases de escape: señal alta en el circuito"
+    },
+    "P0555": {
+      "source": "Brake Booster Pressure Sensor Circuit",
+      "translation": "Sensor de presión del servofreno: circuito"
+    },
+    "P0556": {
+      "source": "Brake Booster Pressure Sensor Circuit Range/Performance",
+      "translation": "Sensor de presión del servofreno: rango o rendimiento del circuito"
+    },
+    "P0557": {
+      "source": "Brake Booster Pressure Sensor Circuit Low Input",
+      "translation": "Sensor de presión del servofreno: señal de entrada baja"
+    },
+    "P0558": {
+      "source": "Brake Booster Pressure Sensor Circuit High Input",
+      "translation": "Sensor de presión del servofreno: señal de entrada alta"
+    },
+    "P0559": {
+      "source": "Brake Booster Pressure Sensor Circuit Intermittent",
+      "translation": "Sensor de presión del servofreno: circuito intermitente"
     },
     "P0562": {
       "source": "System Voltage Low",
@@ -1119,6 +1371,62 @@
     "P0581": {
       "source": "Cruise Control Multi-Function Input 'A' Circuit High",
       "translation": "Circuito A de entrada multifunción del control de crucero: señal alta"
+    },
+    "P0638": {
+      "source": "Throttle Actuator Control Range/Performance",
+      "translation": "Actuador de la mariposa del acelerador: rango o rendimiento del control"
+    },
+    "P0639": {
+      "source": "Throttle Actuator Control Range/Performance",
+      "translation": "Actuador de la mariposa del acelerador: rango o rendimiento del control"
+    },
+    "P0671": {
+      "source": "Cylinder 1 Glow Plug Circuit",
+      "translation": "Bujía de precalentamiento del cilindro 1: circuito"
+    },
+    "P0672": {
+      "source": "Cylinder 2 Glow Plug Circuit",
+      "translation": "Bujía de precalentamiento del cilindro 2: circuito"
+    },
+    "P0673": {
+      "source": "Cylinder 3 Glow Plug Circuit",
+      "translation": "Bujía de precalentamiento del cilindro 3: circuito"
+    },
+    "P0674": {
+      "source": "Cylinder 4 Glow Plug Circuit",
+      "translation": "Bujía de precalentamiento del cilindro 4: circuito"
+    },
+    "P0675": {
+      "source": "Cylinder 5 Glow Plug Circuit",
+      "translation": "Bujía de precalentamiento del cilindro 5: circuito"
+    },
+    "P0676": {
+      "source": "Cylinder 6 Glow Plug Circuit",
+      "translation": "Bujía de precalentamiento del cilindro 6: circuito"
+    },
+    "P0677": {
+      "source": "Cylinder 7 Glow Plug Circuit",
+      "translation": "Bujía de precalentamiento del cilindro 7: circuito"
+    },
+    "P0678": {
+      "source": "Cylinder 8 Glow Plug Circuit",
+      "translation": "Bujía de precalentamiento del cilindro 8: circuito"
+    },
+    "P0679": {
+      "source": "Cylinder 9 Glow Plug Circuit",
+      "translation": "Bujía de precalentamiento del cilindro 9: circuito"
+    },
+    "P0680": {
+      "source": "Cylinder 10 Glow Plug Circuit",
+      "translation": "Bujía de precalentamiento del cilindro 10: circuito"
+    },
+    "P0681": {
+      "source": "Cylinder 11 Glow Plug Circuit",
+      "translation": "Bujía de precalentamiento del cilindro 11: circuito"
+    },
+    "P0682": {
+      "source": "Cylinder 12 Glow Plug Circuit",
+      "translation": "Bujía de precalentamiento del cilindro 12: circuito"
     },
     "P0700": {
       "source": "Transmission Control System (MIL Request)",
@@ -1184,29 +1492,1485 @@
       "source": "Gear 5 Incorrect Ratio",
       "translation": "Relación incorrecta de la marcha 5"
     },
+    "P0745": {
+      "source": "Pressure Control Solenoid 'A'",
+      "translation": "Solenoide A de control de presión"
+    },
+    "P0746": {
+      "source": "Pressure Control Solenoid 'A' Performance or Stuck Off",
+      "translation": "Solenoide A de control de presión: problema de rendimiento o atascado en posición desactivada"
+    },
+    "P0747": {
+      "source": "Pressure Control Solenoid 'A' Stuck On",
+      "translation": "Solenoide A de control de presión: atascado en posición activada"
+    },
+    "P0748": {
+      "source": "Pressure Control Solenoid 'A' Electrical",
+      "translation": "Solenoide A de control de presión: falla eléctrica"
+    },
+    "P0749": {
+      "source": "Pressure Control Solenoid 'A' Intermittent",
+      "translation": "Solenoide A de control de presión: funcionamiento intermitente"
+    },
     "P0750": {
       "source": "Shift Solenoid 'A'",
       "translation": "Solenoide de cambio A"
+    },
+    "P0751": {
+      "source": "Shift Solenoid 'A' Performance or Stuck Off",
+      "translation": "Solenoide A de cambio: problema de rendimiento o atascado en posición desactivada"
+    },
+    "P0752": {
+      "source": "Shift Solenoid 'A' Stuck On",
+      "translation": "Solenoide A de cambio: atascado en posición activada"
+    },
+    "P0753": {
+      "source": "Shift Solenoid 'A' Electrical",
+      "translation": "Solenoide A de cambio: falla eléctrica"
+    },
+    "P0754": {
+      "source": "Shift Solenoid 'A' Intermittent",
+      "translation": "Solenoide A de cambio: funcionamiento intermitente"
     },
     "P0755": {
       "source": "Shift Solenoid 'B'",
       "translation": "Solenoide de cambio B"
     },
+    "P0756": {
+      "source": "Shift Solenoid 'B' Performance or Stuck Off",
+      "translation": "Solenoide B de cambio: problema de rendimiento o atascado en posición desactivada"
+    },
+    "P0757": {
+      "source": "Shift Solenoid 'B' Stuck On",
+      "translation": "Solenoide B de cambio: atascado en posición activada"
+    },
+    "P0758": {
+      "source": "Shift Solenoid 'B' Electrical",
+      "translation": "Solenoide B de cambio: falla eléctrica"
+    },
+    "P0759": {
+      "source": "Shift Solenoid 'B' Intermittent",
+      "translation": "Solenoide B de cambio: funcionamiento intermitente"
+    },
     "P0760": {
       "source": "Shift Solenoid 'C'",
       "translation": "Solenoide de cambio C"
+    },
+    "P0761": {
+      "source": "Shift Solenoid 'C' Performance or Stuck Off",
+      "translation": "Solenoide C de cambio: problema de rendimiento o atascado en posición desactivada"
+    },
+    "P0762": {
+      "source": "Shift Solenoid 'C' Stuck On",
+      "translation": "Solenoide C de cambio: atascado en posición activada"
+    },
+    "P0763": {
+      "source": "Shift Solenoid 'C' Electrical",
+      "translation": "Solenoide C de cambio: falla eléctrica"
+    },
+    "P0764": {
+      "source": "Shift Solenoid 'C' Intermittent",
+      "translation": "Solenoide C de cambio: funcionamiento intermitente"
     },
     "P0765": {
       "source": "Shift Solenoid 'D'",
       "translation": "Solenoide de cambio D"
     },
+    "P0766": {
+      "source": "Shift Solenoid 'D' Performance or Stuck Off",
+      "translation": "Solenoide D de cambio: problema de rendimiento o atascado en posición desactivada"
+    },
+    "P0767": {
+      "source": "Shift Solenoid 'D' Stuck On",
+      "translation": "Solenoide D de cambio: atascado en posición activada"
+    },
+    "P0768": {
+      "source": "Shift Solenoid 'D' Electrical",
+      "translation": "Solenoide D de cambio: falla eléctrica"
+    },
+    "P0769": {
+      "source": "Shift Solenoid 'D' Intermittent",
+      "translation": "Solenoide D de cambio: funcionamiento intermitente"
+    },
     "P0770": {
       "source": "Shift Solenoid 'E'",
       "translation": "Solenoide de cambio E"
     },
+    "P0771": {
+      "source": "Shift Solenoid 'E' Performance or Stuck Off",
+      "translation": "Solenoide E de cambio: problema de rendimiento o atascado en posición desactivada"
+    },
+    "P0772": {
+      "source": "Shift Solenoid 'E' Stuck On",
+      "translation": "Solenoide E de cambio: atascado en posición activada"
+    },
+    "P0773": {
+      "source": "Shift Solenoid 'E' Electrical",
+      "translation": "Solenoide E de cambio: falla eléctrica"
+    },
+    "P0774": {
+      "source": "Shift Solenoid 'E' Intermittent",
+      "translation": "Solenoide E de cambio: funcionamiento intermitente"
+    },
+    "P0775": {
+      "source": "Pressure Control Solenoid 'B'",
+      "translation": "Solenoide B de control de presión"
+    },
+    "P0777": {
+      "source": "Pressure Control Solenoid 'B' Stuck On",
+      "translation": "Solenoide B de control de presión: atascado en posición activada"
+    },
+    "P0778": {
+      "source": "Pressure Control Solenoid 'B' Electrical",
+      "translation": "Solenoide B de control de presión: falla eléctrica"
+    },
+    "P0779": {
+      "source": "Pressure Control Solenoid 'B' Intermittent",
+      "translation": "Solenoide B de control de presión: funcionamiento intermitente"
+    },
+    "P0795": {
+      "source": "Pressure Control Solenoid 'C'",
+      "translation": "Solenoide C de control de presión"
+    },
+    "P0797": {
+      "source": "Pressure Control Solenoid 'C' Stuck On",
+      "translation": "Solenoide C de control de presión: atascado en posición activada"
+    },
+    "P0798": {
+      "source": "Pressure Control Solenoid 'C' Electrical",
+      "translation": "Solenoide C de control de presión: falla eléctrica"
+    },
+    "P0799": {
+      "source": "Pressure Control Solenoid 'C' Intermittent",
+      "translation": "Solenoide C de control de presión: funcionamiento intermitente"
+    },
+    "P0840": {
+      "source": "Transmission Fluid Pressure Sensor/Switch 'A' Circuit",
+      "translation": "Sensor o interruptor A de presión del líquido de transmisión: circuito"
+    },
+    "P0841": {
+      "source": "Transmission Fluid Pressure Sensor/Switch 'A' Circuit Range/Performance",
+      "translation": "Sensor o interruptor A de presión del líquido de transmisión: rango o rendimiento del circuito"
+    },
+    "P0842": {
+      "source": "Transmission Fluid Pressure Sensor/Switch 'A' Circuit Low",
+      "translation": "Sensor o interruptor A de presión del líquido de transmisión: señal baja en el circuito"
+    },
+    "P0843": {
+      "source": "Transmission Fluid Pressure Sensor/Switch 'A' Circuit High",
+      "translation": "Sensor o interruptor A de presión del líquido de transmisión: señal alta en el circuito"
+    },
+    "P0844": {
+      "source": "Transmission Fluid Pressure Sensor/Switch 'A' Circuit Intermittent",
+      "translation": "Sensor o interruptor A de presión del líquido de transmisión: circuito intermitente"
+    },
+    "P0845": {
+      "source": "Transmission Fluid Pressure Sensor/Switch 'B' Circuit",
+      "translation": "Sensor o interruptor B de presión del líquido de transmisión: circuito"
+    },
+    "P0846": {
+      "source": "Transmission Fluid Pressure Sensor/Switch 'B' Circuit Range/Performance",
+      "translation": "Sensor o interruptor B de presión del líquido de transmisión: rango o rendimiento del circuito"
+    },
+    "P0847": {
+      "source": "Transmission Fluid Pressure Sensor/Switch 'B' Circuit Low",
+      "translation": "Sensor o interruptor B de presión del líquido de transmisión: señal baja en el circuito"
+    },
+    "P0848": {
+      "source": "Transmission Fluid Pressure Sensor/Switch 'B' Circuit High",
+      "translation": "Sensor o interruptor B de presión del líquido de transmisión: señal alta en el circuito"
+    },
+    "P0849": {
+      "source": "Transmission Fluid Pressure Sensor/Switch 'B' Circuit Intermittent",
+      "translation": "Sensor o interruptor B de presión del líquido de transmisión: circuito intermitente"
+    },
+    "P0870": {
+      "source": "Transmission Fluid Pressure Sensor/Switch 'C' Circuit",
+      "translation": "Sensor o interruptor C de presión del líquido de transmisión: circuito"
+    },
+    "P0871": {
+      "source": "Transmission Fluid Pressure Sensor/Switch 'C' Circuit Range/Performance",
+      "translation": "Sensor o interruptor C de presión del líquido de transmisión: rango o rendimiento del circuito"
+    },
+    "P0872": {
+      "source": "Transmission Fluid Pressure Sensor/Switch 'C' Circuit Low",
+      "translation": "Sensor o interruptor C de presión del líquido de transmisión: señal baja en el circuito"
+    },
+    "P0873": {
+      "source": "Transmission Fluid Pressure Sensor/Switch 'C' Circuit High",
+      "translation": "Sensor o interruptor C de presión del líquido de transmisión: señal alta en el circuito"
+    },
+    "P0874": {
+      "source": "Transmission Fluid Pressure Sensor/Switch 'C' Circuit Intermittent",
+      "translation": "Sensor o interruptor C de presión del líquido de transmisión: circuito intermitente"
+    },
+    "P0875": {
+      "source": "Transmission Fluid Pressure Sensor/Switch 'D' Circuit",
+      "translation": "Sensor o interruptor D de presión del líquido de transmisión: circuito"
+    },
+    "P0876": {
+      "source": "Transmission Fluid Pressure Sensor/Switch 'D' Circuit Range/Performance",
+      "translation": "Sensor o interruptor D de presión del líquido de transmisión: rango o rendimiento del circuito"
+    },
+    "P0877": {
+      "source": "Transmission Fluid Pressure Sensor/Switch 'D' Circuit Low",
+      "translation": "Sensor o interruptor D de presión del líquido de transmisión: señal baja en el circuito"
+    },
+    "P0878": {
+      "source": "Transmission Fluid Pressure Sensor/Switch 'D' Circuit High",
+      "translation": "Sensor o interruptor D de presión del líquido de transmisión: señal alta en el circuito"
+    },
+    "P0879": {
+      "source": "Transmission Fluid Pressure Sensor/Switch 'D' Circuit Intermittent",
+      "translation": "Sensor o interruptor D de presión del líquido de transmisión: circuito intermitente"
+    },
+    "P0932": {
+      "source": "Hydraulic Pressure Sensor Circuit",
+      "translation": "Sensor de presión hidráulica: circuito"
+    },
+    "P0934": {
+      "source": "Hydraulic Pressure Sensor Circuit Low",
+      "translation": "Sensor de presión hidráulica: señal baja en el circuito"
+    },
+    "P0935": {
+      "source": "Hydraulic Pressure Sensor Circuit High",
+      "translation": "Sensor de presión hidráulica: señal alta en el circuito"
+    },
+    "P0936": {
+      "source": "Hydraulic Pressure Sensor Circuit Intermittent",
+      "translation": "Sensor de presión hidráulica: circuito intermitente"
+    },
+    "P0937": {
+      "source": "Hydraulic Oil Temperature Sensor Circuit",
+      "translation": "Sensor de temperatura del aceite hidráulico: circuito"
+    },
+    "P0939": {
+      "source": "Hydraulic Oil Temperature Sensor Circuit Low",
+      "translation": "Sensor de temperatura del aceite hidráulico: señal baja en el circuito"
+    },
+    "P0940": {
+      "source": "Hydraulic Oil Temperature Sensor Circuit High",
+      "translation": "Sensor de temperatura del aceite hidráulico: señal alta en el circuito"
+    },
+    "P0941": {
+      "source": "Hydraulic Oil Temperature Sensor Circuit Intermittent",
+      "translation": "Sensor de temperatura del aceite hidráulico: circuito intermitente"
+    },
+    "P0960": {
+      "source": "Pressure Control Solenoid 'A' Control Circuit/Open",
+      "translation": "Solenoide A de control de presión: circuito de control abierto"
+    },
+    "P0961": {
+      "source": "Pressure Control Solenoid 'A' Control Circuit Range/Performance",
+      "translation": "Solenoide A de control de presión: rango o rendimiento del circuito de control"
+    },
+    "P0962": {
+      "source": "Pressure Control Solenoid 'A' Control Circuit Low",
+      "translation": "Solenoide A de control de presión: señal baja en el circuito de control"
+    },
+    "P0963": {
+      "source": "Pressure Control Solenoid 'A' Control Circuit High",
+      "translation": "Solenoide A de control de presión: señal alta en el circuito de control"
+    },
+    "P0964": {
+      "source": "Pressure Control Solenoid 'B' Control Circuit/Open",
+      "translation": "Solenoide B de control de presión: circuito de control abierto"
+    },
+    "P0965": {
+      "source": "Pressure Control Solenoid 'B' Control Circuit Range/Performance",
+      "translation": "Solenoide B de control de presión: rango o rendimiento del circuito de control"
+    },
+    "P0966": {
+      "source": "Pressure Control Solenoid 'B' Control Circuit Low",
+      "translation": "Solenoide B de control de presión: señal baja en el circuito de control"
+    },
+    "P0967": {
+      "source": "Pressure Control Solenoid 'B' Control Circuit High",
+      "translation": "Solenoide B de control de presión: señal alta en el circuito de control"
+    },
+    "P0968": {
+      "source": "Pressure Control Solenoid 'C' Control Circuit/Open",
+      "translation": "Solenoide C de control de presión: circuito de control abierto"
+    },
+    "P0969": {
+      "source": "Pressure Control Solenoid 'C' Control Circuit Range/Performance",
+      "translation": "Solenoide C de control de presión: rango o rendimiento del circuito de control"
+    },
+    "P0970": {
+      "source": "Pressure Control Solenoid 'C' Control Circuit Low",
+      "translation": "Solenoide C de control de presión: señal baja en el circuito de control"
+    },
+    "P0971": {
+      "source": "Pressure Control Solenoid 'C' Control Circuit High",
+      "translation": "Solenoide C de control de presión: señal alta en el circuito de control"
+    },
+    "P0972": {
+      "source": "Shift Solenoid 'A' Control Circuit Range/Performance",
+      "translation": "Solenoide A de cambio: rango o rendimiento del circuito de control"
+    },
+    "P0973": {
+      "source": "Shift Solenoid 'A' Control Circuit Low",
+      "translation": "Solenoide A de cambio: señal baja en el circuito de control"
+    },
+    "P0974": {
+      "source": "Shift Solenoid 'A' Control Circuit High",
+      "translation": "Solenoide A de cambio: señal alta en el circuito de control"
+    },
+    "P0975": {
+      "source": "Shift Solenoid 'B' Control Circuit Range/Performance",
+      "translation": "Solenoide B de cambio: rango o rendimiento del circuito de control"
+    },
+    "P0976": {
+      "source": "Shift Solenoid 'B' Control Circuit Low",
+      "translation": "Solenoide B de cambio: señal baja en el circuito de control"
+    },
+    "P0977": {
+      "source": "Shift Solenoid 'B' Control Circuit High",
+      "translation": "Solenoide B de cambio: señal alta en el circuito de control"
+    },
+    "P0978": {
+      "source": "Shift Solenoid 'C' Control Circuit Range/Performance",
+      "translation": "Solenoide C de cambio: rango o rendimiento del circuito de control"
+    },
+    "P0979": {
+      "source": "Shift Solenoid 'C' Control Circuit Low",
+      "translation": "Solenoide C de cambio: señal baja en el circuito de control"
+    },
+    "P0980": {
+      "source": "Shift Solenoid 'C' Control Circuit High",
+      "translation": "Solenoide C de cambio: señal alta en el circuito de control"
+    },
+    "P0981": {
+      "source": "Shift Solenoid 'D' Control Circuit Range/Performance",
+      "translation": "Solenoide D de cambio: rango o rendimiento del circuito de control"
+    },
+    "P0982": {
+      "source": "Shift Solenoid 'D' Control Circuit Low",
+      "translation": "Solenoide D de cambio: señal baja en el circuito de control"
+    },
+    "P0983": {
+      "source": "Shift Solenoid 'D' Control Circuit High",
+      "translation": "Solenoide D de cambio: señal alta en el circuito de control"
+    },
+    "P0984": {
+      "source": "Shift Solenoid 'E' Control Circuit Range/Performance",
+      "translation": "Solenoide E de cambio: rango o rendimiento del circuito de control"
+    },
+    "P0985": {
+      "source": "Shift Solenoid 'E' Control Circuit Low",
+      "translation": "Solenoide E de cambio: señal baja en el circuito de control"
+    },
+    "P0986": {
+      "source": "Shift Solenoid 'E' Control Circuit High",
+      "translation": "Solenoide E de cambio: señal alta en el circuito de control"
+    },
+    "P0987": {
+      "source": "Transmission Fluid Pressure Sensor/Switch 'E' Circuit",
+      "translation": "Sensor o interruptor E de presión del líquido de transmisión: circuito"
+    },
+    "P0988": {
+      "source": "Transmission Fluid Pressure Sensor/Switch 'E' Circuit Range/Performance",
+      "translation": "Sensor o interruptor E de presión del líquido de transmisión: rango o rendimiento del circuito"
+    },
+    "P0989": {
+      "source": "Transmission Fluid Pressure Sensor/Switch 'E' Circuit Low",
+      "translation": "Sensor o interruptor E de presión del líquido de transmisión: señal baja en el circuito"
+    },
+    "P0990": {
+      "source": "Transmission Fluid Pressure Sensor/Switch 'E' Circuit High",
+      "translation": "Sensor o interruptor E de presión del líquido de transmisión: señal alta en el circuito"
+    },
+    "P0991": {
+      "source": "Transmission Fluid Pressure Sensor/Switch 'E' Circuit Intermittent",
+      "translation": "Sensor o interruptor E de presión del líquido de transmisión: circuito intermitente"
+    },
+    "P0992": {
+      "source": "Transmission Fluid Pressure Sensor/Switch 'F' Circuit",
+      "translation": "Sensor o interruptor F de presión del líquido de transmisión: circuito"
+    },
+    "P0993": {
+      "source": "Transmission Fluid Pressure Sensor/Switch 'F' Circuit Range/Performance",
+      "translation": "Sensor o interruptor F de presión del líquido de transmisión: rango o rendimiento del circuito"
+    },
+    "P0994": {
+      "source": "Transmission Fluid Pressure Sensor/Switch 'F' Circuit Low",
+      "translation": "Sensor o interruptor F de presión del líquido de transmisión: señal baja en el circuito"
+    },
+    "P0995": {
+      "source": "Transmission Fluid Pressure Sensor/Switch 'F' Circuit High",
+      "translation": "Sensor o interruptor F de presión del líquido de transmisión: señal alta en el circuito"
+    },
+    "P0996": {
+      "source": "Transmission Fluid Pressure Sensor/Switch 'F' Circuit Intermittent",
+      "translation": "Sensor o interruptor F de presión del líquido de transmisión: circuito intermitente"
+    },
+    "P0997": {
+      "source": "Shift Solenoid 'F' Control Circuit Range/Performance",
+      "translation": "Solenoide F de cambio: rango o rendimiento del circuito de control"
+    },
+    "P0998": {
+      "source": "Shift Solenoid 'F' Control Circuit Low",
+      "translation": "Solenoide F de cambio: señal baja en el circuito de control"
+    },
+    "P0999": {
+      "source": "Shift Solenoid 'F' Control Circuit High",
+      "translation": "Solenoide F de cambio: señal alta en el circuito de control"
+    },
+    "P2031": {
+      "source": "Exhaust Gas Temperature Sensor Circuit",
+      "translation": "Sensor de temperatura de los gases de escape: circuito"
+    },
+    "P2032": {
+      "source": "Exhaust Gas Temperature Sensor Circuit Low",
+      "translation": "Sensor de temperatura de los gases de escape: señal baja en el circuito"
+    },
+    "P2033": {
+      "source": "Exhaust Gas Temperature Sensor Circuit High",
+      "translation": "Sensor de temperatura de los gases de escape: señal alta en el circuito"
+    },
+    "P2034": {
+      "source": "Exhaust Gas Temperature Sensor Circuit",
+      "translation": "Sensor de temperatura de los gases de escape: circuito"
+    },
+    "P2035": {
+      "source": "Exhaust Gas Temperature Sensor Circuit Low",
+      "translation": "Sensor de temperatura de los gases de escape: señal baja en el circuito"
+    },
+    "P2036": {
+      "source": "Exhaust Gas Temperature Sensor Circuit High",
+      "translation": "Sensor de temperatura de los gases de escape: señal alta en el circuito"
+    },
+    "P2037": {
+      "source": "Reductant Injection Air Pressure Sensor Circuit",
+      "translation": "Sensor de presión de aire de la inyección de agente reductor: circuito"
+    },
+    "P2038": {
+      "source": "Reductant Injection Air Pressure Sensor Circuit Range/Performance",
+      "translation": "Sensor de presión de aire de la inyección de agente reductor: rango o rendimiento del circuito"
+    },
+    "P2039": {
+      "source": "Reductant Injection Air Pressure Sensor Circuit Low Input",
+      "translation": "Sensor de presión de aire de la inyección de agente reductor: señal de entrada baja"
+    },
+    "P2040": {
+      "source": "Reductant Injection Air Pressure Sensor Circuit High Input",
+      "translation": "Sensor de presión de aire de la inyección de agente reductor: señal de entrada alta"
+    },
+    "P2041": {
+      "source": "Reductant Injection Air Pressure Sensor Circuit Intermittent",
+      "translation": "Sensor de presión de aire de la inyección de agente reductor: circuito intermitente"
+    },
+    "P2042": {
+      "source": "Reductant Temperature Sensor Circuit",
+      "translation": "Sensor de temperatura del agente reductor: circuito"
+    },
+    "P2043": {
+      "source": "Reductant Temperature Sensor Circuit Range/Performance",
+      "translation": "Sensor de temperatura del agente reductor: rango o rendimiento del circuito"
+    },
+    "P2044": {
+      "source": "Reductant Temperature Sensor Circuit Low Input",
+      "translation": "Sensor de temperatura del agente reductor: señal de entrada baja"
+    },
+    "P2045": {
+      "source": "Reductant Temperature Sensor Circuit High Input",
+      "translation": "Sensor de temperatura del agente reductor: señal de entrada alta"
+    },
+    "P2046": {
+      "source": "Reductant Temperature Sensor Circuit Intermittent",
+      "translation": "Sensor de temperatura del agente reductor: circuito intermitente"
+    },
+    "P2080": {
+      "source": "Exhaust Gas Temperature Sensor Circuit Range/Performance",
+      "translation": "Sensor de temperatura de los gases de escape: rango o rendimiento del circuito"
+    },
+    "P2081": {
+      "source": "Exhaust Gas Temperature Sensor Circuit Intermittent",
+      "translation": "Sensor de temperatura de los gases de escape: circuito intermitente"
+    },
+    "P2082": {
+      "source": "Exhaust Gas Temperature Sensor Circuit Range/Performance",
+      "translation": "Sensor de temperatura de los gases de escape: rango o rendimiento del circuito"
+    },
+    "P2083": {
+      "source": "Exhaust Gas Temperature Sensor Circuit Intermittent",
+      "translation": "Sensor de temperatura de los gases de escape: circuito intermitente"
+    },
+    "P2084": {
+      "source": "Exhaust Gas Temperature Sensor Circuit Range/Performance",
+      "translation": "Sensor de temperatura de los gases de escape: rango o rendimiento del circuito"
+    },
+    "P2085": {
+      "source": "Exhaust Gas Temperature Sensor Circuit Intermittent",
+      "translation": "Sensor de temperatura de los gases de escape: circuito intermitente"
+    },
+    "P2086": {
+      "source": "Exhaust Gas Temperature Sensor Circuit Range/Performance",
+      "translation": "Sensor de temperatura de los gases de escape: rango o rendimiento del circuito"
+    },
+    "P2087": {
+      "source": "Exhaust Gas Temperature Sensor Circuit Intermittent",
+      "translation": "Sensor de temperatura de los gases de escape: circuito intermitente"
+    },
+    "P2120": {
+      "source": "Throttle/Pedal Position Sensor/Switch 'D' Circuit",
+      "translation": "Sensor o interruptor D de posición de la mariposa o el pedal: circuito"
+    },
+    "P2121": {
+      "source": "Throttle/Pedal Position Sensor/Switch 'D' Circuit Range/Performance",
+      "translation": "Sensor o interruptor D de posición de la mariposa o el pedal: rango o rendimiento del circuito"
+    },
+    "P2122": {
+      "source": "Throttle/Pedal Position Sensor/Switch 'D' Circuit Low Input",
+      "translation": "Sensor o interruptor D de posición de la mariposa o el pedal: señal de entrada baja"
+    },
+    "P2123": {
+      "source": "Throttle/Pedal Position Sensor/Switch 'D' Circuit High Input",
+      "translation": "Sensor o interruptor D de posición de la mariposa o el pedal: señal de entrada alta"
+    },
+    "P2124": {
+      "source": "Throttle/Pedal Position Sensor/Switch 'D' Circuit Intermittent",
+      "translation": "Sensor o interruptor D de posición de la mariposa o el pedal: circuito intermitente"
+    },
+    "P2125": {
+      "source": "Throttle/Pedal Position Sensor/Switch 'E' Circuit",
+      "translation": "Sensor o interruptor E de posición de la mariposa o el pedal: circuito"
+    },
+    "P2126": {
+      "source": "Throttle/Pedal Position Sensor/Switch 'E' Circuit Range/Performance",
+      "translation": "Sensor o interruptor E de posición de la mariposa o el pedal: rango o rendimiento del circuito"
+    },
+    "P2127": {
+      "source": "Throttle/Pedal Position Sensor/Switch 'E' Circuit Low Input",
+      "translation": "Sensor o interruptor E de posición de la mariposa o el pedal: señal de entrada baja"
+    },
+    "P2128": {
+      "source": "Throttle/Pedal Position Sensor/Switch 'E' Circuit High Input",
+      "translation": "Sensor o interruptor E de posición de la mariposa o el pedal: señal de entrada alta"
+    },
+    "P2129": {
+      "source": "Throttle/Pedal Position Sensor/Switch 'E' Circuit Intermittent",
+      "translation": "Sensor o interruptor E de posición de la mariposa o el pedal: circuito intermitente"
+    },
+    "P2130": {
+      "source": "Throttle/Pedal Position Sensor/Switch 'F' Circuit",
+      "translation": "Sensor o interruptor F de posición de la mariposa o el pedal: circuito"
+    },
+    "P2132": {
+      "source": "Throttle/Pedal Position Sensor/Switch 'F' Circuit Low Input",
+      "translation": "Sensor o interruptor F de posición de la mariposa o el pedal: señal de entrada baja"
+    },
+    "P2133": {
+      "source": "Throttle/Pedal Position Sensor/Switch 'F' Circuit High Input",
+      "translation": "Sensor o interruptor F de posición de la mariposa o el pedal: señal de entrada alta"
+    },
+    "P2134": {
+      "source": "Throttle/Pedal Position Sensor/Switch 'F' Circuit Intermittent",
+      "translation": "Sensor o interruptor F de posición de la mariposa o el pedal: circuito intermitente"
+    },
+    "P2146": {
+      "source": "Fuel Injector Group 'A' Supply Voltage Circuit/Open",
+      "translation": "Grupo A de inyectores de combustible: circuito de alimentación abierto"
+    },
+    "P2147": {
+      "source": "Fuel Injector Group 'A' Supply Voltage Circuit Low",
+      "translation": "Grupo A de inyectores de combustible: señal baja en el circuito de alimentación"
+    },
+    "P2148": {
+      "source": "Fuel Injector Group 'A' Supply Voltage Circuit High",
+      "translation": "Grupo A de inyectores de combustible: señal alta en el circuito de alimentación"
+    },
+    "P2149": {
+      "source": "Fuel Injector Group 'B' Supply Voltage Circuit/Open",
+      "translation": "Grupo B de inyectores de combustible: circuito de alimentación abierto"
+    },
+    "P2150": {
+      "source": "Fuel Injector Group 'B' Supply Voltage Circuit Low",
+      "translation": "Grupo B de inyectores de combustible: señal baja en el circuito de alimentación"
+    },
+    "P2151": {
+      "source": "Fuel Injector Group 'B' Supply Voltage Circuit High",
+      "translation": "Grupo B de inyectores de combustible: señal alta en el circuito de alimentación"
+    },
+    "P2152": {
+      "source": "Fuel Injector Group 'C' Supply Voltage Circuit/Open",
+      "translation": "Grupo C de inyectores de combustible: circuito de alimentación abierto"
+    },
+    "P2153": {
+      "source": "Fuel Injector Group 'C' Supply Voltage Circuit Low",
+      "translation": "Grupo C de inyectores de combustible: señal baja en el circuito de alimentación"
+    },
+    "P2154": {
+      "source": "Fuel Injector Group 'C' Supply Voltage Circuit High",
+      "translation": "Grupo C de inyectores de combustible: señal alta en el circuito de alimentación"
+    },
+    "P2155": {
+      "source": "Fuel Injector Group 'D' Supply Voltage Circuit/Open",
+      "translation": "Grupo D de inyectores de combustible: circuito de alimentación abierto"
+    },
+    "P2156": {
+      "source": "Fuel Injector Group 'D' Supply Voltage Circuit Low",
+      "translation": "Grupo D de inyectores de combustible: señal baja en el circuito de alimentación"
+    },
+    "P2157": {
+      "source": "Fuel Injector Group 'D' Supply Voltage Circuit High",
+      "translation": "Grupo D de inyectores de combustible: señal alta en el circuito de alimentación"
+    },
+    "P2200": {
+      "source": "NOx Sensor Circuit",
+      "translation": "Sensor de NOx: circuito"
+    },
+    "P2201": {
+      "source": "NOx Sensor Circuit Range/Performance",
+      "translation": "Sensor de NOx: rango o rendimiento del circuito"
+    },
+    "P2202": {
+      "source": "NOx Sensor Circuit Low Input",
+      "translation": "Sensor de NOx: señal de entrada baja"
+    },
+    "P2203": {
+      "source": "NOx Sensor Circuit High Input",
+      "translation": "Sensor de NOx: señal de entrada alta"
+    },
+    "P2204": {
+      "source": "NOx Sensor Circuit Intermittent Input",
+      "translation": "Sensor de NOx: señal de entrada intermitente"
+    },
+    "P2205": {
+      "source": "NOx Sensor Heater Control Circuit/Open",
+      "translation": "Calefactor del sensor de NOx: circuito de control abierto"
+    },
+    "P2206": {
+      "source": "NOx Sensor Heater Control Circuit Low",
+      "translation": "Calefactor del sensor de NOx: señal baja en el circuito de control"
+    },
+    "P2207": {
+      "source": "NOx Sensor Heater Control Circuit High",
+      "translation": "Calefactor del sensor de NOx: señal alta en el circuito de control"
+    },
+    "P2208": {
+      "source": "NOx Sensor Heater Sense Circuit",
+      "translation": "Calefactor del sensor de NOx: circuito de detección"
+    },
+    "P2209": {
+      "source": "NOx Sensor Heater Sense Circuit Range/Performance",
+      "translation": "Calefactor del sensor de NOx: rango o rendimiento del circuito de detección"
+    },
+    "P2210": {
+      "source": "NOx Sensor Heater Sense Circuit Low Input",
+      "translation": "Calefactor del sensor de NOx: señal de entrada baja en el circuito de detección"
+    },
+    "P2211": {
+      "source": "NOx Sensor Heater Sense Circuit High Input",
+      "translation": "Calefactor del sensor de NOx: señal de entrada alta en el circuito de detección"
+    },
+    "P2212": {
+      "source": "NOx Sensor Heater Sense Circuit Intermittent",
+      "translation": "Calefactor del sensor de NOx: circuito de detección intermitente"
+    },
+    "P2213": {
+      "source": "NOx Sensor Circuit",
+      "translation": "Sensor de NOx: circuito"
+    },
+    "P2214": {
+      "source": "NOx Sensor Circuit Range/Performance",
+      "translation": "Sensor de NOx: rango o rendimiento del circuito"
+    },
+    "P2215": {
+      "source": "NOx Sensor Circuit Low Input",
+      "translation": "Sensor de NOx: señal de entrada baja"
+    },
+    "P2216": {
+      "source": "NOx Sensor Circuit High Input",
+      "translation": "Sensor de NOx: señal de entrada alta"
+    },
+    "P2217": {
+      "source": "NOx Sensor Circuit Intermittent Input",
+      "translation": "Sensor de NOx: señal de entrada intermitente"
+    },
+    "P2218": {
+      "source": "NOx Sensor Heater Control Circuit/Open",
+      "translation": "Calefactor del sensor de NOx: circuito de control abierto"
+    },
+    "P2219": {
+      "source": "NOx Sensor Heater Control Circuit Low",
+      "translation": "Calefactor del sensor de NOx: señal baja en el circuito de control"
+    },
+    "P2220": {
+      "source": "NOx Sensor Heater Control Circuit High",
+      "translation": "Calefactor del sensor de NOx: señal alta en el circuito de control"
+    },
+    "P2221": {
+      "source": "NOx Sensor Heater Sense Circuit",
+      "translation": "Calefactor del sensor de NOx: circuito de detección"
+    },
+    "P2222": {
+      "source": "NOx Sensor Heater Sense Circuit Range/Performance",
+      "translation": "Calefactor del sensor de NOx: rango o rendimiento del circuito de detección"
+    },
+    "P2223": {
+      "source": "NOx Sensor Heater Sense Circuit Low",
+      "translation": "Calefactor del sensor de NOx: señal baja en el circuito de detección"
+    },
+    "P2224": {
+      "source": "NOx Sensor Heater Sense Circuit High",
+      "translation": "Calefactor del sensor de NOx: señal alta en el circuito de detección"
+    },
+    "P2225": {
+      "source": "NOx Sensor Heater Sense Circuit Intermittent",
+      "translation": "Calefactor del sensor de NOx: circuito de detección intermitente"
+    },
+    "P2300": {
+      "source": "Ignition Coil 'A' Primary Control Circuit Low",
+      "translation": "Bobina de encendido A: señal baja en el circuito de control primario"
+    },
+    "P2301": {
+      "source": "Ignition Coil 'A' Primary Control Circuit High",
+      "translation": "Bobina de encendido A: señal alta en el circuito de control primario"
+    },
+    "P2302": {
+      "source": "Ignition Coil 'A' Secondary Circuit",
+      "translation": "Bobina de encendido A: circuito secundario"
+    },
+    "P2303": {
+      "source": "Ignition Coil 'B' Primary Control Circuit Low",
+      "translation": "Bobina de encendido B: señal baja en el circuito de control primario"
+    },
+    "P2304": {
+      "source": "Ignition Coil 'B' Primary Control Circuit High",
+      "translation": "Bobina de encendido B: señal alta en el circuito de control primario"
+    },
+    "P2305": {
+      "source": "Ignition Coil 'B' Secondary Circuit",
+      "translation": "Bobina de encendido B: circuito secundario"
+    },
+    "P2306": {
+      "source": "Ignition Coil 'C' Primary Control Circuit Low",
+      "translation": "Bobina de encendido C: señal baja en el circuito de control primario"
+    },
+    "P2307": {
+      "source": "Ignition Coil 'C' Primary Control Circuit High",
+      "translation": "Bobina de encendido C: señal alta en el circuito de control primario"
+    },
+    "P2308": {
+      "source": "Ignition Coil 'C' Secondary Circuit",
+      "translation": "Bobina de encendido C: circuito secundario"
+    },
+    "P2309": {
+      "source": "Ignition Coil 'D' Primary Control Circuit Low",
+      "translation": "Bobina de encendido D: señal baja en el circuito de control primario"
+    },
+    "P2310": {
+      "source": "Ignition Coil 'D' Primary Control Circuit High",
+      "translation": "Bobina de encendido D: señal alta en el circuito de control primario"
+    },
+    "P2311": {
+      "source": "Ignition Coil 'D' Secondary Circuit",
+      "translation": "Bobina de encendido D: circuito secundario"
+    },
+    "P2312": {
+      "source": "Ignition Coil 'E' Primary Control Circuit Low",
+      "translation": "Bobina de encendido E: señal baja en el circuito de control primario"
+    },
+    "P2313": {
+      "source": "Ignition Coil 'E' Primary Control Circuit High",
+      "translation": "Bobina de encendido E: señal alta en el circuito de control primario"
+    },
+    "P2314": {
+      "source": "Ignition Coil 'E' Secondary Circuit",
+      "translation": "Bobina de encendido E: circuito secundario"
+    },
+    "P2315": {
+      "source": "Ignition Coil 'F' Primary Control Circuit Low",
+      "translation": "Bobina de encendido F: señal baja en el circuito de control primario"
+    },
+    "P2316": {
+      "source": "Ignition Coil 'F' Primary Control Circuit High",
+      "translation": "Bobina de encendido F: señal alta en el circuito de control primario"
+    },
+    "P2317": {
+      "source": "Ignition Coil 'F' Secondary Circuit",
+      "translation": "Bobina de encendido F: circuito secundario"
+    },
+    "P2318": {
+      "source": "Ignition Coil 'G' Primary Control Circuit Low",
+      "translation": "Bobina de encendido G: señal baja en el circuito de control primario"
+    },
+    "P2319": {
+      "source": "Ignition Coil 'G' Primary Control Circuit High",
+      "translation": "Bobina de encendido G: señal alta en el circuito de control primario"
+    },
+    "P2320": {
+      "source": "Ignition Coil 'G' Secondary Circuit",
+      "translation": "Bobina de encendido G: circuito secundario"
+    },
+    "P2321": {
+      "source": "Ignition Coil 'H' Primary Control Circuit Low",
+      "translation": "Bobina de encendido H: señal baja en el circuito de control primario"
+    },
+    "P2322": {
+      "source": "Ignition Coil 'H' Primary Control Circuit High",
+      "translation": "Bobina de encendido H: señal alta en el circuito de control primario"
+    },
+    "P2323": {
+      "source": "Ignition Coil 'H' Secondary Circuit",
+      "translation": "Bobina de encendido H: circuito secundario"
+    },
+    "P2324": {
+      "source": "Ignition Coil 'I' Primary Control Circuit Low",
+      "translation": "Bobina de encendido I: señal baja en el circuito de control primario"
+    },
+    "P2325": {
+      "source": "Ignition Coil 'I' Primary Control Circuit High",
+      "translation": "Bobina de encendido I: señal alta en el circuito de control primario"
+    },
+    "P2326": {
+      "source": "Ignition Coil 'I' Secondary Circuit",
+      "translation": "Bobina de encendido I: circuito secundario"
+    },
+    "P2327": {
+      "source": "Ignition Coil 'J' Primary Control Circuit Low",
+      "translation": "Bobina de encendido J: señal baja en el circuito de control primario"
+    },
+    "P2328": {
+      "source": "Ignition Coil 'J' Primary Control Circuit High",
+      "translation": "Bobina de encendido J: señal alta en el circuito de control primario"
+    },
+    "P2329": {
+      "source": "Ignition Coil 'J' Secondary Circuit",
+      "translation": "Bobina de encendido J: circuito secundario"
+    },
+    "P2330": {
+      "source": "Ignition Coil 'K' Primary Control Circuit Low",
+      "translation": "Bobina de encendido K: señal baja en el circuito de control primario"
+    },
+    "P2331": {
+      "source": "Ignition Coil 'K' Primary Control Circuit High",
+      "translation": "Bobina de encendido K: señal alta en el circuito de control primario"
+    },
+    "P2332": {
+      "source": "Ignition Coil 'K' Secondary Circuit",
+      "translation": "Bobina de encendido K: circuito secundario"
+    },
+    "P2333": {
+      "source": "Ignition Coil 'L' Primary Control Circuit Low",
+      "translation": "Bobina de encendido L: señal baja en el circuito de control primario"
+    },
+    "P2334": {
+      "source": "Ignition Coil 'L' Primary Control Circuit High",
+      "translation": "Bobina de encendido L: señal alta en el circuito de control primario"
+    },
+    "P2335": {
+      "source": "Ignition Coil 'L' Secondary Circuit",
+      "translation": "Bobina de encendido L: circuito secundario"
+    },
+    "P2645": {
+      "source": "'A' Rocker Arm Actuator Control Circuit/Open",
+      "translation": "Actuador A del balancín: circuito de control abierto"
+    },
+    "P2646": {
+      "source": "'A' Rocker Arm Actuator System Performance or Stuck Off",
+      "translation": "Actuador A del balancín: problema de rendimiento o atascado en posición desactivada"
+    },
+    "P2647": {
+      "source": "'A' Rocker Arm Actuator System Stuck On",
+      "translation": "Actuador A del balancín: atascado en posición activada"
+    },
+    "P2648": {
+      "source": "'A' Rocker Arm Actuator Control Circuit Low",
+      "translation": "Actuador A del balancín: señal baja en el circuito de control"
+    },
+    "P2649": {
+      "source": "'A' Rocker Arm Actuator Control Circuit High",
+      "translation": "Actuador A del balancín: señal alta en el circuito de control"
+    },
+    "P2650": {
+      "source": "'B' Rocker Arm Actuator Control Circuit/Open",
+      "translation": "Actuador B del balancín: circuito de control abierto"
+    },
+    "P2651": {
+      "source": "'B' Rocker Arm Actuator System Performance or Stuck Off",
+      "translation": "Actuador B del balancín: problema de rendimiento o atascado en posición desactivada"
+    },
+    "P2652": {
+      "source": "'B' Rocker Arm Actuator System Stuck On",
+      "translation": "Actuador B del balancín: atascado en posición activada"
+    },
+    "P2653": {
+      "source": "'B' Rocker Arm Actuator Control Circuit Low",
+      "translation": "Actuador B del balancín: señal baja en el circuito de control"
+    },
+    "P2654": {
+      "source": "'B' Rocker Arm Actuator Control Circuit High",
+      "translation": "Actuador B del balancín: señal alta en el circuito de control"
+    },
+    "P2655": {
+      "source": "'A' Rocker Arm Actuator Control Circuit/Open",
+      "translation": "Actuador A del balancín: circuito de control abierto"
+    },
+    "P2656": {
+      "source": "'A' Rocker Arm Actuator System Performance or Stuck Off",
+      "translation": "Actuador A del balancín: problema de rendimiento o atascado en posición desactivada"
+    },
+    "P2657": {
+      "source": "'A' Rocker Arm Actuator System Stuck On",
+      "translation": "Actuador A del balancín: atascado en posición activada"
+    },
+    "P2658": {
+      "source": "'A' Rocker Arm Actuator Control Circuit Low",
+      "translation": "Actuador A del balancín: señal baja en el circuito de control"
+    },
+    "P2659": {
+      "source": "'A' Rocker Arm Actuator Control Circuit High",
+      "translation": "Actuador A del balancín: señal alta en el circuito de control"
+    },
+    "P2660": {
+      "source": "'B' Rocker Arm Actuator Control Circuit/Open",
+      "translation": "Actuador B del balancín: circuito de control abierto"
+    },
+    "P2661": {
+      "source": "'B' Rocker Arm Actuator System Performance or Stuck Off",
+      "translation": "Actuador B del balancín: problema de rendimiento o atascado en posición desactivada"
+    },
+    "P2662": {
+      "source": "'B' Rocker Arm Actuator System Stuck On",
+      "translation": "Actuador B del balancín: atascado en posición activada"
+    },
+    "P2663": {
+      "source": "'B' Rocker Arm Actuator Control Circuit Low",
+      "translation": "Actuador B del balancín: señal baja en el circuito de control"
+    },
+    "P2664": {
+      "source": "'B' Rocker Arm Actuator Control Circuit High",
+      "translation": "Actuador B del balancín: señal alta en el circuito de control"
+    },
     "P2706": {
       "source": "Shift Solenoid 'F'",
       "translation": "Solenoide de cambio F"
+    },
+    "P2707": {
+      "source": "Shift Solenoid 'F' Performance or Stuck Off",
+      "translation": "Solenoide F de cambio: problema de rendimiento o atascado en posición desactivada"
+    },
+    "P2708": {
+      "source": "Shift Solenoid 'F' Stuck On",
+      "translation": "Solenoide F de cambio: atascado en posición activada"
+    },
+    "P2709": {
+      "source": "Shift Solenoid 'F' Electrical",
+      "translation": "Solenoide F de cambio: falla eléctrica"
+    },
+    "P2710": {
+      "source": "Shift Solenoid 'F' Intermittent",
+      "translation": "Solenoide F de cambio: funcionamiento intermitente"
+    },
+    "P2713": {
+      "source": "Pressure Control Solenoid 'D'",
+      "translation": "Solenoide D de control de presión"
+    },
+    "P2714": {
+      "source": "Pressure Control Solenoid 'D' Performance or Stuck Off",
+      "translation": "Solenoide D de control de presión: problema de rendimiento o atascado en posición desactivada"
+    },
+    "P2715": {
+      "source": "Pressure Control Solenoid 'D' Stuck On",
+      "translation": "Solenoide D de control de presión: atascado en posición activada"
+    },
+    "P2716": {
+      "source": "Pressure Control Solenoid 'D' Electrical",
+      "translation": "Solenoide D de control de presión: falla eléctrica"
+    },
+    "P2717": {
+      "source": "Pressure Control Solenoid 'D' Intermittent",
+      "translation": "Solenoide D de control de presión: funcionamiento intermitente"
+    },
+    "P2719": {
+      "source": "Pressure Control Solenoid 'D' Control Circuit Range/Performance",
+      "translation": "Solenoide D de control de presión: rango o rendimiento del circuito de control"
+    },
+    "P2720": {
+      "source": "Pressure Control Solenoid 'D' Control Circuit Low",
+      "translation": "Solenoide D de control de presión: señal baja en el circuito de control"
+    },
+    "P2721": {
+      "source": "Pressure Control Solenoid 'D' Control Circuit High",
+      "translation": "Solenoide D de control de presión: señal alta en el circuito de control"
+    },
+    "P2722": {
+      "source": "Pressure Control Solenoid 'E'",
+      "translation": "Solenoide E de control de presión"
+    },
+    "P2723": {
+      "source": "Pressure Control Solenoid 'E' Performance or Stuck Off",
+      "translation": "Solenoide E de control de presión: problema de rendimiento o atascado en posición desactivada"
+    },
+    "P2724": {
+      "source": "Pressure Control Solenoid 'E' Stuck On",
+      "translation": "Solenoide E de control de presión: atascado en posición activada"
+    },
+    "P2725": {
+      "source": "Pressure Control Solenoid 'E' Electrical",
+      "translation": "Solenoide E de control de presión: falla eléctrica"
+    },
+    "P2726": {
+      "source": "Pressure Control Solenoid 'E' Intermittent",
+      "translation": "Solenoide E de control de presión: funcionamiento intermitente"
+    },
+    "P2728": {
+      "source": "Pressure Control Solenoid 'E' Control Circuit Range/Performance",
+      "translation": "Solenoide E de control de presión: rango o rendimiento del circuito de control"
+    },
+    "P2729": {
+      "source": "Pressure Control Solenoid 'E' Control Circuit Low",
+      "translation": "Solenoide E de control de presión: señal baja en el circuito de control"
+    },
+    "P2730": {
+      "source": "Pressure Control Solenoid 'E' Control Circuit High",
+      "translation": "Solenoide E de control de presión: señal alta en el circuito de control"
+    },
+    "P2731": {
+      "source": "Pressure Control Solenoid 'F'",
+      "translation": "Solenoide F de control de presión"
+    },
+    "P2732": {
+      "source": "Pressure Control Solenoid 'F' Performance or Stuck Off",
+      "translation": "Solenoide F de control de presión: problema de rendimiento o atascado en posición desactivada"
+    },
+    "P2733": {
+      "source": "Pressure Control Solenoid 'F' Stuck On",
+      "translation": "Solenoide F de control de presión: atascado en posición activada"
+    },
+    "P2734": {
+      "source": "Pressure Control Solenoid 'F' Electrical",
+      "translation": "Solenoide F de control de presión: falla eléctrica"
+    },
+    "P2735": {
+      "source": "Pressure Control Solenoid 'F' Intermittent",
+      "translation": "Solenoide F de control de presión: funcionamiento intermitente"
+    },
+    "P2736": {
+      "source": "Pressure Control Solenoid 'F' Control Circuit/Open",
+      "translation": "Solenoide F de control de presión: circuito de control abierto"
+    },
+    "P2737": {
+      "source": "Pressure Control Solenoid 'F' Control Circuit Range/Performance",
+      "translation": "Solenoide F de control de presión: rango o rendimiento del circuito de control"
+    },
+    "P2738": {
+      "source": "Pressure Control Solenoid 'F' Control Circuit Low",
+      "translation": "Solenoide F de control de presión: señal baja en el circuito de control"
+    },
+    "P2739": {
+      "source": "Pressure Control Solenoid 'F' Control Circuit High",
+      "translation": "Solenoide F de control de presión: señal alta en el circuito de control"
+    },
+    "P2A00": {
+      "source": "O2 Sensor Circuit Range/Performance",
+      "translation": "Sensor de oxígeno: rango o rendimiento del circuito"
+    },
+    "P2A01": {
+      "source": "O2 Sensor Circuit Range/Performance",
+      "translation": "Sensor de oxígeno: rango o rendimiento del circuito"
+    },
+    "P2A02": {
+      "source": "O2 Sensor Circuit Range/Performance",
+      "translation": "Sensor de oxígeno: rango o rendimiento del circuito"
+    },
+    "P2A03": {
+      "source": "O2 Sensor Circuit Range/Performance",
+      "translation": "Sensor de oxígeno: rango o rendimiento del circuito"
+    },
+    "P2A04": {
+      "source": "O2 Sensor Circuit Range/Performance",
+      "translation": "Sensor de oxígeno: rango o rendimiento del circuito"
+    },
+    "P2A05": {
+      "source": "O2 Sensor Circuit Range/Performance",
+      "translation": "Sensor de oxígeno: rango o rendimiento del circuito"
+    },
+    "P3401": {
+      "source": "Cylinder 1 Deactivation/lntake Valve Control Circuit/Open",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 1: circuito de control abierto"
+    },
+    "P3402": {
+      "source": "Cylinder 1 Deactivation/lntake Valve Control Performance",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 1: problema de rendimiento"
+    },
+    "P3403": {
+      "source": "Cylinder 1 Deactivation/lntake Valve Control Circuit Low",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 1: señal baja en el circuito de control"
+    },
+    "P3404": {
+      "source": "Cylinder 1 Deactivation/lntake Valve Control Circuit High",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 1: señal alta en el circuito de control"
+    },
+    "P3405": {
+      "source": "Cylinder 1 Exhaust Valve Control Circuit/Open",
+      "translation": "Válvula de escape del cilindro 1: circuito de control abierto"
+    },
+    "P3406": {
+      "source": "Cylinder 1 Exhaust Valve Control Performance",
+      "translation": "Válvula de escape del cilindro 1: problema de rendimiento del control"
+    },
+    "P3407": {
+      "source": "Cylinder 1 Exhaust Valve Control Circuit Low",
+      "translation": "Válvula de escape del cilindro 1: señal baja en el circuito de control"
+    },
+    "P3408": {
+      "source": "Cylinder 1 Exhaust Valve Control Circuit High",
+      "translation": "Válvula de escape del cilindro 1: señal alta en el circuito de control"
+    },
+    "P3409": {
+      "source": "Cylinder 2 Deactivation/lntake Valve Control Circuit/Open",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 2: circuito de control abierto"
+    },
+    "P3410": {
+      "source": "Cylinder 2 Deactivation/lntake Valve Control Performance",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 2: problema de rendimiento"
+    },
+    "P3411": {
+      "source": "Cylinder 2 Deactivation/lntake Valve Control Circuit Low",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 2: señal baja en el circuito de control"
+    },
+    "P3412": {
+      "source": "Cylinder 2 Deactivation/lntake Valve Control Circuit High",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 2: señal alta en el circuito de control"
+    },
+    "P3413": {
+      "source": "Cylinder 2 Exhaust Valve Control Circuit/Open",
+      "translation": "Válvula de escape del cilindro 2: circuito de control abierto"
+    },
+    "P3414": {
+      "source": "Cylinder 2 Exhaust Valve Control Performance",
+      "translation": "Válvula de escape del cilindro 2: problema de rendimiento del control"
+    },
+    "P3415": {
+      "source": "Cylinder 2 Exhaust Valve Control Circuit Low",
+      "translation": "Válvula de escape del cilindro 2: señal baja en el circuito de control"
+    },
+    "P3416": {
+      "source": "Cylinder 2 Exhaust Valve Control Circuit High",
+      "translation": "Válvula de escape del cilindro 2: señal alta en el circuito de control"
+    },
+    "P3417": {
+      "source": "Cylinder 3 Deactivation/lntake Valve Control Circuit/Open",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 3: circuito de control abierto"
+    },
+    "P3418": {
+      "source": "Cylinder 3 Deactivation/lntake Valve Control Performance",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 3: problema de rendimiento"
+    },
+    "P3419": {
+      "source": "Cylinder 3 Deactivation/lntake Valve Control Circuit Low",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 3: señal baja en el circuito de control"
+    },
+    "P3420": {
+      "source": "Cylinder 3 Deactivation/lntake Valve Control Circuit High",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 3: señal alta en el circuito de control"
+    },
+    "P3421": {
+      "source": "Cylinder 3 Exhaust Valve Control Circuit/Open",
+      "translation": "Válvula de escape del cilindro 3: circuito de control abierto"
+    },
+    "P3422": {
+      "source": "Cylinder 3 Exhaust Valve Control Performance",
+      "translation": "Válvula de escape del cilindro 3: problema de rendimiento del control"
+    },
+    "P3423": {
+      "source": "Cylinder 3 Exhaust Valve Control Circuit Low",
+      "translation": "Válvula de escape del cilindro 3: señal baja en el circuito de control"
+    },
+    "P3424": {
+      "source": "Cylinder 3 Exhaust Valve Control Circuit High",
+      "translation": "Válvula de escape del cilindro 3: señal alta en el circuito de control"
+    },
+    "P3425": {
+      "source": "Cylinder 4 Deactivation/lntake Valve Control Circuit/Open",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 4: circuito de control abierto"
+    },
+    "P3426": {
+      "source": "Cylinder 4 Deactivation/lntake Valve Control Performance",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 4: problema de rendimiento"
+    },
+    "P3427": {
+      "source": "Cylinder 4 Deactivation/lntake Valve Control Circuit Low",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 4: señal baja en el circuito de control"
+    },
+    "P3428": {
+      "source": "Cylinder 4 Deactivation/lntake Valve Control Circuit High",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 4: señal alta en el circuito de control"
+    },
+    "P3429": {
+      "source": "Cylinder 4 Exhaust Valve Control Circuit/Open",
+      "translation": "Válvula de escape del cilindro 4: circuito de control abierto"
+    },
+    "P3430": {
+      "source": "Cylinder 4 Exhaust Valve Control Performance",
+      "translation": "Válvula de escape del cilindro 4: problema de rendimiento del control"
+    },
+    "P3431": {
+      "source": "Cylinder 4 Exhaust Valve Control Circuit Low",
+      "translation": "Válvula de escape del cilindro 4: señal baja en el circuito de control"
+    },
+    "P3432": {
+      "source": "Cylinder 4 Exhaust Valve Control Circuit High",
+      "translation": "Válvula de escape del cilindro 4: señal alta en el circuito de control"
+    },
+    "P3433": {
+      "source": "Cylinder 5 Deactivation/lntake Valve Control Circuit/Open",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 5: circuito de control abierto"
+    },
+    "P3434": {
+      "source": "Cylinder 5 Deactivation/lntake Valve Control Performance",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 5: problema de rendimiento"
+    },
+    "P3435": {
+      "source": "Cylinder 5 Deactivation/lntake Valve Control Circuit Low",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 5: señal baja en el circuito de control"
+    },
+    "P3436": {
+      "source": "Cylinder 5 Deactivation/lntake Valve Control Circuit High",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 5: señal alta en el circuito de control"
+    },
+    "P3437": {
+      "source": "Cylinder 5 Exhaust Valve Control Circuit/Open",
+      "translation": "Válvula de escape del cilindro 5: circuito de control abierto"
+    },
+    "P3438": {
+      "source": "Cylinder 5 Exhaust Valve Control Performance",
+      "translation": "Válvula de escape del cilindro 5: problema de rendimiento del control"
+    },
+    "P3439": {
+      "source": "Cylinder 5 Exhaust Valve Control Circuit Low",
+      "translation": "Válvula de escape del cilindro 5: señal baja en el circuito de control"
+    },
+    "P3440": {
+      "source": "Cylinder 5 Exhaust Valve Control Circuit High",
+      "translation": "Válvula de escape del cilindro 5: señal alta en el circuito de control"
+    },
+    "P3441": {
+      "source": "Cylinder 6 Deactivation/lntake Valve Control Circuit/Open",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 6: circuito de control abierto"
+    },
+    "P3442": {
+      "source": "Cylinder 6 Deactivation/lntake Valve Control Performance",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 6: problema de rendimiento"
+    },
+    "P3443": {
+      "source": "Cylinder 6 Deactivation/lntake Valve Control Circuit Low",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 6: señal baja en el circuito de control"
+    },
+    "P3444": {
+      "source": "Cylinder 6 Deactivation/lntake Valve Control Circuit High",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 6: señal alta en el circuito de control"
+    },
+    "P3445": {
+      "source": "Cylinder 6 Exhaust Valve Control Circuit/Open",
+      "translation": "Válvula de escape del cilindro 6: circuito de control abierto"
+    },
+    "P3446": {
+      "source": "Cylinder 6 Exhaust Valve Control Performance",
+      "translation": "Válvula de escape del cilindro 6: problema de rendimiento del control"
+    },
+    "P3447": {
+      "source": "Cylinder 6 Exhaust Valve Control Circuit Low",
+      "translation": "Válvula de escape del cilindro 6: señal baja en el circuito de control"
+    },
+    "P3448": {
+      "source": "Cylinder 6 Exhaust Valve Control Circuit High",
+      "translation": "Válvula de escape del cilindro 6: señal alta en el circuito de control"
+    },
+    "P3449": {
+      "source": "Cylinder 7 Deactivation/lntake Valve Control Circuit/Open",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 7: circuito de control abierto"
+    },
+    "P3450": {
+      "source": "Cylinder 7 Deactivation/lntake Valve Control Performance",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 7: problema de rendimiento"
+    },
+    "P3451": {
+      "source": "Cylinder 7 Deactivation/lntake Valve Control Circuit Low",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 7: señal baja en el circuito de control"
+    },
+    "P3452": {
+      "source": "Cylinder 7 Deactivation/lntake Valve Control Circuit High",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 7: señal alta en el circuito de control"
+    },
+    "P3453": {
+      "source": "Cylinder 7 Exhaust Valve Control Circuit/Open",
+      "translation": "Válvula de escape del cilindro 7: circuito de control abierto"
+    },
+    "P3454": {
+      "source": "Cylinder 7 Exhaust Valve Control Performance",
+      "translation": "Válvula de escape del cilindro 7: problema de rendimiento del control"
+    },
+    "P3455": {
+      "source": "Cylinder 7 Exhaust Valve Control Circuit Low",
+      "translation": "Válvula de escape del cilindro 7: señal baja en el circuito de control"
+    },
+    "P3456": {
+      "source": "Cylinder 7 Exhaust Valve Control Circuit High",
+      "translation": "Válvula de escape del cilindro 7: señal alta en el circuito de control"
+    },
+    "P3457": {
+      "source": "Cylinder 8 Deactivation/lntake Valve Control Circuit/Open",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 8: circuito de control abierto"
+    },
+    "P3458": {
+      "source": "Cylinder 8 Deactivation/lntake Valve Control Performance",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 8: problema de rendimiento"
+    },
+    "P3459": {
+      "source": "Cylinder 8 Deactivation/lntake Valve Control Circuit Low",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 8: señal baja en el circuito de control"
+    },
+    "P3460": {
+      "source": "Cylinder 8 Deactivation/lntake Valve Control Circuit High",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 8: señal alta en el circuito de control"
+    },
+    "P3461": {
+      "source": "Cylinder 8 Exhaust Valve Control Circuit/Open",
+      "translation": "Válvula de escape del cilindro 8: circuito de control abierto"
+    },
+    "P3462": {
+      "source": "Cylinder 8 Exhaust Valve Control Performance",
+      "translation": "Válvula de escape del cilindro 8: problema de rendimiento del control"
+    },
+    "P3463": {
+      "source": "Cylinder 8 Exhaust Valve Control Circuit Low",
+      "translation": "Válvula de escape del cilindro 8: señal baja en el circuito de control"
+    },
+    "P3464": {
+      "source": "Cylinder 8 Exhaust Valve Control Circuit High",
+      "translation": "Válvula de escape del cilindro 8: señal alta en el circuito de control"
+    },
+    "P3465": {
+      "source": "Cylinder 9 Deactivation/lntake Valve Control Circuit/Open",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 9: circuito de control abierto"
+    },
+    "P3466": {
+      "source": "Cylinder 9 Deactivation/lntake Valve Control Performance",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 9: problema de rendimiento"
+    },
+    "P3467": {
+      "source": "Cylinder 9 Deactivation/lntake Valve Control Circuit Low",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 9: señal baja en el circuito de control"
+    },
+    "P3468": {
+      "source": "Cylinder 9 Deactivation/lntake Valve Control Circuit High",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 9: señal alta en el circuito de control"
+    },
+    "P3469": {
+      "source": "Cylinder 9 Exhaust Valve Control Circuit/Open",
+      "translation": "Válvula de escape del cilindro 9: circuito de control abierto"
+    },
+    "P3470": {
+      "source": "Cylinder 9 Exhaust Valve Control Performance",
+      "translation": "Válvula de escape del cilindro 9: problema de rendimiento del control"
+    },
+    "P3471": {
+      "source": "Cylinder 9 Exhaust Valve Control Circuit Low",
+      "translation": "Válvula de escape del cilindro 9: señal baja en el circuito de control"
+    },
+    "P3472": {
+      "source": "Cylinder 9 Exhaust Valve Control Circuit High",
+      "translation": "Válvula de escape del cilindro 9: señal alta en el circuito de control"
+    },
+    "P3473": {
+      "source": "Cylinder 10 Deactivation/lntake Valve Control Circuit/Open",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 10: circuito de control abierto"
+    },
+    "P3474": {
+      "source": "Cylinder 10 Deactivation/lntake Valve Control Performance",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 10: problema de rendimiento"
+    },
+    "P3475": {
+      "source": "Cylinder 10 Deactivation/lntake Valve Control Circuit Low",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 10: señal baja en el circuito de control"
+    },
+    "P3476": {
+      "source": "Cylinder 10 Deactivation/lntake Valve Control Circuit High",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 10: señal alta en el circuito de control"
+    },
+    "P3477": {
+      "source": "Cylinder 10 Exhaust Valve Control Circuit/Open",
+      "translation": "Válvula de escape del cilindro 10: circuito de control abierto"
+    },
+    "P3478": {
+      "source": "Cylinder 10 Exhaust Valve Control Performance",
+      "translation": "Válvula de escape del cilindro 10: problema de rendimiento del control"
+    },
+    "P3479": {
+      "source": "Cylinder 10 Exhaust Valve Control Circuit Low",
+      "translation": "Válvula de escape del cilindro 10: señal baja en el circuito de control"
+    },
+    "P3480": {
+      "source": "Cylinder 10 Exhaust Valve Control Circuit High",
+      "translation": "Válvula de escape del cilindro 10: señal alta en el circuito de control"
+    },
+    "P3481": {
+      "source": "Cylinder 11 Deactivation/lntake Valve Control Circuit/Open",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 11: circuito de control abierto"
+    },
+    "P3482": {
+      "source": "Cylinder 11 Deactivation/lntake Valve Control Performance",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 11: problema de rendimiento"
+    },
+    "P3483": {
+      "source": "Cylinder 11 Deactivation/lntake Valve Control Circuit Low",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 11: señal baja en el circuito de control"
+    },
+    "P3484": {
+      "source": "Cylinder 11 Deactivation/lntake Valve Control Circuit High",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 11: señal alta en el circuito de control"
+    },
+    "P3485": {
+      "source": "Cylinder 11 Exhaust Valve Control Circuit/Open",
+      "translation": "Válvula de escape del cilindro 11: circuito de control abierto"
+    },
+    "P3486": {
+      "source": "Cylinder 11 Exhaust Valve Control Performance",
+      "translation": "Válvula de escape del cilindro 11: problema de rendimiento del control"
+    },
+    "P3487": {
+      "source": "Cylinder 11 Exhaust Valve Control Circuit Low",
+      "translation": "Válvula de escape del cilindro 11: señal baja en el circuito de control"
+    },
+    "P3488": {
+      "source": "Cylinder 11 Exhaust Valve Control Circuit High",
+      "translation": "Válvula de escape del cilindro 11: señal alta en el circuito de control"
+    },
+    "P3489": {
+      "source": "Cylinder 12 Deactivation/lntake Valve Control Circuit/Open",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 12: circuito de control abierto"
+    },
+    "P3490": {
+      "source": "Cylinder 12 Deactivation/lntake Valve Control Performance",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 12: problema de rendimiento"
+    },
+    "P3491": {
+      "source": "Cylinder 12 Deactivation/lntake Valve Control Circuit Low",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 12: señal baja en el circuito de control"
+    },
+    "P3492": {
+      "source": "Cylinder 12 Deactivation/lntake Valve Control Circuit High",
+      "translation": "Control de desactivación o de la válvula de admisión del cilindro 12: señal alta en el circuito de control"
+    },
+    "P3493": {
+      "source": "Cylinder 12 Exhaust Valve Control Circuit/Open",
+      "translation": "Válvula de escape del cilindro 12: circuito de control abierto"
+    },
+    "P3494": {
+      "source": "Cylinder 12 Exhaust Valve Control Performance",
+      "translation": "Válvula de escape del cilindro 12: problema de rendimiento del control"
+    },
+    "P3495": {
+      "source": "Cylinder 12 Exhaust Valve Control Circuit Low",
+      "translation": "Válvula de escape del cilindro 12: señal baja en el circuito de control"
+    },
+    "P3496": {
+      "source": "Cylinder 12 Exhaust Valve Control Circuit High",
+      "translation": "Válvula de escape del cilindro 12: señal alta en el circuito de control"
     }
   },
   "monitor": {
