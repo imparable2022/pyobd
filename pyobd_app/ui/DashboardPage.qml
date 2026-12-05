@@ -31,9 +31,9 @@ ColumnLayout {
         centerPidChoice.currentIndex = catalogIndex(card.centerPid || card.pid)
         sameCenterPid.checked = !card.centerPid
         titleField.text = card.title
-        displayChoice.currentIndex = displayChoice.model.indexOf(card.style)
-        shapeChoice.currentIndex = shapeChoice.model.indexOf(card.shape)
-        colourChoice.currentIndex = colourChoice.model.indexOf(card.colour)
+        displayChoice.currentIndex = displayChoice.indexOfValue(card.style)
+        shapeChoice.currentIndex = shapeChoice.indexOfValue(card.shape)
+        colourChoice.currentIndex = colourChoice.indexOfValue(card.colour)
         minimumField.text = card.minimum.toString()
         maximumField.text = card.maximum.toString()
         divisionsSpin.value = card.divisions
@@ -63,23 +63,23 @@ ColumnLayout {
                     currentIndex: Math.max(0, appModel.dashboardNames.indexOf(appModel.currentDashboard))
                     onActivated: appModel.select_dashboard(currentText)
                 }
-                Button { id: newDashboardButton; text: "New"; onClicked: newDashboardDialog.open() }
-                Button { id: renameDashboardButton; text: "Rename"; onClicked: { renameDashboardName.text = appModel.currentDashboard; renameDashboardDialog.open() } }
-                Button { id: deleteDashboardButton; text: "Delete"; enabled: appModel.dashboardNames.length > 1; onClicked: deleteDashboardDialog.open() }
-                Button { text: root.editing ? "Done" : "Edit Dashboard"; onClicked: root.editing = !root.editing }
+                Button { id: newDashboardButton; text: qsTr("New"); onClicked: newDashboardDialog.open() }
+                Button { id: renameDashboardButton; text: qsTr("Rename"); onClicked: { renameDashboardName.text = appModel.currentDashboard; renameDashboardDialog.open() } }
+                Button { id: deleteDashboardButton; text: qsTr("Delete"); enabled: appModel.dashboardNames.length > 1; onClicked: deleteDashboardDialog.open() }
+                Button { text: root.editing ? qsTr("Done") : qsTr("Edit Dashboard"); onClicked: root.editing = !root.editing }
                 Item { Layout.fillWidth: true }
                 Label { text: appModel.dashboardMessage; color: "#64748b"; elide: Text.ElideRight }
             }
             RowLayout {
                 visible: root.editing
                 Layout.fillWidth: true
-                Button { id: addGaugeButton; text: "Add gauge"; onClicked: addDialog.open() }
-                Button { id: clearDashboardButton; text: "Clear all"; enabled: appModel.dashboardWidgets.length > 0; onClicked: clearDashboardDialog.open() }
-                Button { text: "Import"; onClicked: importDialog.open() }
-                Button { text: "Export"; onClicked: exportDialog.open() }
-                Button { text: "Restore"; onClicked: appModel.restore_dashboard() }
+                Button { id: addGaugeButton; text: qsTr("Add gauge"); onClicked: addDialog.open() }
+                Button { id: clearDashboardButton; text: qsTr("Clear all"); enabled: appModel.dashboardWidgets.length > 0; onClicked: clearDashboardDialog.open() }
+                Button { text: qsTr("Import"); onClicked: importDialog.open() }
+                Button { text: qsTr("Export"); onClicked: exportDialog.open() }
+                Button { text: qsTr("Restore"); onClicked: appModel.restore_dashboard() }
                 Item { Layout.fillWidth: true }
-                Label { text: "Drag to move · use the blue corner to resize"; color: "#64748b" }
+                Label { text: qsTr("Drag to move · use the blue corner to resize"); color: "#64748b" }
             }
         }
     }
@@ -182,7 +182,7 @@ ColumnLayout {
                             Label {
                                 Accessible.ignored: true
                                 visible: card.shape !== "circle"
-                                text: card.title
+                                text: appModel.display_widget_title(card.widgetId, card.title)
                                 font.bold: true
                                 color: "#172033"
                                 Layout.fillWidth: true
@@ -196,10 +196,10 @@ ColumnLayout {
                             Item { visible: card.shape === "circle"; Layout.fillWidth: true }
                             ToolButton {
                                 visible: root.editing
-                                text: "Edit"
+                                text: qsTr("Edit")
                                 Layout.preferredWidth: 52
                                 ToolTip.visible: hovered
-                                ToolTip.text: "Gauge properties"
+                                ToolTip.text: qsTr("Gauge properties")
                                 onClicked: root.openProperties(card, this)
                             }
                             ToolButton {
@@ -207,7 +207,7 @@ ColumnLayout {
                                 text: "×"
                                 Layout.preferredWidth: 34
                                 ToolTip.visible: hovered
-                                ToolTip.text: "Delete gauge"
+                                ToolTip.text: qsTr("Delete gauge")
                                 onClicked: appModel.remove_dashboard_widget(card.widgetId)
                             }
                         }
@@ -244,7 +244,7 @@ ColumnLayout {
                         anchors.horizontalCenter: parent.horizontalCenter
                         anchors.bottom: parent.bottom
                         anchors.bottomMargin: 20
-                        text: card.title
+                        text: appModel.display_widget_title(card.widgetId, card.title)
                         font.bold: true
                         color: "#172033"
                         horizontalAlignment: Text.AlignHCenter
@@ -268,14 +268,14 @@ ColumnLayout {
                             Label {
                                 Accessible.ignored: true
                                 anchors.horizontalCenter: parent.horizontalCenter
-                                text: "Locked"
+                                text: qsTr("Locked")
                                 font.pixelSize: 18
                                 font.bold: true
                             }
                             Label {
                                 Accessible.ignored: true
                                 width: parent.width
-                                text: card.title
+                                text: appModel.display_widget_title(card.widgetId, card.title)
                                 font.bold: true
                                 horizontalAlignment: Text.AlignHCenter
                                 elide: Text.ElideRight
@@ -396,11 +396,11 @@ ColumnLayout {
         initialFocusItem: newDashboardName
         anchors.centerIn: Overlay.overlay
         width: 420
-        title: "New dashboard"
+        title: qsTr("New dashboard")
         modal: true
         standardButtons: Dialog.Save | Dialog.Cancel
         onAccepted: appModel.create_dashboard(newDashboardName.text)
-        AccessibleTextField { id: newDashboardName; accessibleName: "Dashboard name"; width: 360; placeholderText: "Dashboard name" }
+        AccessibleTextField { id: newDashboardName; accessibleName: placeholderText; width: 360; placeholderText: qsTr("Dashboard name") }
     }
 
     AccessibleDialog {
@@ -409,7 +409,7 @@ ColumnLayout {
         initialFocusItem: renameDashboardName
         anchors.centerIn: Overlay.overlay
         width: 420
-        title: "Rename dashboard"
+        title: qsTr("Rename dashboard")
         modal: true
         standardButtons: Dialog.Save | Dialog.Cancel
         onAccepted: appModel.rename_dashboard(renameDashboardName.text)
@@ -421,11 +421,11 @@ ColumnLayout {
         opener: deleteDashboardButton
         initialStandardButton: Dialog.No
         anchors.centerIn: Overlay.overlay
-        title: "Delete dashboard?"
+        title: qsTr("Delete dashboard?")
         modal: true
         standardButtons: Dialog.Yes | Dialog.No
         onAccepted: appModel.delete_dashboard()
-        Label { text: "Delete “" + appModel.currentDashboard + "”?" }
+        Label { text: qsTr("Delete “%1”?").arg(appModel.currentDashboard) }
     }
 
     AccessibleDialog {
@@ -433,11 +433,11 @@ ColumnLayout {
         opener: clearDashboardButton
         initialStandardButton: Dialog.No
         anchors.centerIn: Overlay.overlay
-        title: "Clear dashboard?"
+        title: qsTr("Clear dashboard?")
         modal: true
         standardButtons: Dialog.Yes | Dialog.No
         onAccepted: appModel.clear_dashboard()
-        Label { text: "Remove every gauge from “" + appModel.currentDashboard + "”?" }
+        Label { text: qsTr("Remove every gauge from “%1”?").arg(appModel.currentDashboard) }
     }
 
     AccessibleDialog {
@@ -451,8 +451,8 @@ ColumnLayout {
             const centerPid = sameCenterPid.checked ? "" : (centerPidChoice.currentValue || pid)
             appModel.update_dashboard_properties(
                 root.selectedWidgetId, pid, centerPid, titleField.text,
-                displayChoice.currentText, shapeChoice.currentText,
-                colourChoice.currentText, minimumField.text,
+                displayChoice.currentValue, shapeChoice.currentValue,
+                colourChoice.currentValue, minimumField.text,
                 maximumField.text, divisionsSpin.value
             )
             appModel.resize_dashboard_widget(root.selectedWidgetId, widthSpin.value, heightSpin.value)
@@ -463,7 +463,7 @@ ColumnLayout {
         width: 560
         height: 650
         modal: true
-        title: "Gauge properties"
+        title: qsTr("Gauge properties")
         standardButtons: Dialog.Save | Dialog.Cancel
         onOpened: { cancelled = false; saved = false }
         onAccepted: saveChanges()
@@ -476,42 +476,42 @@ ColumnLayout {
             rowSpacing: 10
             columnSpacing: 12
 
-            Label { text: "Main PID" }
+            Label { text: qsTr("Main PID") }
             AccessibleComboBox { id: mainPidChoice; accessibleName: "Main PID"; Layout.fillWidth: true; model: appModel.dashboardCatalog; textRole: "name"; valueRole: "pid" }
-            Label { text: "Widget name" }
+            Label { text: qsTr("Widget name") }
             AccessibleTextField { id: titleField; accessibleName: "Widget name"; Layout.fillWidth: true }
-            Label { text: "Display" }
-            AccessibleComboBox { id: displayChoice; accessibleName: "Display"; Layout.fillWidth: true; model: ["digital", "dial", "combined"] }
-            Label { text: "Center PID"; visible: displayChoice.currentText === "combined" }
+            Label { text: qsTr("Display") }
+            AccessibleComboBox { id: displayChoice; accessibleName: qsTr("Display"); Layout.fillWidth: true; model: [{key: "digital", label: qsTr("Digital")}, {key: "dial", label: qsTr("Dial")}, {key: "combined", label: qsTr("Combined")}]; textRole: "label"; valueRole: "key" }
+            Label { text: qsTr("Center PID"); visible: displayChoice.currentValue === "combined" }
             ColumnLayout {
-                visible: displayChoice.currentText === "combined"
+                visible: displayChoice.currentValue === "combined"
                 Layout.fillWidth: true
-                CheckBox { id: sameCenterPid; text: "Same as main PID" }
+                CheckBox { id: sameCenterPid; text: qsTr("Same as main PID") }
                 AccessibleComboBox { id: centerPidChoice; accessibleName: "Center PID"; enabled: !sameCenterPid.checked; Layout.fillWidth: true; model: appModel.dashboardCatalog; textRole: "name"; valueRole: "pid" }
             }
-            Label { text: "Shape" }
-            AccessibleComboBox { id: shapeChoice; accessibleName: "Shape"; Layout.fillWidth: true; model: ["rounded", "circle", "rectangle"] }
-            Label { text: "Colour" }
-            AccessibleComboBox { id: colourChoice; accessibleName: "Colour"; Layout.fillWidth: true; model: ["blue", "green", "orange", "red", "purple", "cyan"] }
-            Label { text: "Width" }
-            AccessibleSpinBox { id: widthSpin; accessibleName: "Width"; Layout.fillWidth: true; from: displayChoice.currentText === "digital" ? 120 : 240; to: 800; editable: true }
-            Label { text: "Height" }
-            AccessibleSpinBox { id: heightSpin; accessibleName: "Height"; Layout.fillWidth: true; from: displayChoice.currentText === "digital" ? 100 : 240; to: 600; editable: true }
-            Label { text: "Dial minimum"; visible: displayChoice.currentText !== "digital" }
-            AccessibleTextField { id: minimumField; accessibleName: "Dial minimum"; visible: displayChoice.currentText !== "digital"; Layout.fillWidth: true }
-            Label { text: "Dial maximum"; visible: displayChoice.currentText !== "digital" }
-            AccessibleTextField { id: maximumField; accessibleName: "Dial maximum"; visible: displayChoice.currentText !== "digital"; Layout.fillWidth: true }
-            Label { text: "Dial divisions"; visible: displayChoice.currentText !== "digital" }
-            AccessibleSpinBox { id: divisionsSpin; accessibleName: "Dial divisions"; visible: displayChoice.currentText !== "digital"; Layout.fillWidth: true; from: 2; to: 20; editable: true }
+            Label { text: qsTr("Shape") }
+            AccessibleComboBox { id: shapeChoice; accessibleName: qsTr("Shape"); Layout.fillWidth: true; model: [{key: "rounded", label: qsTr("Rounded")}, {key: "circle", label: qsTr("Circle")}, {key: "rectangle", label: qsTr("Rectangle")}]; textRole: "label"; valueRole: "key" }
+            Label { text: qsTr("Colour") }
+            AccessibleComboBox { id: colourChoice; accessibleName: qsTr("Colour"); Layout.fillWidth: true; model: [{key: "blue", label: qsTr("Blue")}, {key: "green", label: qsTr("Green")}, {key: "orange", label: qsTr("Orange")}, {key: "red", label: qsTr("Red")}, {key: "purple", label: qsTr("Purple")}, {key: "cyan", label: qsTr("Cyan")}]; textRole: "label"; valueRole: "key" }
+            Label { text: qsTr("Width") }
+            AccessibleSpinBox { id: widthSpin; accessibleName: qsTr("Width"); Layout.fillWidth: true; from: displayChoice.currentValue === "digital" ? 120 : 240; to: 800; editable: true }
+            Label { text: qsTr("Height") }
+            AccessibleSpinBox { id: heightSpin; accessibleName: qsTr("Height"); Layout.fillWidth: true; from: displayChoice.currentValue === "digital" ? 100 : 240; to: 600; editable: true }
+            Label { text: qsTr("Dial minimum"); visible: displayChoice.currentValue !== "digital" }
+            AccessibleTextField { id: minimumField; accessibleName: qsTr("Dial minimum"); visible: displayChoice.currentValue !== "digital"; Layout.fillWidth: true }
+            Label { text: qsTr("Dial maximum"); visible: displayChoice.currentValue !== "digital" }
+            AccessibleTextField { id: maximumField; accessibleName: qsTr("Dial maximum"); visible: displayChoice.currentValue !== "digital"; Layout.fillWidth: true }
+            Label { text: qsTr("Dial divisions"); visible: displayChoice.currentValue !== "digital" }
+            AccessibleSpinBox { id: divisionsSpin; accessibleName: qsTr("Dial divisions"); visible: displayChoice.currentValue !== "digital"; Layout.fillWidth: true; from: 2; to: 20; editable: true }
 
             RowLayout {
                 Layout.columnSpan: 2
                 Layout.fillWidth: true
-                Button { text: "Send to back"; onClicked: appModel.set_dashboard_layer_edge(root.selectedWidgetId, false) }
-                Button { text: "Bring to front"; onClicked: appModel.set_dashboard_layer_edge(root.selectedWidgetId, true) }
+                Button { text: qsTr("Send to back"); onClicked: appModel.set_dashboard_layer_edge(root.selectedWidgetId, false) }
+                Button { text: qsTr("Bring to front"); onClicked: appModel.set_dashboard_layer_edge(root.selectedWidgetId, true) }
                 Item { Layout.fillWidth: true }
                 Button {
-                    text: "Delete gauge"
+                    text: qsTr("Delete gauge")
                     onClicked: {
                         appModel.remove_dashboard_widget(root.selectedWidgetId)
                         propertiesDialog.close()
@@ -529,7 +529,7 @@ ColumnLayout {
         width: 520
         height: 560
         modal: true
-        title: "Add dashboard gauge"
+        title: qsTr("Add dashboard gauge")
         standardButtons: Dialog.Close
         AccessibleListView {
             id: addGaugeList
@@ -559,17 +559,17 @@ ColumnLayout {
 
     FileDialog {
         id: importDialog
-        title: "Import dashboard"
+        title: qsTr("Import dashboard")
         fileMode: FileDialog.OpenFile
-        nameFilters: ["pyOBD Dashboard (*.pyOBD)"]
+        nameFilters: [qsTr("pyOBD Dashboard (*.pyOBD)")]
         onAccepted: appModel.import_dashboard(selectedFile.toString())
     }
     FileDialog {
         id: exportDialog
-        title: "Export dashboard"
+        title: qsTr("Export dashboard")
         fileMode: FileDialog.SaveFile
         defaultSuffix: "pyOBD"
-        nameFilters: ["pyOBD Dashboard (*.pyOBD)"]
+        nameFilters: [qsTr("pyOBD Dashboard (*.pyOBD)")]
         onAccepted: appModel.export_dashboard(selectedFile.toString())
     }
 }
