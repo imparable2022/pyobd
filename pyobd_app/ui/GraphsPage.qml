@@ -189,7 +189,7 @@ ColumnLayout {
                 Label { text: qsTr("Add live graph"); font.bold: true; color: "#172033" }
                 AccessibleComboBox {
                     id: pidSelector
-                    accessibleName: "Sensor to graph"
+                    accessibleName: qsTr("Sensor to graph")
                     Layout.preferredWidth: 320
                     model: appModel.dashboardCatalog
                     textRole: "name"
@@ -215,7 +215,7 @@ ColumnLayout {
                 Label { text: qsTr("Preset"); color: "#64748b" }
                 AccessibleComboBox {
                     id: presetChoice
-                    accessibleName: "Graph preset"
+                    accessibleName: qsTr("Graph preset")
                     Layout.preferredWidth: 220
                     model: [qsTr("Select preset")].concat(appModel.graphPresetNames)
                     onActivated: if (currentIndex > 0) appModel.select_graph_preset(currentText)
@@ -234,7 +234,7 @@ ColumnLayout {
                 Label { text: qsTr("Time range"); color: "#64748b" }
                 AccessibleComboBox {
                     id: timeWindow
-                    accessibleName: "Time range"
+                    accessibleName: qsTr("Time range")
                     textRole: "label"
                     valueRole: "seconds"
                     model: [{label: qsTr("Auto"), seconds: 0}, {label: "15 s", seconds: 15},
@@ -244,18 +244,18 @@ ColumnLayout {
             }
             RowLayout {
                 Layout.fillWidth: true
-                Label { text: "Vista"; color: "#64748b" }
+                Label { text: qsTr("View"); color: "#64748b" }
                 AccessibleComboBox {
                     id: viewChoice
-                    accessibleName: "Vista"
+                    accessibleName: qsTr("View")
                     objectName: "graphViewChoice"
                     Layout.preferredWidth: 200
                     textRole: "label"
                     valueRole: "value"
                     model: [
-                        {label: "Gráficos", value: "graphs"},
-                        {label: "Tabla de datos", value: "table"},
-                        {label: "Ambos", value: "both"}
+                        {label: qsTr("Graphs"), value: "graphs"},
+                        {label: qsTr("Data table"), value: "table"},
+                        {label: qsTr("Both"), value: "both"}
                     ]
                     currentIndex: Math.max(0, ["graphs", "table", "both"].indexOf(root.viewMode))
                     onActivated: appModel.set_graph_view_mode(currentValue)
@@ -263,7 +263,7 @@ ColumnLayout {
                 Item { Layout.fillWidth: true }
                 Label {
                     text: root.showTable
-                          ? "La tabla usa los mismos PID y el mismo intervalo que los gráficos"
+                          ? qsTr("The table uses the same PIDs and time range as the graphs")
                           : ""
                     color: "#64748b"
                 }
@@ -528,13 +528,13 @@ ColumnLayout {
                 anchors.leftMargin: 12
                 anchors.rightMargin: 12
                 spacing: 12
-                Label { text: "Sensor"; Layout.fillWidth: true; font.bold: true; color: "#475569" }
-                Label { text: "PID"; Layout.preferredWidth: 72; font.bold: true; color: "#475569" }
-                Label { text: "Actual"; Layout.preferredWidth: 150; font.bold: true; color: "#475569"; horizontalAlignment: Text.AlignRight }
-                Label { text: "Mínimo"; Layout.preferredWidth: 150; font.bold: true; color: "#475569"; horizontalAlignment: Text.AlignRight }
-                Label { text: "Promedio"; Layout.preferredWidth: 150; font.bold: true; color: "#475569"; horizontalAlignment: Text.AlignRight }
-                Label { text: "Máximo"; Layout.preferredWidth: 150; font.bold: true; color: "#475569"; horizontalAlignment: Text.AlignRight }
-                Label { text: "Muestras"; Layout.preferredWidth: 120; font.bold: true; color: "#475569"; horizontalAlignment: Text.AlignHCenter }
+                Label { text: qsTr("Sensor"); Layout.fillWidth: true; font.bold: true; color: "#475569" }
+                Label { text: qsTr("PID"); Layout.preferredWidth: 72; font.bold: true; color: "#475569" }
+                Label { text: qsTr("Current"); Layout.preferredWidth: 150; font.bold: true; color: "#475569"; horizontalAlignment: Text.AlignRight }
+                Label { text: qsTr("Minimum"); Layout.preferredWidth: 150; font.bold: true; color: "#475569"; horizontalAlignment: Text.AlignRight }
+                Label { text: qsTr("Average"); Layout.preferredWidth: 150; font.bold: true; color: "#475569"; horizontalAlignment: Text.AlignRight }
+                Label { text: qsTr("Maximum"); Layout.preferredWidth: 150; font.bold: true; color: "#475569"; horizontalAlignment: Text.AlignRight }
+                Label { text: qsTr("Samples"); Layout.preferredWidth: 120; font.bold: true; color: "#475569"; horizontalAlignment: Text.AlignHCenter }
             }
         }
 
@@ -548,10 +548,10 @@ ColumnLayout {
             activeFocusOnTab: true
             boundsBehavior: Flickable.StopAtBounds
             Accessible.role: Accessible.List
-            Accessible.name: "Tabla de datos de gráficos"
+            Accessible.name: qsTr("Graph data table")
             Accessible.description: count
-                ? "Use las flechas arriba y abajo para recorrer los sensores"
-                : "No hay sensores seleccionados"
+                ? qsTr("Use the up and down arrows to move through sensors")
+                : qsTr("No sensors selected")
 
             function focusCurrentRow() {
                 if (!activeFocus || !count) return
@@ -650,10 +650,10 @@ ColumnLayout {
                         horizontalAlignment: Text.AlignRight
                     }
                     Button {
-                        text: "Ver muestras"
+                        text: qsTr("View samples")
                         Layout.preferredWidth: 120
                         enabled: dataRow.summary.sampleCount > 0
-                        Accessible.name: "Ver muestras de " + (dataRow.summary.name || root.pidName(dataRow.pid))
+                        Accessible.name: qsTr("View samples for %1").arg(dataRow.summary.name || root.pidName(dataRow.pid))
                         onClicked: root.openSamples(dataRow.pid, this)
                     }
                 }
@@ -662,7 +662,7 @@ ColumnLayout {
             Label {
                 anchors.centerIn: parent
                 visible: graphDataList.count === 0
-                text: "Agregue un PID para mostrar datos"
+                text: qsTr("Add a PID to display data")
                 color: "#64748b"
             }
 
@@ -680,7 +680,7 @@ ColumnLayout {
         width: 560
         height: 520
         modal: true
-        title: "Muestras: " + root.pidName(root.samplePid)
+        title: qsTr("Samples: %1").arg(root.pidName(root.samplePid))
         standardButtons: Dialog.Close
         onOpened: if (sampleList.count) Qt.callLater(sampleList.focusFirst)
 
@@ -690,8 +690,8 @@ ColumnLayout {
             Label {
                 Layout.fillWidth: true
                 text: root.sampleRows.length
-                      ? root.sampleRows.length + (root.sampleRows.length === 1 ? " muestra" : " muestras")
-                      : "No hay muestras en el intervalo seleccionado"
+                      ? qsTr("%n sample(s)", "", root.sampleRows.length)
+                      : qsTr("No samples in the selected range")
                 color: "#64748b"
             }
             ListView {
@@ -703,7 +703,7 @@ ColumnLayout {
                 model: root.sampleRows
                 activeFocusOnTab: true
                 Accessible.role: Accessible.List
-                Accessible.name: "Muestras de " + root.pidName(root.samplePid)
+                Accessible.name: qsTr("Samples for %1").arg(root.pidName(root.samplePid))
 
                 function focusFirst() {
                     if (!count) return
@@ -730,7 +730,7 @@ ColumnLayout {
                     height: 44
                     focus: ListView.isCurrentItem
                     Accessible.role: Accessible.ListItem
-                    Accessible.name: "Hace " + modelData.age + " segundos"
+                    Accessible.name: qsTr("%1 seconds ago").arg(modelData.age)
                     Accessible.description: root.spokenMeasure(modelData.value, modelData.unit)
                     Accessible.focusable: true
                     Accessible.focused: activeFocus
@@ -755,7 +755,7 @@ ColumnLayout {
                         anchors.rightMargin: 12
                         Label {
                             Accessible.ignored: true
-                            text: "Hace " + sampleRow.modelData.age + " s"
+                            text: qsTr("%1 s ago").arg(sampleRow.modelData.age)
                             Layout.fillWidth: true
                         }
                         Label {
