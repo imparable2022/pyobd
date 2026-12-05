@@ -17,12 +17,12 @@ ScrollView {
         RowLayout {
             Layout.fillWidth: true
             Layout.margins: 24
-            Button { text: root.editing ? "Done" : "Edit Overview"; onClicked: root.editing = !root.editing }
-            Button { text: "Add widget"; visible: root.editing; onClicked: addDialog.open() }
-            Button { text: "Restore default"; visible: root.editing; onClicked: appModel.restore_overview() }
+            Button { text: root.editing ? qsTr("Done") : qsTr("Edit Overview"); onClicked: root.editing = !root.editing }
+            Button { id: addOverviewWidgetButton; text: qsTr("Add widget"); visible: root.editing; onClicked: addDialog.open() }
+            Button { text: qsTr("Restore default"); visible: root.editing; onClicked: appModel.restore_overview() }
             CheckBox {
                 visible: root.editing && appModel.vin !== "----"
-                text: "Layout for this vehicle"
+                text: qsTr("Layout for this vehicle")
                 checked: appModel.vehicleLayoutEnabled
                 onToggled: appModel.set_vehicle_layout_enabled(checked)
             }
@@ -40,13 +40,31 @@ ScrollView {
             Repeater {
                 model: appModel.overviewWidgets
                 delegate: Rectangle {
+                    id: widgetCard
                     required property int index
                     required property var modelData
                     width: modelData.size === "wide" ? widgetFlow.width : (widgetFlow.width - widgetFlow.spacing) / 2
                     height: root.editing ? 226 : 190
                     radius: 16
                     color: "white"
-                    border.color: "#dce3ec"
+                    border.color: semanticValue.activeFocus ? "#1858a8" : "#dce3ec"
+                    border.width: semanticValue.activeFocus ? 2 : 1
+
+                    AccessibleValueDisplay {
+                        id: semanticValue
+                        anchors.fill: parent
+                        visible: !root.editing && modelData.type !== "shortcut"
+                        accessibleRole: modelData.type === "graph" ? Accessible.Graphic : Accessible.StaticText
+                        accessibleName: modelData.type === "graph"
+                                        ? modelData.title
+                                        : modelData.title + ", " + (modelData.value || "Unavailable")
+                                          + (modelData.unit ? " " + modelData.unit : "")
+                        accessibleDescription: modelData.type === "graph"
+                                               ? "Current " + (modelData.value || "Unavailable")
+                                                 + (modelData.unit ? " " + modelData.unit : "")
+                                                 + (modelData.pid ? ". PID " + modelData.pid : "")
+                                               : (modelData.pid ? "PID " + modelData.pid : "")
+                    }
 
                     ColumnLayout {
                         anchors.fill: parent
@@ -54,18 +72,19 @@ ScrollView {
                         spacing: 8
                         RowLayout {
                             Layout.fillWidth: true
-                            Label { text: modelData.title; color: "#172033"; font.pixelSize: 16; font.bold: true; Layout.fillWidth: true }
-                            Label { text: modelData.pid || modelData.type; color: "#64748b"; font.pixelSize: 11 }
+                            Label { Accessible.ignored: true; text: appModel.display_widget_title(modelData.id, modelData.title); color: "#172033"; font.pixelSize: 16; font.bold: true; Layout.fillWidth: true }
+                            Label { Accessible.ignored: true; text: modelData.pid || modelData.type; color: "#64748b"; font.pixelSize: 11 }
                         }
 
                         Row {
                             visible: modelData.type === "pid"
                             spacing: 8
-                            Label { text: modelData.value; color: modelData.available ? "#172033" : "#94a3b8"; font.pixelSize: 38; font.bold: true }
-                            Label { anchors.baseline: parent.children[0].baseline; text: modelData.unit; color: "#64748b" }
+                            Label { Accessible.ignored: true; text: modelData.value; color: modelData.available ? "#172033" : "#94a3b8"; font.pixelSize: 38; font.bold: true }
+                            Label { Accessible.ignored: true; anchors.baseline: parent.children[0].baseline; text: modelData.unit; color: "#64748b" }
                         }
 
                         ProgressBar {
+                            Accessible.ignored: true
                             visible: modelData.type === "pid"
                             Layout.fillWidth: true
                             value: modelData.progress
@@ -73,6 +92,7 @@ ScrollView {
 
                         Canvas {
                             id: compactGraph
+                            Accessible.ignored: true
                             visible: modelData.type === "graph"
                             Layout.fillWidth: true
                             Layout.fillHeight: true
@@ -106,10 +126,11 @@ ScrollView {
                         }
 
                         Label {
+                            Accessible.ignored: true
                             visible: modelData.type !== "pid" && modelData.type !== "graph" && modelData.type !== "shortcut"
                             Layout.fillWidth: true
                             Layout.fillHeight: true
-                            text: modelData.value || "Unavailable"
+                            text: modelData.value || qsTr("Unavailable")
                             color: modelData.available ? "#172033" : "#94a3b8"
                             font.pixelSize: 28
                             font.bold: true
@@ -121,7 +142,7 @@ ScrollView {
                             visible: modelData.type === "shortcut"
                             Layout.fillWidth: true
                             Layout.fillHeight: true
-                            text: "Open " + modelData.value
+                            text: qsTr("Open ") + modelData.value
                             onClicked: appModel.open_shortcut(modelData.value)
                         }
 
@@ -131,9 +152,9 @@ ScrollView {
                             Layout.fillWidth: true
                             Button { text: "←"; enabled: index > 0; onClicked: appModel.move_overview_widget(index, -1) }
                             Button { text: "→"; enabled: index + 1 < appModel.overviewWidgets.length; onClicked: appModel.move_overview_widget(index, 1) }
-                            Button { text: modelData.size === "wide" ? "Make small" : "Make wide"; onClicked: appModel.toggle_overview_widget_size(index) }
+                            Button { text: modelData.size === "wide" ? qsTr("Make small") : qsTr("Make wide"); onClicked: appModel.toggle_overview_widget_size(index) }
                             Item { Layout.fillWidth: true }
-                            Button { text: "Remove"; onClicked: appModel.remove_overview_widget(index) }
+                            Button { text: qsTr("Remove"); onClicked: appModel.remove_overview_widget(index) }
                         }
                     }
                 }
@@ -142,22 +163,36 @@ ScrollView {
         Item { Layout.preferredHeight: 24 }
     }
 
-    Dialog {
+    AccessibleDialog {
         id: addDialog
+        opener: addOverviewWidgetButton
+        initialFocusItem: addWidgetList
         anchors.centerIn: Overlay.overlay
         width: 520
         height: 560
         modal: true
-        title: "Add Overview widget"
+        title: qsTr("Add Overview widget")
         standardButtons: Dialog.Close
-        ListView {
+        AccessibleListView {
+            id: addWidgetList
+            accessibleName: "Available Overview widgets"
             anchors.fill: parent
             clip: true
             model: appModel.widgetCatalog
-            delegate: ItemDelegate {
+            onActiveFocusChanged: {
+                if (activeFocus && count) {
+                    currentIndex = Math.max(0, currentIndex)
+                    Qt.callLater(function() {
+                        if (currentItem) currentItem.forceActiveFocus(Qt.TabFocusReason)
+                    })
+                }
+            }
+            delegate: AccessibleListItem {
                 required property var modelData
                 width: ListView.view.width
+                focus: ListView.isCurrentItem
                 text: modelData.name + "  ·  " + modelData.pid
+                accessibleName: modelData.name + (modelData.pid ? ", " + modelData.pid : "")
                 onClicked: { appModel.add_overview_widget(modelData.pid); addDialog.close() }
             }
         }

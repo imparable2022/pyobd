@@ -1,5 +1,7 @@
 # pyOBD 3
 
+[Documentación en español](README.es.md)
+
 > Modified by FareBrothers, LLC. Modifications made from 2026-04-05 onward.
 
 pyOBD is a modern, cross-platform OBD-II diagnostic application built with Qt/QML. It is based on [pyOBD by barracuda-fsh](https://github.com/barracuda-fsh/pyobd) and the original project by Donour Sizemore.
@@ -53,3 +55,29 @@ Available readings vary by vehicle. pyOBD focuses on standard engine OBD-II data
 pyOBD is licensed under GPL-2.0. See [COPYING](COPYING). Third-party components and licenses are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Visit [FareBrothers](https://farebros.com) for other FareBrothers projects.
+
+### Application language
+
+Open **Settings → General → Application language**, choose **System language**,
+**English**, or **Español**, and restart pyOBD. If no supported translation is
+available for the system language, pyOBD keeps the original English text.
+
+For translation contributors, edit the Spanish catalog
+`pyobd_app/resources/pyobd_es.ts`. Refresh and compile it with Qt for Python:
+
+```sh
+pyside6-lupdate pyobd_app/ui pyobd_app/app_model.py -ts pyobd_app/resources/pyobd_es.ts
+pyside6-lrelease -nounfinished pyobd_app/resources/pyobd_es.ts -qm pyobd_app/resources/pyobd_es.qm
+```
+
+Commit both files. Keep internal page identifiers, diagnostic codes, protocol
+names, and user-entered text separate from display labels.
+
+The Spanish interface includes a separate technical glossary in
+`pyobd_app/resources/technical_es.json`. Diagnostic translations apply only if
+the trouble code and its English source match. The Spanish glossary covers every code shipped in the built-in desktop catalog.
+Codes and measurements stay unchanged. Unknown codes, manufacturer-specific
+messages that do not match the built-in text, and raw adapter responses keep
+their original wording. Search accepts the
+code, the original description, or the Spanish wording where available; it
+does not require accents.

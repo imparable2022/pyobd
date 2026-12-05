@@ -9,7 +9,7 @@ ApplicationWindow {
     height: 900
     minimumWidth: 1050
     minimumHeight: 680
-    title: "pyOBD v" + appModel.appVersion + " - Modified by Fare Brothers, LLC"
+    title: qsTr("pyOBD v%1 - Modified by Fare Brothers, LLC").arg(appModel.appVersion)
     color: "#f3f6fa"
 
     readonly property color navy: "#122337"
@@ -17,6 +17,25 @@ ApplicationWindow {
     readonly property color textPrimary: "#172033"
     readonly property color textMuted: "#64748b"
     readonly property color border: "#dce3ec"
+
+    function pageLabel(page) {
+        switch (page) {
+        case "Overview": return qsTr("Overview")
+        case "Dashboard": return qsTr("Dashboard")
+        case "Live Data": return qsTr("Live Data")
+        case "Graphs": return qsTr("Graphs")
+        case "Diagnostics": return qsTr("Diagnostics")
+        case "Readiness": return qsTr("Readiness")
+        case "Freeze Frame": return qsTr("Freeze Frame")
+        case "Vehicles": return qsTr("Vehicles")
+        case "Sessions": return qsTr("Sessions")
+        case "Settings": return qsTr("Settings")
+        case "Connection": return qsTr("Connection")
+        case "Trace": return qsTr("Trace")
+        case "About": return qsTr("About")
+        default: return page
+        }
+    }
 
     RowLayout {
         anchors.fill: parent
@@ -50,31 +69,32 @@ ApplicationWindow {
                     spacing: 8
                     model: ["Overview", "Dashboard", "Live Data", "Graphs", "Diagnostics", "Readiness", "Freeze Frame", "Vehicles", "Sessions", "Settings"]
                     delegate: Button {
+                        id: navigationButton
                         required property string modelData
                         width: navigationList.width
                         height: 44
-                        text: modelData
+                        text: window.pageLabel(modelData)
                         flat: true
                         focusPolicy: Qt.StrongFocus
-                        Accessible.name: modelData
+                        Accessible.name: text
                         onClicked: modelData === "Settings" ? appModel.open_settings("General") : appModel.select_page(modelData)
                         contentItem: Text {
                             text: parent.text
-                            color: appModel.page === parent.text ? "white" : "#b9c7d8"
+                            color: appModel.page === navigationButton.modelData ? "white" : "#b9c7d8"
                             font.pixelSize: 15
-                            font.bold: appModel.page === parent.text
+                            font.bold: appModel.page === navigationButton.modelData
                             verticalAlignment: Text.AlignVCenter
                             leftPadding: 16
                         }
                         background: Rectangle {
-                            color: appModel.page === parent.text ? window.blue : "transparent"
+                            color: appModel.page === navigationButton.modelData ? window.blue : "transparent"
                             radius: 10
                         }
                     }
                 }
 
                 Label {
-                    text: "pyOBD v" + appModel.appVersion + "\nModern OBD-II diagnostics"
+                    text: "pyOBD v" + appModel.appVersion + "\n" + qsTr("Modern OBD-II diagnostics")
                     color: "#8fa2b8"
                     font.pixelSize: 12
                     lineHeight: 1.35
@@ -101,8 +121,8 @@ ApplicationWindow {
                     anchors.rightMargin: 28
                     Column {
                         spacing: 3
-                        Label { text: appModel.page; color: window.textPrimary; font.pixelSize: 28; font.bold: true }
-                        Label { visible: window.width >= 1180; text: "Vehicle diagnostics and live data"; color: window.textMuted; font.pixelSize: 14 }
+                        Label { text: window.pageLabel(appModel.page); color: window.textPrimary; font.pixelSize: 28; font.bold: true }
+                        Label { visible: window.width >= 1180; text: qsTr("Vehicle diagnostics and live data"); color: window.textMuted; font.pixelSize: 14 }
                     }
                     Item { Layout.fillWidth: true }
                     Label {
@@ -118,7 +138,7 @@ ApplicationWindow {
                         width: 132
                         height: 40
                         focusPolicy: Qt.StrongFocus
-                        Accessible.name: appModel.connected ? "Disconnect vehicle" : "Connect using saved settings"
+                        Accessible.name: appModel.connected ? qsTr("Disconnect vehicle") : qsTr("Connect using saved settings")
                         onClicked: appModel.quick_connect()
                         contentItem: Row {
                             anchors.centerIn: parent
@@ -132,10 +152,10 @@ ApplicationWindow {
                             border.color: connectionPill.activeFocus ? window.blue : "transparent"
                         }
                         ToolTip.visible: connectionHover.hovered
-                        ToolTip.text: appModel.connected ? "Disconnect" : "Connect using saved settings"
+                        ToolTip.text: appModel.connected ? qsTr("Disconnect") : qsTr("Connect using saved settings")
                         HoverHandler { id: connectionHover; cursorShape: Qt.PointingHandCursor }
                     }
-                    Button { text: "Configure"; onClicked: appModel.open_settings("Connection") }
+                    Button { text: qsTr("Configure"); onClicked: appModel.open_settings("Connection") }
                 }
             }
 
@@ -169,13 +189,13 @@ ApplicationWindow {
                     anchors.leftMargin: 28
                     anchors.rightMargin: 28
                     spacing: 36
-                    Label { text: "Protocol  " + appModel.protocol; color: window.textMuted }
-                    Label { visible: window.width >= 1160; text: "Adapter  " + appModel.adapter; color: window.textMuted }
-                    Label { visible: window.width >= 1280; text: "Port  " + appModel.port; color: window.textMuted; elide: Text.ElideMiddle; Layout.maximumWidth: 260 }
-                    Label { text: "VIN  " + appModel.vin; color: window.textMuted }
+                    Label { text: qsTr("Protocol") + "  " + appModel.protocol; color: window.textMuted }
+                    Label { visible: window.width >= 1160; text: qsTr("Adapter") + "  " + appModel.adapter; color: window.textMuted }
+                    Label { visible: window.width >= 1280; text: qsTr("Port") + "  " + appModel.port; color: window.textMuted; elide: Text.ElideMiddle; Layout.maximumWidth: 260 }
+                    Label { text: qsTr("VIN") + "  " + appModel.vin; color: window.textMuted }
                     Item { Layout.fillWidth: true }
-                    Label { visible: window.width >= 1160; text: "Polling  " + appModel.pollingStatus; color: window.textMuted }
-                    Label { text: "Voltage  " + appModel.voltage; color: window.textPrimary; font.bold: true }
+                    Label { visible: window.width >= 1160; text: qsTr("Polling") + "  " + appModel.pollingStatus; color: window.textMuted }
+                    Label { text: qsTr("Voltage") + "  " + appModel.voltage; color: window.textPrimary; font.bold: true }
                 }
             }
         }
@@ -199,7 +219,7 @@ ApplicationWindow {
         Item {
             Label {
                 anchors.centerIn: parent
-                text: appModel.page
+                text: window.pageLabel(appModel.page)
                 color: "#64748b"
                 font.pixelSize: 22
             }

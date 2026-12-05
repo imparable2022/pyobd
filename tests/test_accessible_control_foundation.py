@@ -1,0 +1,54 @@
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+UI = ROOT / "pyobd_app" / "ui"
+
+class AccessibleControlFoundationTests(unittest.TestCase):
+    def read(self, name):
+        return (UI / name).read_text(encoding="utf-8")
+
+    def test_wrappers_expose_explicit_accessible_names(self):
+        for name in (
+            "AccessibleTextField.qml", "AccessibleTextArea.qml",
+            "AccessibleComboBox.qml", "AccessibleSpinBox.qml",
+            "AccessibleSlider.qml",
+        ):
+            qml = self.read(name)
+            self.assertIn("property string accessibleName", qml)
+            self.assertIn("Accessible.name:", qml)
+
+    def test_connection_form_names_controls(self):
+        qml = self.read("ConnectionPage.qml")
+        for label in (
+            "Connection transport", "Adapter IP address", "COM port or serial device",
+            "Bluetooth RFCOMM address or COM port", "Connection URL", "Wi-Fi port",
+            "Baud rate", "Connection timeout in seconds", "Reconnect attempts",
+            "Send mode", "Measurements",
+        ):
+            self.assertIn(f'accessibleName: "{label}"', qml)
+
+    def test_dashboard_property_controls_have_names(self):
+        qml = self.read("DashboardPage.qml")
+        for label in (
+            "Dashboard", "Main PID", "Widget name", "Display", "Center PID",
+            "Shape", "Colour", "Width", "Height", "Dial minimum",
+            "Dial maximum", "Dial divisions",
+        ):
+            self.assertIn(f'accessibleName: "{label}"', qml)
+
+    def test_vehicle_profile_controls_have_names(self):
+        qml = self.read("VehiclesPage.qml")
+        for label in ("VIN", "Nickname", "Year", "Make", "Model", "Notes", "Default dashboard"):
+            self.assertIn(f'accessibleName: "{label}"', qml)
+
+    def test_settings_and_graph_controls_have_names(self):
+        settings = self.read("SettingsPage.qml")
+        self.assertIn('accessibleName: "Live-data polling interval"', settings)
+        self.assertIn('accessibleName: "Installation ID"', settings)
+        graphs = self.read("GraphsPage.qml")
+        for label in ("Sensor to graph", "Graph preset", "Time range", "Vista", "Preset name"):
+            self.assertIn(f'accessibleName: "{label}"', graphs)
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,81 @@
+name: pyOBD Windows NVDA demo
+on:
+  push:
+    branches: [accessibility/nvda-baseline]
+    paths:
+      - 'pyobd_app/**'
+      - 'ci/nvda/**'
+      - 'tests/**'
+      - '.github/workflows/nvda-demo.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pyobd-nvda-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  nvda:
+    name: NVDA Windows (${{ matrix.journey }})
+    runs-on: windows-2025
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        journey: [navigation]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: nvaccess/nvda
+          ref: 08788e99cd9db570966063b549d2cd1f7496493a
+          path: nvda
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install pyOBD and NVDA test dependencies
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip install robotframework==7.5 robotremoteserver==1.1.1 robotframework-screencaplibrary==1.6.0 pywin32 pyperclip pyautogui
+          python -m py_compile ci/nvda/PyobdNvdaTests.py
+          python -m unittest discover -s tests
+      - name: Install verified NVDA
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force nvda-installer,nvda/testOutput/install | Out-Null
+          $file = Join-Path (Resolve-Path nvda-installer).Path 'nvda_2026.3.1.exe'
+          Invoke-WebRequest -Uri 'https://download.nvaccess.org/releases/2026.3.1/nvda_2026.3.1.exe' -OutFile $file
+          if ((Get-FileHash $file -Algorithm SHA256).Hash -ine '6f80a5b0ca720a7d0d314b5be212f37388bbe81a1107ac3298c1821a1cd3f052') { throw 'NVDA checksum mismatch' }
+          $env:nvdaLauncherDir = (Resolve-Path nvda-installer).Path
+          Push-Location nvda
+          try { ./ci/scripts/installNVDA.ps1; if ($LASTEXITCODE) { exit $LASTEXITCODE } } finally { Pop-Location }
+      - name: Verify real NVDA speech in pyOBD demo
+        shell: pwsh
+        env:
+          PYOBD_ROOT: ${{ github.workspace }}
+          PYOBD_EVIDENCE: ${{ github.workspace }}/reader-evidence
+          PYOBD_JOURNEY: ${{ matrix.journey }}
+        run: |
+          New-Item -ItemType Directory -Force reader-evidence | Out-Null
+          Copy-Item ci/nvda/PyobdNvdaTests.py,ci/nvda/pyobdNvda.robot -Destination nvda/tests/system/robot/
+          $selection = if ($env:PYOBD_JOURNEY -eq 'regressions') {
+            @('--include', 'pyobd', '--exclude', 'live-data', '--exclude', 'graphs', '--exclude', 'code-lookup', '--exclude', 'recording-dialog', '--exclude', 'navigation')
+          } else {
+            @('--include', $env:PYOBD_JOURNEY)
+          }
+          Push-Location nvda
+          try {
+            python -m robot --argumentfile tests/system/robotArgs.robot --variable whichNVDA:installed @selection --outputdir ../reader-evidence tests/system/robot/pyobdNvda.robot
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          } finally { Pop-Location }
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: pyobd-nvda-evidence-${{ matrix.journey }}
+          path: reader-evidence/
+          retention-days: 7

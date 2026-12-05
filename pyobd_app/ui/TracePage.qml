@@ -7,9 +7,9 @@ ColumnLayout {
     RowLayout {
         Layout.fillWidth: true
         Layout.margins: 18
-        Label { text: appModel.traceLines.length + " log entries"; color: "#64748b"; Layout.fillWidth: true }
-        Button { text: "Refresh"; onClicked: appModel.refresh_trace() }
-        Button { text: "Open log folder"; onClicked: appModel.open_app_link("logs") }
+        Label { text: qsTr("%n log entry(s)", "", appModel.traceLines.length); color: "#64748b"; Layout.fillWidth: true }
+        Button { text: qsTr("Refresh"); onClicked: appModel.refresh_trace() }
+        Button { text: qsTr("Open log folder"); onClicked: appModel.open_app_link("logs") }
     }
     ListView {
         id: traceList

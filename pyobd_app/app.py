@@ -10,6 +10,7 @@ from PySide6.QtQuickControls2 import QQuickStyle
 
 from .app_info import APP_VERSION
 from .app_model import AppModel
+from .i18n import Languages
 
 
 def main():
@@ -24,9 +25,11 @@ def main():
     if icon_path.exists():
         app.setWindowIcon(QIcon(str(icon_path)))
 
-    model = AppModel()
+    languages = Languages(app)
+    model = AppModel(language=languages.install(app))
     engine = QQmlApplicationEngine()
     engine.rootContext().setContextProperty("appModel", model)
+    engine.rootContext().setContextProperty("languages", languages)
     engine.load(QUrl.fromLocalFile(str(Path(__file__).parent / "ui" / "Main.qml")))
     if not engine.rootObjects():
         return 1

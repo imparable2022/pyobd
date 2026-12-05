@@ -49,10 +49,21 @@ class LiveDataListModel(QAbstractListModel):
         old_order = [row.get("pid") for row in self._rows]
         new_order = [row.get("pid") for row in rows]
         if old_order != new_order:
-            self.beginResetModel()
-            self._rows = rows
-            self.endResetModel()
-            return
+            if len(old_order) != len(new_order) or len(set(old_order)) != len(old_order) or set(old_order) != set(new_order):
+                self.beginResetModel()
+                self._rows = rows
+                self.endResetModel()
+                return
+            # A favorite moves to the top but is still the same sensor.
+            # Move existing rows instead of replacing the model and its focus.
+            for target, pid in enumerate(new_order):
+                source = old_order.index(pid, target)
+                if source == target:
+                    continue
+                self.beginMoveRows(QModelIndex(), source, source, QModelIndex(), target)
+                self._rows.insert(target, self._rows.pop(source))
+                old_order.insert(target, old_order.pop(source))
+                self.endMoveRows()
 
         changed = []
         for index, row in enumerate(rows):

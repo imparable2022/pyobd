@@ -354,10 +354,12 @@ class VehicleService:
                 continue
             response = self._connection.query(command)
             if response.value is not None:
+                _, unit, display = self._format_value(response.value)
                 rows.append(FreezeFrameReading(
                     command.command.decode(errors="ignore").upper(),
                     command.desc,
-                    self._format_value(response.value)[2],
+                    display,
+                    unit,
                 ))
         if self._stop_event.is_set():
             return

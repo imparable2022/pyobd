@@ -27,9 +27,10 @@ ArchitecturesInstallIn64BitMode=x64compatible
 
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"
+Name: "spanish"; MessagesFile: "compiler:Languages\Spanish.isl"
 
 [Tasks]
-Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription: "Additional shortcuts:"
+Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
 
 [Files]
 Source: "..\..\dist\pyOBD\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
@@ -41,4 +42,4 @@ Name: "{group}\pyOBD"; Filename: "{app}\pyOBD.exe"
 Name: "{autodesktop}\pyOBD"; Filename: "{app}\pyOBD.exe"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\pyOBD.exe"; Description: "Launch pyOBD"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\pyOBD.exe"; Description: "{cm:LaunchProgram,pyOBD}"; Flags: nowait postinstall skipifsilent
