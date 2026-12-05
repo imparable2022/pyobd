@@ -90,15 +90,25 @@ ColumnLayout {
 
     TabBar {
         id: tabs
+        objectName: "readinessTabs"
         Layout.fillWidth: true
         Layout.leftMargin: 18
         Layout.rightMargin: 18
-        FocusTab { text: qsTr("Readiness") }
-        FocusTab { text: qsTr("Misfire Results"); onClicked: if (appModel.connected) appModel.refresh_misfire() }
+        FocusTab { sectionIndex: 0; text: qsTr("Readiness") }
+        FocusTab { sectionIndex: 1; text: qsTr("Misfire Results"); onClicked: if (appModel.connected) appModel.refresh_misfire() }
     }
 
     component FocusTab: TabButton {
         id: tab
+        required property int sectionIndex
+        Keys.onPressed: event => {
+            if (event.key !== Qt.Key_Return && event.key !== Qt.Key_Enter) return
+            event.accepted = true
+            if (!event.isAutoRepeat) {
+                tabs.setCurrentIndex(tab.sectionIndex)
+                tab.clicked()
+            }
+        }
         Accessible.role: Accessible.PageTab
         Accessible.name: text
         Accessible.selectable: true

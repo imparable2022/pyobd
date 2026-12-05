@@ -83,6 +83,11 @@ ApplicationWindow {
                         Accessible.focusable: true
                         Accessible.focused: activeFocus
                         onClicked: modelData === "Settings" ? appModel.open_settings("General") : appModel.select_page(modelData)
+                        Keys.onPressed: event => {
+                            if (event.key !== Qt.Key_Return && event.key !== Qt.Key_Enter) return
+                            event.accepted = true
+                            if (!event.isAutoRepeat) navigationButton.clicked()
+                        }
                         contentItem: Text {
                             text: parent.text
                             color: appModel.page === navigationButton.modelData ? "white" : "#b9c7d8"

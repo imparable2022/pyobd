@@ -19,6 +19,7 @@ ColumnLayout {
         Repeater {
             model: ["Connection", "General", "Trace", "About"]
             TabButton {
+                id: settingsTab
                 required property string modelData
                 text: ({
                     "Connection": qsTr("Connection"), "General": qsTr("General"),
@@ -31,6 +32,11 @@ ColumnLayout {
                 Accessible.focusable: true
                 Accessible.focused: activeFocus
                 onClicked: appModel.open_settings(modelData)
+                Keys.onPressed: event => {
+                    if (event.key !== Qt.Key_Return && event.key !== Qt.Key_Enter) return
+                    event.accepted = true
+                    if (!event.isAutoRepeat) settingsTab.clicked()
+                }
             }
         }
     }
