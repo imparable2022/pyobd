@@ -48,7 +48,7 @@ ColumnLayout {
 
     AccessibleListView {
         id: sessionList
-        accessibleName: "Recorded sessions"
+        accessibleName: qsTr("Recorded sessions")
         Layout.fillWidth: true
         Layout.fillHeight: true
         Layout.minimumHeight: 0
@@ -65,13 +65,13 @@ ColumnLayout {
             height: 62
             focus: ListView.isCurrentItem
             accessibleName: [
-                modelData.name || "Untitled session",
-                modelData.vehicle || "Unassigned vehicle",
-                "Recorded " + (modelData.started_at || "unknown"),
-                (modelData.samples || 0) + " samples",
-                "Duration " + root.durationLabel(modelData.duration_seconds)
+                modelData.name || qsTr("Untitled session"),
+                modelData.vehicle || qsTr("Unassigned vehicle"),
+                qsTr("Recorded %1").arg(modelData.started_at || qsTr("unknown")),
+                qsTr("%n sample(s)", "", modelData.samples || 0),
+                qsTr("Duration %1").arg(root.durationLabel(modelData.duration_seconds))
             ].join(", ")
-            accessibleDescription: highlighted ? "Selected session" : ""
+            accessibleDescription: highlighted ? qsTr("Selected session") : ""
             highlighted: root.selectedSession.csv_path === modelData.csv_path
             onClicked: root.selectedSession = modelData
             contentItem: RowLayout {
