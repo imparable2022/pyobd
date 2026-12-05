@@ -82,7 +82,7 @@ ColumnLayout {
                         Label { text: qsTr("Live-data polling interval"); color: "#64748b" }
                         RowLayout {
                             Layout.fillWidth: true
-                            AccessibleSlider { id: pollSlider; accessibleName: "Live-data polling interval"; Layout.fillWidth: true; from: 30; to: 1000; stepSize: 10; value: appModel.pollInterval * 1000 }
+                            AccessibleSlider { id: pollSlider; accessibleName: qsTr("Live-data polling interval"); Layout.fillWidth: true; from: 30; to: 1000; stepSize: 10; value: appModel.pollInterval * 1000 }
                             Label { text: Math.round(pollSlider.value) + " ms"; Layout.preferredWidth: 70 }
                             Button { text: qsTr("Save"); onClicked: appModel.save_poll_interval(Math.round(pollSlider.value).toString()) }
                         }
@@ -152,7 +152,7 @@ ColumnLayout {
                         }
                         Label { text: qsTr("Installation ID"); font.bold: true }
                         AccessibleTextField {
-                            accessibleName: "Installation ID"
+                            accessibleName: qsTr("Installation ID")
                             text: appModel.packDeviceId
                             readOnly: true
                             selectByMouse: true
