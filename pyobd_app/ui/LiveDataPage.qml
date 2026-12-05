@@ -6,7 +6,7 @@ ColumnLayout {
     id: root
     spacing: 0
 
-    readonly property string keyboardHint: "Up and Down: readings. Right and Left: selection and favorite. Space: toggle. Tab: leave the list."
+    readonly property string keyboardHint: qsTr("Up and Down: readings. Right and Left: selection and favorite. Space: toggle. Tab: leave the list.")
 
     function focusSearch() {
         if (root.visible) search.forceActiveFocus(Qt.ShortcutFocusReason)
@@ -21,9 +21,9 @@ ColumnLayout {
     }
 
     function spokenUnit(unit) {
-        const known = {"%": "percent", "C": "degrees Celsius", "F": "degrees Fahrenheit",
-                       "rpm": "revolutions per minute", "km/h": "kilometers per hour",
-                       "mph": "miles per hour", "V": "volts", "kPa": "kilopascals"}
+        const known = {"%": qsTr("percent"), "C": qsTr("degrees Celsius"), "F": qsTr("degrees Fahrenheit"),
+                       "rpm": qsTr("revolutions per minute"), "km/h": qsTr("kilometers per hour"),
+                       "mph": qsTr("miles per hour"), "V": qsTr("volts"), "kPa": qsTr("kilopascals")}
         return known[unit] || unit.replace(/_/g, " ")
     }
 
