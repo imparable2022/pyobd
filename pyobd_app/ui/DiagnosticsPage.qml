@@ -78,7 +78,7 @@ ColumnLayout {
         activeFocusOnTab: count > 0
         keyNavigationEnabled: true
         Accessible.role: Accessible.List
-        Accessible.name: "Diagnostic codes"
+        Accessible.name: qsTr("Diagnostic codes")
         Keys.onPressed: event => {
             if (count === 0 || (event.key !== Qt.Key_Home && event.key !== Qt.Key_End))
                 return
@@ -143,7 +143,7 @@ ColumnLayout {
             anchors.fill: parent
             AccessibleTextField {
                 id: lookupSearch
-                accessibleName: "Search code or description"
+                accessibleName: qsTr("Search code or description")
                 Layout.fillWidth: true
                 placeholderText: qsTr("Search code or description")
                 accessibleDescription: lookupDialog.title
@@ -153,7 +153,7 @@ ColumnLayout {
                 }
             }
             Label {
-                text: lookupDialog.results.length ? lookupDialog.results.length + " codes" : "No matching codes"
+                text: lookupDialog.results.length ? qsTr("%n code(s)", "", lookupDialog.results.length) : qsTr("No matching codes")
                 color: "#64748b"
             }
             Label { text: qsTr("%n code(s)", "", lookupDialog.results.length); color: "#64748b" }
