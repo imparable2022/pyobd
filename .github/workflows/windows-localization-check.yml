@@ -2,7 +2,7 @@ name: Check bilingual Windows installer
 
 on:
   push:
-    branches: [localization/es, integration/accessibility-localization]
+    branches: [localization/es]
     paths:
       - 'packaging/windows/**'
       - '.github/workflows/windows-localization-check.yml'
