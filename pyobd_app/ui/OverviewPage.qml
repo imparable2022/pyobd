@@ -175,7 +175,7 @@ ScrollView {
         standardButtons: Dialog.Close
         AccessibleListView {
             id: addWidgetList
-            accessibleName: "Available Overview widgets"
+            accessibleName: qsTr("Available Overview widgets")
             anchors.fill: parent
             clip: true
             model: appModel.widgetCatalog
