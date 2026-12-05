@@ -318,7 +318,7 @@ ColumnLayout {
                     Canvas {
                         id: combinedCanvas
                         objectName: "combinedGraphCanvas"
-                        activeFocusOnTab: true
+                        activeFocusOnTab: count > 0
                         Accessible.role: Accessible.Graphic
                         Accessible.name: {
                             const names = []
@@ -438,7 +438,7 @@ ColumnLayout {
                             Canvas {
                                 id: graphCanvas
                                 objectName: "liveGraphCanvas"
-                                activeFocusOnTab: true
+                                activeFocusOnTab: count > 0
                                 Accessible.role: Accessible.Graphic
                                 Accessible.name: root.pidName(graphCard.pid)
                                 Accessible.focusable: true
@@ -545,7 +545,7 @@ ColumnLayout {
             Layout.fillHeight: true
             clip: true
             model: root.graphPids
-            activeFocusOnTab: true
+            activeFocusOnTab: count > 0
             boundsBehavior: Flickable.StopAtBounds
             Accessible.role: Accessible.List
             Accessible.name: qsTr("Graph data table")
@@ -701,7 +701,7 @@ ColumnLayout {
                 Layout.fillHeight: true
                 clip: true
                 model: root.sampleRows
-                activeFocusOnTab: true
+                activeFocusOnTab: count > 0
                 Accessible.role: Accessible.List
                 Accessible.name: qsTr("Samples for %1").arg(root.pidName(root.samplePid))
 
