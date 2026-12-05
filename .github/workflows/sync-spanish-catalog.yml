@@ -45,6 +45,7 @@ jobs:
               "Graphs": "Gráficos",
               "Sensor": "Sensor",
               "PID": "PID",
+              "Trace": "Registro técnico",
               "Data table": "Tabla de datos",
               "Both": "Ambos",
               "The table uses the same PIDs and time range as the graphs": "La tabla usa los mismos PID y el mismo intervalo que los gráficos",
