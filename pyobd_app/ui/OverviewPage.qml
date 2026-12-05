@@ -17,12 +17,12 @@ ScrollView {
         RowLayout {
             Layout.fillWidth: true
             Layout.margins: 24
-            Button { text: root.editing ? "Done" : "Edit Overview"; onClicked: root.editing = !root.editing }
-            Button { id: addOverviewWidgetButton; text: "Add widget"; visible: root.editing; onClicked: addDialog.open() }
-            Button { text: "Restore default"; visible: root.editing; onClicked: appModel.restore_overview() }
+            Button { text: root.editing ? qsTr("Done") : qsTr("Edit Overview"); onClicked: root.editing = !root.editing }
+            Button { id: addOverviewWidgetButton; text: qsTr("Add widget"); visible: root.editing; onClicked: addDialog.open() }
+            Button { text: qsTr("Restore default"); visible: root.editing; onClicked: appModel.restore_overview() }
             CheckBox {
                 visible: root.editing && appModel.vin !== "----"
-                text: "Layout for this vehicle"
+                text: qsTr("Layout for this vehicle")
                 checked: appModel.vehicleLayoutEnabled
                 onToggled: appModel.set_vehicle_layout_enabled(checked)
             }
@@ -72,7 +72,7 @@ ScrollView {
                         spacing: 8
                         RowLayout {
                             Layout.fillWidth: true
-                            Label { Accessible.ignored: true; text: modelData.title; color: "#172033"; font.pixelSize: 16; font.bold: true; Layout.fillWidth: true }
+                            Label { Accessible.ignored: true; text: appModel.display_widget_title(modelData.id, modelData.title); color: "#172033"; font.pixelSize: 16; font.bold: true; Layout.fillWidth: true }
                             Label { Accessible.ignored: true; text: modelData.pid || modelData.type; color: "#64748b"; font.pixelSize: 11 }
                         }
 
@@ -130,7 +130,7 @@ ScrollView {
                             visible: modelData.type !== "pid" && modelData.type !== "graph" && modelData.type !== "shortcut"
                             Layout.fillWidth: true
                             Layout.fillHeight: true
-                            text: modelData.value || "Unavailable"
+                            text: modelData.value || qsTr("Unavailable")
                             color: modelData.available ? "#172033" : "#94a3b8"
                             font.pixelSize: 28
                             font.bold: true
@@ -142,7 +142,7 @@ ScrollView {
                             visible: modelData.type === "shortcut"
                             Layout.fillWidth: true
                             Layout.fillHeight: true
-                            text: "Open " + modelData.value
+                            text: qsTr("Open ") + modelData.value
                             onClicked: appModel.open_shortcut(modelData.value)
                         }
 
@@ -152,9 +152,9 @@ ScrollView {
                             Layout.fillWidth: true
                             Button { text: "←"; enabled: index > 0; onClicked: appModel.move_overview_widget(index, -1) }
                             Button { text: "→"; enabled: index + 1 < appModel.overviewWidgets.length; onClicked: appModel.move_overview_widget(index, 1) }
-                            Button { text: modelData.size === "wide" ? "Make small" : "Make wide"; onClicked: appModel.toggle_overview_widget_size(index) }
+                            Button { text: modelData.size === "wide" ? qsTr("Make small") : qsTr("Make wide"); onClicked: appModel.toggle_overview_widget_size(index) }
                             Item { Layout.fillWidth: true }
-                            Button { text: "Remove"; onClicked: appModel.remove_overview_widget(index) }
+                            Button { text: qsTr("Remove"); onClicked: appModel.remove_overview_widget(index) }
                         }
                     }
                 }
@@ -171,7 +171,7 @@ ScrollView {
         width: 520
         height: 560
         modal: true
-        title: "Add Overview widget"
+        title: qsTr("Add Overview widget")
         standardButtons: Dialog.Close
         AccessibleListView {
             id: addWidgetList
