@@ -68,6 +68,7 @@ ApplicationWindow {
                     readonly property string tabListName: qsTr("Navigation")
                     Accessible.name: tabListName
                     signal tabOpened(QtObject tab)
+                    signal selectedTabFocused(QtObject tab, string message)
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     clip: true
@@ -90,20 +91,13 @@ ApplicationWindow {
                         Accessible.selected: appModel.page === navigationButton.modelData
                         Accessible.focusable: true
                         Accessible.focused: activeFocus
-                        function announceSelectedOnReturn() {
-                            if (!activeFocus || focusReason !== Qt.BacktabFocusReason
-                                    || appModel.page !== modelData
-                                    || typeof Accessible.announce !== "function")
+                        onActiveFocusChanged: {
+                            if (!activeFocus || !configureAccessibleSidebar || appModel.page !== modelData)
                                 return
                             const language = languages.choice || Qt.locale().name
                             const suffix = language.startsWith("es")
                                 ? ", pestaña, seleccionada" : ", tab, selected"
-                            Accessible.announce(text + suffix)
-                        }
-                        onActiveFocusChanged: {
-                            // Keep genuine focus and selection; announce this otherwise silent return.
-                            if (activeFocus && configureAccessibleSidebar && appModel.page === modelData)
-                                Qt.callLater(navigationButton.announceSelectedOnReturn)
+                            navigationList.selectedTabFocused(navigationButton, text + suffix)
                         }
                         function activateTab() {
                             const wasOpen = appModel.page === modelData
