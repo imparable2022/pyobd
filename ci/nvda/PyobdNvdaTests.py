@@ -601,7 +601,7 @@ def verify_global_navigation():
 
         press(f"activate {label} from the sidebar", "space")
         wait_for_page(label)
-        retained = press(f"verify focus stayed on {label}", "NVDA+tab")
+        retained = press(f"report focus after opening {label}", "NVDA+tab")
         # NVDA can get a transient UI Automation COM error while Qt swaps
         # pages. Retry only an unanswered query, without moving focus.
         for attempt in range(2):
@@ -609,9 +609,23 @@ def verify_global_navigation():
                 break
             time.sleep(0.3)
             retained = press(f"repeat silent focus query for {label} ({attempt + 1})", "NVDA+tab")
-        assert is_navigation_button(label, retained), (
-            f"Could not confirm focus stayed on {label}: {retained!r}"
-        )
+        if label == "Live Data":
+            # Live Data deliberately focuses its search field on page entry.
+            assert re.search(
+                r"\bsearch by sensor name or pid\s+edit\b", normalized(retained)
+            ), f"Live Data did not focus its search field: {retained!r}"
+            # Return to the sidebar by keyboard rather than moving focus
+            # programmatically. The next Tab must still reach Graphs.
+            reach_by_tab(
+                "return to Live Data sidebar button from the search field",
+                lambda speech: is_navigation_button("Live Data", speech),
+                key="shift+tab",
+                maximum=14,
+            )
+        else:
+            assert is_navigation_button(label, retained), (
+                f"Could not confirm focus stayed on {label}: {retained!r}"
+            )
 
     for label in reversed(pages[:-1]):
         spoken = press(f"reverse to {label} navigation button", "shift+tab")
@@ -620,7 +634,7 @@ def verify_global_navigation():
         assert is_navigation_button(label, spoken), spoken
 
     record(
-        "verified global sidebar navigation, page activation and focus retention",
+        "verified sidebar navigation, page activation, expected focus and return from Live Data",
         pages=pages,
     )
 
