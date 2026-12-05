@@ -164,7 +164,7 @@ ColumnLayout {
                 clip: true
                 spacing: 4
                 model: lookupDialog.results
-                activeFocusOnTab: true
+                activeFocusOnTab: count > 0
                 keyNavigationEnabled: true
                 Accessible.role: Accessible.List
                 Accessible.name: count ? "Code lookup results" : "Code lookup results, no matching codes"
