@@ -186,7 +186,7 @@ ColumnLayout {
             anchors.margins: 12
             RowLayout {
                 Layout.fillWidth: true
-                Label { text: "Add live graph"; font.bold: true; color: "#172033" }
+                Label { text: qsTr("Add live graph"); font.bold: true; color: "#172033" }
                 AccessibleComboBox {
                     id: pidSelector
                     accessibleName: "Sensor to graph"
@@ -195,14 +195,14 @@ ColumnLayout {
                     textRole: "name"
                     valueRole: "pid"
                 }
-                Button { text: "Add"; onClicked: root.addGraph(pidSelector.currentValue) }
+                Button { text: qsTr("Add"); onClicked: root.addGraph(pidSelector.currentValue) }
                 Button {
-                    text: root.paused ? "Resume" : "Pause"
+                    text: root.paused ? qsTr("Resume") : qsTr("Pause")
                     enabled: root.graphPids.length > 0
                     onClicked: root.paused = !root.paused
                 }
                 Button {
-                    text: root.combinedView ? "Separate graphs" : "Combined graph"
+                    text: root.combinedView ? qsTr("Separate graphs") : qsTr("Combined graph")
                     visible: root.showGraphs
                     enabled: root.graphPids.length > 1
                     onClicked: root.combinedView = !root.combinedView
@@ -212,12 +212,12 @@ ColumnLayout {
             }
             RowLayout {
                 Layout.fillWidth: true
-                Label { text: "Preset"; color: "#64748b" }
+                Label { text: qsTr("Preset"); color: "#64748b" }
                 AccessibleComboBox {
                     id: presetChoice
                     accessibleName: "Graph preset"
                     Layout.preferredWidth: 220
-                    model: ["Select preset"].concat(appModel.graphPresetNames)
+                    model: [qsTr("Select preset")].concat(appModel.graphPresetNames)
                     onActivated: if (currentIndex > 0) appModel.select_graph_preset(currentText)
                     Connections {
                         target: appModel
@@ -227,17 +227,17 @@ ColumnLayout {
                         }
                     }
                 }
-                Button { id: savePresetButton; text: "Save as"; enabled: root.graphPids.length > 0; onClicked: savePresetDialog.open() }
-                Button { id: renamePresetButton; text: "Rename"; enabled: appModel.currentGraphPreset.length > 0; onClicked: { presetName.text = appModel.currentGraphPreset; renamePresetDialog.open() } }
-                Button { id: deletePresetButton; text: "Delete"; enabled: appModel.currentGraphPreset.length > 0; onClicked: deletePresetDialog.open() }
+                Button { id: savePresetButton; text: qsTr("Save as"); enabled: root.graphPids.length > 0; onClicked: savePresetDialog.open() }
+                Button { id: renamePresetButton; text: qsTr("Rename"); enabled: appModel.currentGraphPreset.length > 0; onClicked: { presetName.text = appModel.currentGraphPreset; renamePresetDialog.open() } }
+                Button { id: deletePresetButton; text: qsTr("Delete"); enabled: appModel.currentGraphPreset.length > 0; onClicked: deletePresetDialog.open() }
                 Item { Layout.fillWidth: true }
-                Label { text: "Time range"; color: "#64748b" }
+                Label { text: qsTr("Time range"); color: "#64748b" }
                 AccessibleComboBox {
                     id: timeWindow
                     accessibleName: "Time range"
                     textRole: "label"
                     valueRole: "seconds"
-                    model: [{label: "Auto", seconds: 0}, {label: "15 s", seconds: 15},
+                    model: [{label: qsTr("Auto"), seconds: 0}, {label: "15 s", seconds: 15},
                             {label: "30 s", seconds: 30}, {label: "1 min", seconds: 60},
                             {label: "2 min", seconds: 120}]
                 }
@@ -300,7 +300,7 @@ ColumnLayout {
                 ColumnLayout {
                     anchors.fill: parent
                     anchors.margins: 16
-                    Label { text: "Relative scale per PID"; color: "#64748b" }
+                    Label { text: qsTr("Relative scale per PID"); color: "#64748b" }
                     Flow {
                         Layout.fillWidth: true
                         spacing: 14
@@ -428,7 +428,7 @@ ColumnLayout {
                                 font.bold: true
                                 color: "#172033"
                             }
-                            Button { text: "Remove"; onClicked: root.removeGraph(index) }
+                            Button { text: qsTr("Remove"); onClicked: root.removeGraph(index) }
                         }
 
                         Item {
@@ -470,7 +470,7 @@ ColumnLayout {
                             Label {
                                 anchors.centerIn: parent
                                 visible: !graphCanvas.hasSamples
-                                text: appModel.connected ? "Waiting for samples" : "Connect an adapter to graph live data"
+                                text: appModel.connected ? qsTr("Waiting for samples") : qsTr("Connect an adapter to graph live data")
                                 color: "#64748b"
                             }
 
@@ -500,7 +500,7 @@ ColumnLayout {
                 visible: root.graphPids.length === 0
                 width: graphFlow.width
                 height: 180
-                text: "Add a PID above to create a live graph"
+                text: qsTr("Add a PID above to create a live graph")
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
                 color: "#64748b"
@@ -774,33 +774,33 @@ ColumnLayout {
         opener: savePresetButton
         initialFocusItem: savePresetName
         anchors.centerIn: Overlay.overlay
-        title: "Save graph preset"
+        title: qsTr("Save graph preset")
         modal: true
         standardButtons: Dialog.Cancel | Dialog.Save
         onOpened: savePresetName.text = ""
         onAccepted: appModel.save_graph_preset(savePresetName.text)
-        AccessibleTextField { id: savePresetName; accessibleName: "Preset name"; width: 320; placeholderText: "Preset name" }
+        AccessibleTextField { id: savePresetName; accessibleName: placeholderText; width: 320; placeholderText: qsTr("Preset name") }
     }
     AccessibleDialog {
         id: renamePresetDialog
         opener: renamePresetButton
         initialFocusItem: presetName
         anchors.centerIn: Overlay.overlay
-        title: "Rename graph preset"
+        title: qsTr("Rename graph preset")
         modal: true
         standardButtons: Dialog.Cancel | Dialog.Save
         onAccepted: appModel.rename_graph_preset(presetName.text)
-        AccessibleTextField { id: presetName; accessibleName: "Preset name"; width: 320; placeholderText: "Preset name" }
+        AccessibleTextField { id: presetName; accessibleName: placeholderText; width: 320; placeholderText: qsTr("Preset name") }
     }
     AccessibleDialog {
         id: deletePresetDialog
         opener: deletePresetButton
         initialStandardButton: Dialog.Cancel
         anchors.centerIn: Overlay.overlay
-        title: "Delete graph preset?"
+        title: qsTr("Delete graph preset?")
         modal: true
         standardButtons: Dialog.Cancel | Dialog.Ok
         onAccepted: appModel.delete_graph_preset()
-        Label { text: "Delete “" + appModel.currentGraphPreset + "”?" }
+        Label { text: qsTr("Delete “%1”?").arg(appModel.currentGraphPreset) }
     }
 }
