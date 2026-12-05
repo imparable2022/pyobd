@@ -68,5 +68,27 @@ class AccessibleControlFoundationTests(unittest.TestCase):
         self.assertIn('placeholderText: qsTr("Preset name")', graphs)
         self.assertIn("accessibleName: placeholderText", graphs)
 
+    def test_settings_tabs_expose_selected_state(self):
+        qml = self.read("SettingsPage.qml")
+        self.assertIn("Accessible.role: Accessible.PageTab", qml)
+        self.assertIn("Accessible.selectable: true", qml)
+        self.assertIn("Accessible.selected: checked", qml)
+        self.assertIn("Accessible.focusable: true", qml)
+        self.assertIn("Accessible.focused: activeFocus", qml)
+
+    def test_trace_list_is_keyboard_navigable(self):
+        qml = self.read("TracePage.qml")
+        self.assertIn("activeFocusOnTab: count > 0", qml)
+        self.assertIn("keyNavigationEnabled: true", qml)
+        self.assertIn("Accessible.role: Accessible.List", qml)
+        self.assertIn("Accessible.role: Accessible.ListItem", qml)
+        self.assertIn("Accessible.focusable: true", qml)
+        self.assertIn("focus: ListView.isCurrentItem", qml)
+
+    def test_empty_data_lists_are_not_tab_stops(self):
+        for name in ("GraphsPage.qml", "LiveDataPage.qml", "ReadinessPage.qml", "DiagnosticsPage.qml"):
+            qml = self.read(name)
+            self.assertNotIn("activeFocusOnTab: true", qml)
+
 if __name__ == "__main__":
     unittest.main()
