@@ -1,7 +1,7 @@
 name: pyOBD Windows NVDA demo
 on:
   push:
-    branches: [accessibility/nvda-baseline]
+    branches: [accessibility/nvda-baseline, integration/accessibility-localization]
     paths:
       - 'pyobd_app/**'
       - 'ci/nvda/**'
