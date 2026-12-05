@@ -648,7 +648,7 @@ def verify_global_navigation():
 
 def verify_tab_selection():
     def is_tab(label, speech):
-        return bool(re.search(r"\b" + label.casefold() + r"\s+tab\b", normalized(speech)))
+        return bool(re.search(r"\b" + label.casefold() + r"(?:\s+selected)?\s+tab\b", normalized(speech)))
 
     def says_selected(speech):
         return bool(re.search(r"\bselected\b", normalized(speech))) and not bool(
