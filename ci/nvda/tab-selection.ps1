@@ -1,4 +1,4 @@
-param([long]$Handle)
+param([long]$Handle, [switch]$DiagnoseContainer)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
 $root = [System.Windows.Automation.AutomationElement]::FromHandle([IntPtr]$Handle)
@@ -32,4 +32,25 @@ if ($result.Count -ne 2) {
     $matched = $tabs | ForEach-Object { $_.Current.Name }
     throw "Both tab items must be discoverable from the window. Matched: $($matched -join ', '); focus ancestry: $($chain -join ' -> ')"
 }
-$result | ConvertTo-Json -Compress
+if ($DiagnoseContainer) {
+    $active = [System.Windows.Automation.AutomationElement]::FocusedElement
+    $item = $active.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern)
+    $container = $item.Current.SelectionContainer
+    "selection-container: $($container.Current.Name)"
+    foreach ($property in [System.Windows.Automation.AutomationElementIdentifiers].GetFields([Reflection.BindingFlags]'Public,Static')) {
+        $id = $property.GetValue($null)
+        if ($id -isnot [System.Windows.Automation.AutomationProperty]) { continue }
+        try {
+            $request = [System.Windows.Automation.CacheRequest]::new()
+            $request.TreeScope = [System.Windows.Automation.TreeScope]::Element
+            $request.Add($id)
+            $cached = $container.GetUpdatedCache($request)
+            $null = $cached.GetCachedPropertyValue($id, $true)
+            "OK $($property.Name)"
+        } catch {
+            "ERROR $($property.Name): $($_.Exception.Message)"
+        }
+    }
+} else {
+    $result | ConvertTo-Json -Compress
+}
