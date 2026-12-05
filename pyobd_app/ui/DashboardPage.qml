@@ -57,7 +57,7 @@ ColumnLayout {
             RowLayout {
                 Layout.fillWidth: true
                 AccessibleComboBox {
-                    accessibleName: "Dashboard"
+                    accessibleName: qsTr("Dashboard")
                     Layout.preferredWidth: 210
                     model: appModel.dashboardNames
                     currentIndex: Math.max(0, appModel.dashboardNames.indexOf(appModel.currentDashboard))
@@ -413,7 +413,7 @@ ColumnLayout {
         modal: true
         standardButtons: Dialog.Save | Dialog.Cancel
         onAccepted: appModel.rename_dashboard(renameDashboardName.text)
-        AccessibleTextField { id: renameDashboardName; accessibleName: "Dashboard name"; width: 360 }
+        AccessibleTextField { id: renameDashboardName; accessibleName: qsTr("Dashboard name"); width: 360 }
     }
 
     AccessibleDialog {
@@ -477,9 +477,9 @@ ColumnLayout {
             columnSpacing: 12
 
             Label { text: qsTr("Main PID") }
-            AccessibleComboBox { id: mainPidChoice; accessibleName: "Main PID"; Layout.fillWidth: true; model: appModel.dashboardCatalog; textRole: "name"; valueRole: "pid" }
+            AccessibleComboBox { id: mainPidChoice; accessibleName: qsTr("Main PID"); Layout.fillWidth: true; model: appModel.dashboardCatalog; textRole: "name"; valueRole: "pid" }
             Label { text: qsTr("Widget name") }
-            AccessibleTextField { id: titleField; accessibleName: "Widget name"; Layout.fillWidth: true }
+            AccessibleTextField { id: titleField; accessibleName: qsTr("Widget name"); Layout.fillWidth: true }
             Label { text: qsTr("Display") }
             AccessibleComboBox { id: displayChoice; accessibleName: qsTr("Display"); Layout.fillWidth: true; model: [{key: "digital", label: qsTr("Digital")}, {key: "dial", label: qsTr("Dial")}, {key: "combined", label: qsTr("Combined")}]; textRole: "label"; valueRole: "key" }
             Label { text: qsTr("Center PID"); visible: displayChoice.currentValue === "combined" }
@@ -487,7 +487,7 @@ ColumnLayout {
                 visible: displayChoice.currentValue === "combined"
                 Layout.fillWidth: true
                 CheckBox { id: sameCenterPid; text: qsTr("Same as main PID") }
-                AccessibleComboBox { id: centerPidChoice; accessibleName: "Center PID"; enabled: !sameCenterPid.checked; Layout.fillWidth: true; model: appModel.dashboardCatalog; textRole: "name"; valueRole: "pid" }
+                AccessibleComboBox { id: centerPidChoice; accessibleName: qsTr("Center PID"); enabled: !sameCenterPid.checked; Layout.fillWidth: true; model: appModel.dashboardCatalog; textRole: "name"; valueRole: "pid" }
             }
             Label { text: qsTr("Shape") }
             AccessibleComboBox { id: shapeChoice; accessibleName: qsTr("Shape"); Layout.fillWidth: true; model: [{key: "rounded", label: qsTr("Rounded")}, {key: "circle", label: qsTr("Circle")}, {key: "rectangle", label: qsTr("Rectangle")}]; textRole: "label"; valueRole: "key" }
@@ -533,7 +533,7 @@ ColumnLayout {
         standardButtons: Dialog.Close
         AccessibleListView {
             id: addGaugeList
-            accessibleName: "Available dashboard gauges"
+            accessibleName: qsTr("Available dashboard gauges")
             anchors.fill: parent
             model: appModel.dashboardCatalog
             onActiveFocusChanged: {
