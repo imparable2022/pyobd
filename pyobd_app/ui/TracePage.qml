@@ -19,15 +19,33 @@ ColumnLayout {
         Layout.margins: 18
         clip: true
         model: appModel.traceLines
+        activeFocusOnTab: count > 0
+        keyNavigationEnabled: true
+        Accessible.role: Accessible.List
+        Accessible.name: qsTr("Trace")
+        Keys.onPressed: event => {
+            if (count === 0 || (event.key !== Qt.Key_Home && event.key !== Qt.Key_End))
+                return
+            currentIndex = event.key === Qt.Key_Home ? 0 : count - 1
+            event.accepted = true
+        }
         ScrollBar.vertical: ScrollBar { policy: ScrollBar.AlwaysOn }
         delegate: Rectangle {
             required property int index
             required property string modelData
+            Accessible.role: Accessible.ListItem
+            Accessible.name: modelData
+            Accessible.focusable: true
+            Accessible.focused: activeFocus
+            focus: ListView.isCurrentItem
             width: traceList.width
             height: Math.max(38, line.implicitHeight + 14)
             color: index % 2 ? "#f8fafc" : "white"
+            border.color: activeFocus ? "#1858a8" : "transparent"
+            border.width: activeFocus ? 2 : 0
             Label {
                 id: line
+                Accessible.ignored: true
                 anchors.fill: parent
                 anchors.margins: 7
                 text: modelData
