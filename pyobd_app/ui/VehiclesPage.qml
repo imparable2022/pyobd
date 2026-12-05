@@ -31,7 +31,7 @@ RowLayout {
         ColumnLayout {
             anchors.fill: parent
             anchors.margins: 16
-            Label { text: "Saved vehicles"; font.pixelSize: 20; font.bold: true; color: "#172033" }
+            Label { text: qsTr("Saved vehicles"); font.pixelSize: 20; font.bold: true; color: "#172033" }
             AccessibleListView {
                 id: vehicleList
                 accessibleName: "Saved vehicles"
@@ -52,12 +52,12 @@ RowLayout {
                     onClicked: appModel.select_vehicle_profile(modelData.profile_id)
                     contentItem: Column {
                         Label { Accessible.ignored: true; text: modelData.display_name; font.bold: true; color: "#172033"; elide: Text.ElideRight; width: parent.width }
-                        Label { Accessible.ignored: true; text: modelData.vin || "No VIN"; color: "#64748b"; elide: Text.ElideRight; width: parent.width }
+                        Label { Accessible.ignored: true; text: modelData.vin || qsTr("No VIN"); color: "#64748b"; elide: Text.ElideRight; width: parent.width }
                     }
                 }
             }
-            Button { text: "New vehicle"; highlighted: true; Layout.fillWidth: true; onClicked: appModel.create_vehicle_profile() }
-            Button { id: deleteVehicleButton; text: "Delete"; enabled: root.profileId.length > 0; Layout.fillWidth: true; onClicked: deleteDialog.open() }
+            Button { text: qsTr("New vehicle"); highlighted: true; Layout.fillWidth: true; onClicked: appModel.create_vehicle_profile() }
+            Button { id: deleteVehicleButton; text: qsTr("Delete"); enabled: root.profileId.length > 0; Layout.fillWidth: true; onClicked: deleteDialog.open() }
         }
     }
 
@@ -75,38 +75,38 @@ RowLayout {
             ColumnLayout {
                 width: parent.width
                 spacing: 12
-                Label { text: "Vehicle details"; font.pixelSize: 24; font.bold: true; color: "#172033" }
-                Label { text: "Save information used to identify this vehicle and organize future sessions."; color: "#64748b"; wrapMode: Text.Wrap; Layout.fillWidth: true }
+                Label { text: qsTr("Vehicle details"); font.pixelSize: 24; font.bold: true; color: "#172033" }
+                Label { text: qsTr("Save information used to identify this vehicle and organize future sessions."); color: "#64748b"; wrapMode: Text.Wrap; Layout.fillWidth: true }
                 GridLayout {
                     Layout.fillWidth: true
                     columns: 2
                     columnSpacing: 14
                     rowSpacing: 10
-                    Label { text: "VIN" }
+                    Label { text: qsTr("VIN") }
                     AccessibleTextField { id: vinField; accessibleName: "VIN"; Layout.fillWidth: true; maximumLength: 17; enabled: root.profileId.length > 0 }
-                    Label { text: "Nickname" }
+                    Label { text: qsTr("Nickname") }
                     AccessibleTextField { id: nicknameField; accessibleName: "Nickname"; Layout.fillWidth: true; enabled: root.profileId.length > 0 }
-                    Label { text: "Year" }
+                    Label { text: qsTr("Year") }
                     AccessibleTextField { id: yearField; accessibleName: "Year"; Layout.fillWidth: true; maximumLength: 4; inputMethodHints: Qt.ImhDigitsOnly; enabled: root.profileId.length > 0 }
-                    Label { text: "Make" }
+                    Label { text: qsTr("Make") }
                     AccessibleTextField { id: makeField; accessibleName: "Make"; Layout.fillWidth: true; enabled: root.profileId.length > 0 }
-                    Label { text: "Model" }
+                    Label { text: qsTr("Model") }
                     AccessibleTextField { id: modelField; accessibleName: "Model"; Layout.fillWidth: true; enabled: root.profileId.length > 0 }
                 }
-                Label { text: "Notes" }
+                Label { text: qsTr("Notes") }
                 AccessibleTextArea { id: notesField; accessibleName: "Notes"; Layout.fillWidth: true; Layout.preferredHeight: 130; wrapMode: TextEdit.Wrap; enabled: root.profileId.length > 0 }
-                Label { text: "Default dashboard" }
+                Label { text: qsTr("Default dashboard") }
                 AccessibleComboBox {
                     id: defaultDashboard
                     accessibleName: "Default dashboard"
                     Layout.fillWidth: true
                     enabled: root.profileId.length > 0
-                    model: ["No default"].concat(appModel.dashboardNames)
+                    model: [qsTr("No default")].concat(appModel.dashboardNames)
                 }
                 RowLayout {
                     Layout.fillWidth: true
                     Button {
-                        text: "Save profile"
+                        text: qsTr("Save profile")
                         highlighted: true
                         enabled: root.profileId.length > 0
                         onClicked: appModel.save_vehicle_profile(
@@ -127,10 +127,10 @@ RowLayout {
         opener: deleteVehicleButton
         initialStandardButton: Dialog.No
         anchors.centerIn: Overlay.overlay
-        title: "Delete vehicle profile?"
+        title: qsTr("Delete vehicle profile?")
         modal: true
         standardButtons: Dialog.Yes | Dialog.No
         onAccepted: appModel.delete_vehicle_profile(root.profileId)
-        Label { text: "This vehicle profile will be permanently removed." }
+        Label { text: qsTr("This vehicle profile will be permanently removed.") }
     }
 }
