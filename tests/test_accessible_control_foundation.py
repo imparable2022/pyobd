@@ -85,6 +85,12 @@ class AccessibleControlFoundationTests(unittest.TestCase):
         self.assertIn("Accessible.focusable: true", qml)
         self.assertIn("focus: ListView.isCurrentItem", qml)
 
+    def test_pages_do_not_disable_keyboard_focus_explicitly(self):
+        for path in UI.glob("*.qml"):
+            qml = path.read_text(encoding="utf-8")
+            self.assertNotIn("focusPolicy: Qt.NoFocus", qml, path.name)
+            self.assertNotIn("activeFocusOnTab: false", qml, path.name)
+
     def test_empty_data_lists_are_not_tab_stops(self):
         for name in ("GraphsPage.qml", "LiveDataPage.qml", "ReadinessPage.qml", "DiagnosticsPage.qml"):
             qml = self.read(name)
