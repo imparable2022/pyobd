@@ -1,0 +1,151 @@
+name: Verify and publish Windows pyOBD 3.1.3
+
+on:
+  push:
+    branches: [release/3.1.3]
+    paths:
+      - '.github/workflows/publish-tab-fix.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-check:
+    runs-on: windows-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install build dependencies
+        run: python -m pip install -r requirements/requirements-win32.txt -r requirements/requirements-build.txt PySide6==6.12.1
+      - name: Test keyboard focus and translations
+        shell: pwsh
+        env:
+          QT_QPA_PLATFORM: offscreen
+          QT_QUICK_BACKEND: software
+          PYTHONPATH: ${{ github.workspace }}
+        run: |
+          python -m unittest discover -s tests
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          foreach ($lang in @('en', 'es')) {
+            $env:LANG_TEST = $lang
+            python tests/focus_empty_lists_smoke.py
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            python tests/tab_activation_smoke.py
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+      - name: Collect third-party licenses
+        run: python packaging/collect_third_party_licenses.py
+      - name: Build application
+        run: >-
+          pyinstaller --noconfirm --clean --windowed --onedir
+          --name pyOBD --icon assets/pyobd.ico
+          --add-data "assets/pyobd.png:assets" --add-data "pyobd_app/ui:pyobd_app/ui"
+          --add-data "pyobd_app/resources:pyobd_app/resources"
+          --add-data "COPYING:." --add-data "pyproject.toml:."
+          --add-data "THIRD_PARTY_NOTICES.md:." --add-data "third-party-licenses:third-party-licenses"
+          pyobd.py
+      - name: Build installer
+        shell: pwsh
+        run: |
+          choco install innosetup --no-progress -y
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $version = python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])"
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$version" "packaging\windows\pyobd.iss"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Install and launch the packaged app in both languages
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+          $installer = Resolve-Path 'installer-dist/pyOBD-3.1.3-Windows-x64-Setup.exe'
+          $installDir = Join-Path $env:RUNNER_TEMP 'pyobd-release-verify'
+          foreach ($lang in @('english', 'spanish')) {
+            $p = Start-Process $installer.Path -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',("/LANG=" + $lang),('/DIR="' + $installDir + '"')) -Wait -PassThru
+            if ($p.ExitCode -ne 0) { throw "$lang installation failed: $($p.ExitCode)" }
+            $exe = Join-Path $installDir 'pyOBD.exe'
+            if (!(Test-Path $exe)) { throw 'Application missing' }
+            if (!(Get-ChildItem -Path $installDir -Recurse -Filter 'pyobd_es.qm')) { throw 'Spanish catalog missing' }
+            if (!(Get-ChildItem -Path $installDir -Recurse -Filter 'technical_es.json')) { throw 'Spanish glossary missing' }
+            $uiLang = if ($lang -eq 'spanish') { 'es' } else { 'en' }
+            python -c "from PySide6.QtCore import QSettings; import sys; s = QSettings('Fare Brothers, LLC','pyOBD'); s.setValue('ui/language',sys.argv[1]); s.sync()" $uiLang
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            $expect = if ($lang -eq 'spanish') { @('Vista general','Tablero') } else { @('Overview','Dashboard') }
+            $app = Start-Process $exe -WorkingDirectory $installDir -PassThru
+            try {
+              $found = $false
+              $condition = [System.Windows.Automation.PropertyCondition]::new(
+                [System.Windows.Automation.AutomationElement]::ControlTypeProperty,
+                [System.Windows.Automation.ControlType]::TabItem
+              )
+              for ($i = 0; $i -lt 30; $i++) {
+                Start-Sleep -Seconds 1
+                $app.Refresh()
+                if ($app.HasExited) { throw "Packaged app exited: $($app.ExitCode)" }
+                if ($app.MainWindowTitle -notlike '*3.1.3*') { continue }
+                $root = [System.Windows.Automation.AutomationElement]::FromHandle($app.MainWindowHandle)
+                $tabs = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, $condition)
+                $states = @{}
+                foreach ($tab in $tabs) {
+                  $name = $tab.Current.Name
+                  if ($name -in $expect) {
+                    $sel = $tab.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern)
+                    $states[$name] = $sel.Current.IsSelected
+                  }
+                }
+                if ($states.Count -eq 2 -and $states[$expect[0]] -and !$states[$expect[1]]) {
+                  Write-Host "Installed app ${lang}: correct default tab selection and version 3.1.3"
+                  $found = $true
+                  break
+                }
+              }
+              if (!$found) { throw "Could not launch and verify the packaged $lang interface" }
+            } finally {
+              if (!$app.HasExited) { Stop-Process -Id $app.Id }
+            }
+          }
+          Get-FileHash $installer.Path -Algorithm SHA256
+      - uses: actions/upload-artifact@v7
+        with:
+          name: verified-pyobd-windows-3.1.3
+          path: installer-dist/pyOBD-3.1.3-Windows-x64-Setup.exe
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    if: github.repository == 'imparable2022/pyobd'
+    needs: build-and-check
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: verified-pyobd-windows-3.1.3
+          path: release
+      - name: Publish a new release without replacing existing versions
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          git ls-remote --exit-code "https://github.com/$env:REPOSITORY.git" refs/tags/v3.1.3
+          if ($LASTEXITCODE -eq 0) { throw 'v3.1.3 is already tagged; refusing to overwrite it' }
+          if ($LASTEXITCODE -ne 2) { throw 'Could not check existing tags' }
+          $asset = 'release/pyOBD-3.1.3-Windows-x64-Setup.exe'
+          if (!(Test-Path $asset)) { throw 'Verified installer missing' }
+          @'
+          Instalador bilingüe de Windows de 64 bits para el fork de pyOBD.
+
+          En la barra lateral, Tab mueve el foco sin abrir una pantalla. Enter o Espacio abre la pestaña. NVDA anuncia «seleccionada» al abrirla, no al pasar por ella con Tab.
+
+          La barra lateral se verificó con NVDA en Windows en modo demo. No se modificaron los protocolos OBD, los códigos, los valores ni las unidades.
+          '@ | Set-Content release-notes.md -Encoding utf8
+          gh release create v3.1.3 $asset --repo $env:REPOSITORY --target $env:GITHUB_SHA --title 'pyOBD 3.1.3' --notes-file release-notes.md
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          gh release view v3.1.3 --repo $env:REPOSITORY --json url,tagName,assets
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
