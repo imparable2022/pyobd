@@ -101,6 +101,7 @@ ColumnLayout {
         id: tab
         Accessible.role: Accessible.PageTab
         Accessible.name: text
+        Accessible.selectable: true
         Accessible.focusable: true
         Accessible.focused: activeFocus
         Accessible.selected: checked
