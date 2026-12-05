@@ -701,9 +701,18 @@ def verify_tab_selection():
     assert away["Dashboard"] == {"focused": False, "selected": True}, away
     assert is_tab("Live Data", live_speech) and not says_selected(live_speech), live_speech
     assert returned == after, returned
+    diagnostics = ""
+    if not (is_tab("Dashboard", return_speech) and says_selected(return_speech)):
+        result = subprocess.run(
+            ["powershell.exe", "-NoProfile", "-NonInteractive", "-File",
+             str(ROOT / "ci" / "nvda" / "tab-selection.ps1"), str(win32gui.GetForegroundWindow()),
+             "-DiagnoseContainer"],
+            capture_output=True, text=True, timeout=25, check=False,
+        )
+        diagnostics = result.stdout + result.stderr
     assert is_tab("Dashboard", return_speech) and says_selected(return_speech), (
         f"Focus and selection returned correctly; automatic speech: {return_speech!r}; "
-        f"explicit focus report: {return_report!r}"
+        f"explicit focus report: {return_report!r}\n{diagnostics}"
     )
 
 
