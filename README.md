@@ -73,7 +73,9 @@ names, and user-entered text separate from display labels.
 
 The Spanish interface includes a separate technical glossary in
 `pyobd_app/resources/technical_es.json`. Diagnostic translations apply only if
-the trouble code and its English source match. Untranslated entries and
-manufacturer-specific messages keep their original wording. Search accepts the
+the trouble code and its English source match. The Spanish glossary covers every code shipped in the built-in desktop catalog.
+Codes and measurements stay unchanged. Unknown codes, manufacturer-specific
+messages that do not match the built-in text, and raw adapter responses keep
+their original wording. Search accepts the
 code, the original description, or the Spanish wording where available; it
 does not require accents.

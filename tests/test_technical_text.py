@@ -5,11 +5,13 @@ from pyobd_app.technical_text import catalog, diagnostic_description, label, sea
 
 
 class TechnicalTextTest(unittest.TestCase):
-    def test_source_matches_current_catalog(self):
-        for code, entry in catalog("es")["dtc"].items():
+    def test_spanish_catalog_covers_every_original_code(self):
+        translations = catalog("es")["dtc"]
+        self.assertEqual(set(pcodes), set(translations))
+        for code, entry in translations.items():
             with self.subTest(code=code):
                 self.assertEqual(entry["source"], pcodes[code])
-                self.assertTrue(entry["translation"])
+                self.assertTrue(entry["translation"].strip())
 
     def test_unknown_or_vendor_specific_text_is_not_rewritten(self):
         self.assertEqual(diagnostic_description("es", "P0300", "Manufacturer-specific"), "Manufacturer-specific")
