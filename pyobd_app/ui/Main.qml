@@ -76,7 +76,12 @@ ApplicationWindow {
                         text: window.pageLabel(modelData)
                         flat: true
                         focusPolicy: Qt.StrongFocus
+                        Accessible.role: Accessible.PageTab
                         Accessible.name: text
+                        Accessible.selectable: true
+                        Accessible.selected: appModel.page === navigationButton.modelData
+                        Accessible.focusable: true
+                        Accessible.focused: activeFocus
                         onClicked: modelData === "Settings" ? appModel.open_settings("General") : appModel.select_page(modelData)
                         contentItem: Text {
                             text: parent.text
