@@ -24,21 +24,26 @@ class AccessibleControlFoundationTests(unittest.TestCase):
     def test_connection_form_names_controls(self):
         qml = self.read("ConnectionPage.qml")
         for label in (
-            "Connection transport", "Adapter IP address", "COM port or serial device",
-            "Bluetooth RFCOMM address or COM port", "Connection URL", "Wi-Fi port",
-            "Baud rate", "Connection timeout in seconds", "Reconnect attempts",
-            "Send mode", "Measurements",
+            "Connection transport", "Adapter IP address", "Baud rate",
+            "Reconnect attempts", "Send mode", "Measurements",
         ):
-            self.assertIn(f'accessibleName: "{label}"', qml)
+            self.assertIn(f'accessibleName: qsTr("{label}")', qml)
+        for label in (
+            "COM port or serial device (blank scans automatically)",
+            "RFCOMM address or COM port", "Connection URL", "Port",
+            "Connection timeout (seconds)",
+        ):
+            self.assertIn(f'placeholderText: qsTr("{label}")', qml)
+            self.assertIn("accessibleName: placeholderText", qml)
 
-    def test_dashboard_property_controls_have_names(self):
+    def test_dashboard_property_controls_have_translatable_names(self):
         qml = self.read("DashboardPage.qml")
         for label in (
             "Dashboard", "Main PID", "Widget name", "Display", "Center PID",
             "Shape", "Colour", "Width", "Height", "Dial minimum",
             "Dial maximum", "Dial divisions",
         ):
-            self.assertIn(f'accessibleName: "{label}"', qml)
+            self.assertIn(f'accessibleName: qsTr("{label}")', qml)
 
     def test_vehicle_profile_controls_have_translatable_names(self):
         qml = self.read("VehiclesPage.qml")
@@ -53,13 +58,15 @@ class AccessibleControlFoundationTests(unittest.TestCase):
         self.assertIn("Accessible.focusable: true", qml)
         self.assertIn("Accessible.focused: activeFocus", qml)
 
-    def test_settings_and_graph_controls_have_names(self):
+    def test_settings_and_graph_controls_have_translatable_names(self):
         settings = self.read("SettingsPage.qml")
-        self.assertIn('accessibleName: "Live-data polling interval"', settings)
-        self.assertIn('accessibleName: "Installation ID"', settings)
+        self.assertIn('accessibleName: qsTr("Live-data polling interval")', settings)
+        self.assertIn('accessibleName: qsTr("Installation ID")', settings)
         graphs = self.read("GraphsPage.qml")
-        for label in ("Sensor to graph", "Graph preset", "Time range", "Vista", "Preset name"):
-            self.assertIn(f'accessibleName: "{label}"', graphs)
+        for label in ("Sensor to graph", "Graph preset", "Time range", "View"):
+            self.assertIn(f'accessibleName: qsTr("{label}")', graphs)
+        self.assertIn('placeholderText: qsTr("Preset name")', graphs)
+        self.assertIn("accessibleName: placeholderText", graphs)
 
 if __name__ == "__main__":
     unittest.main()
