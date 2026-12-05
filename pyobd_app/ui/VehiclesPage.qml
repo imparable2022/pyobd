@@ -34,7 +34,7 @@ RowLayout {
             Label { text: qsTr("Saved vehicles"); font.pixelSize: 20; font.bold: true; color: "#172033" }
             AccessibleListView {
                 id: vehicleList
-                accessibleName: "Saved vehicles"
+                accessibleName: qsTr("Saved vehicles")
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 clip: true
@@ -46,8 +46,8 @@ RowLayout {
                     width: vehicleList.width
                     height: 64
                     focus: ListView.isCurrentItem
-                    accessibleName: modelData.display_name + ", " + (modelData.vin || "No VIN")
-                    accessibleDescription: highlighted ? "Active vehicle" : ""
+                    accessibleName: modelData.display_name + ", " + (modelData.vin || qsTr("No VIN"))
+                    accessibleDescription: highlighted ? qsTr("Active vehicle") : ""
                     highlighted: appModel.activeVehicleProfileID === modelData.profile_id
                     onClicked: appModel.select_vehicle_profile(modelData.profile_id)
                     contentItem: Column {
@@ -83,22 +83,22 @@ RowLayout {
                     columnSpacing: 14
                     rowSpacing: 10
                     Label { text: qsTr("VIN") }
-                    AccessibleTextField { id: vinField; accessibleName: "VIN"; Layout.fillWidth: true; maximumLength: 17; enabled: root.profileId.length > 0 }
+                    AccessibleTextField { id: vinField; accessibleName: qsTr("VIN"); Layout.fillWidth: true; maximumLength: 17; enabled: root.profileId.length > 0 }
                     Label { text: qsTr("Nickname") }
-                    AccessibleTextField { id: nicknameField; accessibleName: "Nickname"; Layout.fillWidth: true; enabled: root.profileId.length > 0 }
+                    AccessibleTextField { id: nicknameField; accessibleName: qsTr("Nickname"); Layout.fillWidth: true; enabled: root.profileId.length > 0 }
                     Label { text: qsTr("Year") }
-                    AccessibleTextField { id: yearField; accessibleName: "Year"; Layout.fillWidth: true; maximumLength: 4; inputMethodHints: Qt.ImhDigitsOnly; enabled: root.profileId.length > 0 }
+                    AccessibleTextField { id: yearField; accessibleName: qsTr("Year"); Layout.fillWidth: true; maximumLength: 4; inputMethodHints: Qt.ImhDigitsOnly; enabled: root.profileId.length > 0 }
                     Label { text: qsTr("Make") }
-                    AccessibleTextField { id: makeField; accessibleName: "Make"; Layout.fillWidth: true; enabled: root.profileId.length > 0 }
+                    AccessibleTextField { id: makeField; accessibleName: qsTr("Make"); Layout.fillWidth: true; enabled: root.profileId.length > 0 }
                     Label { text: qsTr("Model") }
-                    AccessibleTextField { id: modelField; accessibleName: "Model"; Layout.fillWidth: true; enabled: root.profileId.length > 0 }
+                    AccessibleTextField { id: modelField; accessibleName: qsTr("Model"); Layout.fillWidth: true; enabled: root.profileId.length > 0 }
                 }
                 Label { text: qsTr("Notes") }
-                AccessibleTextArea { id: notesField; accessibleName: "Notes"; Layout.fillWidth: true; Layout.preferredHeight: 130; wrapMode: TextEdit.Wrap; enabled: root.profileId.length > 0 }
+                AccessibleTextArea { id: notesField; accessibleName: qsTr("Notes"); Layout.fillWidth: true; Layout.preferredHeight: 130; wrapMode: TextEdit.Wrap; enabled: root.profileId.length > 0 }
                 Label { text: qsTr("Default dashboard") }
                 AccessibleComboBox {
                     id: defaultDashboard
-                    accessibleName: "Default dashboard"
+                    accessibleName: qsTr("Default dashboard")
                     Layout.fillWidth: true
                     enabled: root.profileId.length > 0
                     model: [qsTr("No default")].concat(appModel.dashboardNames)
