@@ -1,4 +1,5 @@
 name: Sync Spanish translation catalog
+# rerun after accessibility test updates
 
 on:
   push:
