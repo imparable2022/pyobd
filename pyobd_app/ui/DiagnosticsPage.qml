@@ -6,6 +6,15 @@ ColumnLayout {
     id: root
     spacing: 12
 
+    function categoryLabel(category) {
+        switch (category) {
+        case "Stored": return qsTr("Stored")
+        case "Pending": return qsTr("Pending")
+        case "Permanent": return qsTr("Permanent")
+        default: return category
+        }
+    }
+
     function categoryCount(category) {
         let count = 0
         for (let index = 0; index < appModel.diagnosticCodes.length; ++index)
@@ -16,16 +25,16 @@ ColumnLayout {
     RowLayout {
         Layout.fillWidth: true
         Layout.margins: 18
-        Button { text: "Scan codes"; highlighted: true; enabled: appModel.connected; onClicked: appModel.refresh_diagnostics() }
+        Button { text: qsTr("Scan codes"); highlighted: true; enabled: appModel.connected; onClicked: appModel.refresh_diagnostics() }
         Button {
             id: lookupButton
-            text: "Code lookup"
+            text: qsTr("Code lookup")
             Accessible.name: text
             onClicked: lookupDialog.open()
         }
-        Button { id: clearCodesButton; text: "Clear codes"; enabled: appModel.connected; onClicked: clearDialog.open() }
+        Button { id: clearCodesButton; text: qsTr("Clear codes"); enabled: appModel.connected; onClicked: clearDialog.open() }
         Item { Layout.fillWidth: true }
-        Label { text: appModel.diagnosticCodes.length + " codes"; color: "#64748b" }
+        Label { text: qsTr("%n code(s)", "", appModel.diagnosticCodes.length); color: "#64748b" }
     }
     RowLayout {
         Layout.fillWidth: true
@@ -48,7 +57,7 @@ ColumnLayout {
                 RowLayout {
                     anchors.fill: parent
                     anchors.margins: 14
-                    Label { text: modelData.name; color: "#64748b"; Layout.fillWidth: true }
+                    Label { text: root.categoryLabel(modelData.name); color: "#64748b"; Layout.fillWidth: true }
                     Label { text: root.categoryCount(modelData.name); color: modelData.colour; font.pixelSize: 20; font.bold: true }
                 }
             }
@@ -98,7 +107,7 @@ ColumnLayout {
                 ColumnLayout {
                     Layout.fillWidth: true
                     Label { Accessible.ignored: true; text: modelData.description; font.bold: true; color: "#172033"; wrapMode: Text.Wrap; Layout.fillWidth: true }
-                    Label { Accessible.ignored: true; text: modelData.category; color: "#64748b" }
+                    Label { Accessible.ignored: true; text: root.categoryLabel(modelData.category); color: "#64748b" }
                 }
             }
         }
@@ -108,11 +117,11 @@ ColumnLayout {
         opener: clearCodesButton
         initialStandardButton: Dialog.Cancel
         anchors.centerIn: Overlay.overlay
-        title: "Clear diagnostic codes?"
+        title: qsTr("Clear diagnostic codes?")
         modal: true
         standardButtons: Dialog.Cancel | Dialog.Ok
         onAccepted: appModel.clear_diagnostics()
-        Label { text: "This also resets readiness monitors and may remove freeze-frame data."; wrapMode: Text.Wrap; width: 420 }
+        Label { text: qsTr("This also resets readiness monitors and may remove freeze-frame data."); wrapMode: Text.Wrap; width: 420 }
     }
     AccessibleDialog {
         id: lookupDialog
@@ -122,7 +131,7 @@ ColumnLayout {
         anchors.centerIn: Overlay.overlay
         width: Math.min(760, Overlay.overlay.width - 48)
         height: Math.min(620, Overlay.overlay.height - 48)
-        title: "Diagnostic trouble code lookup"
+        title: qsTr("Diagnostic trouble code lookup")
         modal: true
         standardButtons: Dialog.Close
         onOpened: {
@@ -136,7 +145,7 @@ ColumnLayout {
                 id: lookupSearch
                 accessibleName: "Search code or description"
                 Layout.fillWidth: true
-                placeholderText: "Search code or description"
+                placeholderText: qsTr("Search code or description")
                 accessibleDescription: lookupDialog.title
                 onTextChanged: {
                     lookupDialog.results = appModel.lookup_diagnostic_codes(text)
@@ -147,6 +156,7 @@ ColumnLayout {
                 text: lookupDialog.results.length ? lookupDialog.results.length + " codes" : "No matching codes"
                 color: "#64748b"
             }
+            Label { text: qsTr("%n code(s)", "", lookupDialog.results.length); color: "#64748b" }
             ListView {
                 id: lookupList
                 Layout.fillWidth: true
