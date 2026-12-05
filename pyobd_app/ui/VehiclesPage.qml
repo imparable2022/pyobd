@@ -48,7 +48,7 @@ RowLayout {
                     onClicked: appModel.select_vehicle_profile(modelData.profile_id)
                     contentItem: Column {
                         Label { text: modelData.display_name; font.bold: true; color: "#172033"; elide: Text.ElideRight; width: parent.width }
-                        Label { text: modelData.vin || "No VIN"; color: "#64748b"; elide: Text.ElideRight; width: parent.width }
+                        Label { text: modelData.vin || qsTr("No VIN"); color: "#64748b"; elide: Text.ElideRight; width: parent.width }
                     }
                 }
             }

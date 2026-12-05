@@ -72,9 +72,9 @@ ColumnLayout {
                 Layout.rightMargin: 18
                 Repeater {
                     model: [
-                        {name: "Ready", count: root.readyCount, colour: "#18864b"},
-                        {name: "Not Ready", count: root.notReadyCount, colour: "#c2410c"},
-                        {name: "Unsupported", count: root.unsupportedCount, colour: "#64748b"}
+                        {name: qsTr("Ready"), count: root.readyCount, colour: "#18864b"},
+                        {name: qsTr("Not ready"), count: root.notReadyCount, colour: "#c2410c"},
+                        {name: qsTr("Unsupported"), count: root.unsupportedCount, colour: "#64748b"}
                     ]
                     delegate: Rectangle {
                         required property var modelData

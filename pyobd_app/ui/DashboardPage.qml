@@ -161,7 +161,7 @@ ColumnLayout {
                             Layout.fillWidth: true
                             Label {
                                 visible: card.shape !== "circle"
-                                text: card.title
+                                text: appModel.display_widget_title(card.widgetId, card.title)
                                 font.bold: true
                                 color: "#172033"
                                 Layout.fillWidth: true
@@ -222,7 +222,7 @@ ColumnLayout {
                         anchors.horizontalCenter: parent.horizontalCenter
                         anchors.bottom: parent.bottom
                         anchors.bottomMargin: 20
-                        text: card.title
+                        text: appModel.display_widget_title(card.widgetId, card.title)
                         font.bold: true
                         color: "#172033"
                         horizontalAlignment: Text.AlignHCenter
@@ -251,7 +251,7 @@ ColumnLayout {
                             }
                             Label {
                                 width: parent.width
-                                text: card.title
+                                text: appModel.display_widget_title(card.widgetId, card.title)
                                 font.bold: true
                                 horizontalAlignment: Text.AlignHCenter
                                 elide: Text.ElideRight

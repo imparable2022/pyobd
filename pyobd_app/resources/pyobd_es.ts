@@ -74,12 +74,12 @@ Basado en el trabajo de Jure Poljsak, SeCons Ltd. y Charles Donour Sizemore</tra
             <translation>Paquetes de fabricante activos: {}</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="167" />
+            <location filename="../app_model.py" line="171" />
             <source>No trouble codes</source>
             <translation>Sin códigos de falla</translation>
         </message>
         <message numerus="yes">
-            <location filename="../app_model.py" line="167" />
+            <location filename="../app_model.py" line="171" />
             <source>%n code(s)</source>
             <translation>
                 <numerusform>%n código</numerusform>
@@ -87,57 +87,62 @@ Basado en el trabajo de Jure Poljsak, SeCons Ltd. y Charles Donour Sizemore</tra
             </translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="171" />
+            <location filename="../app_model.py" line="175" />
             <source>{} / {} ready</source>
             <translation>{} de {} listos</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="189" />
+            <location filename="../app_model.py" line="193" />
             <source>Engine RPM Graph</source>
             <translation>Gráfico de revoluciones del motor</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="190" />
+            <location filename="../app_model.py" line="194" />
             <source>Vehicle Health</source>
             <translation>Estado del vehículo</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="191" />
+            <location filename="../app_model.py" line="195" />
             <source>Readiness Summary</source>
             <translation>Resumen de monitores de emisiones</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="192" />
+            <location filename="../app_model.py" line="196" />
             <source>Connection Details</source>
             <translation>Detalles de conexión</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="193" />
+            <location filename="../app_model.py" line="197" />
             <source>Vehicle Profile</source>
             <translation>Perfil del vehículo</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="194" />
+            <location filename="../app_model.py" line="198" />
             <source>Dashboard Shortcut</source>
             <translation>Acceso directo al tablero</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="306" />
+            <location filename="../app_model.py" line="228" />
+            <source>Locked</source>
+            <translation>Bloqueado</translation>
+        </message>
+        <message>
+            <location filename="../app_model.py" line="312" />
             <source>DEMO MODE</source>
             <translation>MODO DEMOSTRACIÓN</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="379" />
+            <location filename="../app_model.py" line="385" />
             <source>All supported PIDs</source>
             <translation>Todos los PID compatibles</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="381" />
+            <location filename="../app_model.py" line="387" />
             <source>Paused</source>
             <translation>En pausa</translation>
         </message>
         <message numerus="yes">
-            <location filename="../app_model.py" line="381" />
+            <location filename="../app_model.py" line="387" />
             <source>%n PID(s)</source>
             <translation>
                 <numerusform>%n PID</numerusform>
@@ -145,257 +150,257 @@ Basado en el trabajo de Jure Poljsak, SeCons Ltd. y Charles Donour Sizemore</tra
             </translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="385" />
+            <location filename="../app_model.py" line="391" />
             <source>Running</source>
             <translation>En ejecución</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="387" />
+            <location filename="../app_model.py" line="393" />
             <source>Stopped</source>
             <translation>Detenido</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="390" />
+            <location filename="../app_model.py" line="396" />
             <source>Disconnected</source>
             <translation>Desconectado</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="391" />
+            <location filename="../app_model.py" line="397" />
             <source>Connecting</source>
             <translation>Conectando</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="392" />
+            <location filename="../app_model.py" line="398" />
             <source>Connected</source>
             <translation>Conectado</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="393" />
+            <location filename="../app_model.py" line="399" />
             <source>Reconnecting</source>
             <translation>Reconectando</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="394" />
+            <location filename="../app_model.py" line="400" />
             <source>Failed</source>
             <translation>Error de conexión</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="458" />
+            <location filename="../app_model.py" line="464" />
             <source>Previous connection is still shutting down</source>
             <translation>La conexión anterior aún se está cerrando</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="493" />
+            <location filename="../app_model.py" line="499" />
             <source>Connection is still shutting down</source>
             <translation>La conexión aún se está cerrando</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="594" />
+            <location filename="../app_model.py" line="600" />
             <source>Select at least one PID</source>
             <translation>Selecciona al menos un PID</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="602" />
+            <location filename="../app_model.py" line="608" />
             <source>Recording to </source>
             <translation>Grabando en </translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="615" />
+            <location filename="../app_model.py" line="621" />
             <source>Saved {} samples</source>
             <translation>Muestras guardadas: {}</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="637" />
+            <location filename="../app_model.py" line="643" />
             <source>Session renamed</source>
             <translation>Se cambió el nombre de la sesión</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="647" />
+            <location filename="../app_model.py" line="653" />
             <source>Session deleted</source>
             <translation>Se eliminó la sesión</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="657" />
+            <location filename="../app_model.py" line="663" />
             <source>Session exported</source>
             <translation>Se exportó la sesión</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="665" />
+            <location filename="../app_model.py" line="671" />
             <source>Disconnect from the vehicle before replaying a session</source>
             <translation>Desconecta el vehículo antes de reproducir una sesión</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="694" />
+            <location filename="../app_model.py" line="700" />
             <source>This session has no replayable PID data</source>
             <translation>Esta sesión no tiene datos de PID que se puedan reproducir</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="715" />
+            <location filename="../app_model.py" line="721" />
             <source>Replaying session</source>
             <translation>Reproduciendo la sesión</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="724" />
+            <location filename="../app_model.py" line="730" />
             <source>Replay stopped</source>
             <translation>Reproducción detenida</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="755" />
+            <location filename="../app_model.py" line="761" />
             <source>Replay complete</source>
             <translation>Reproducción finalizada</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="794" />
-            <location filename="../app_model.py" line="796" />
+            <location filename="../app_model.py" line="800" />
+            <location filename="../app_model.py" line="802" />
             <source>Checking for updates…</source>
             <translation>Buscando actualizaciones…</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="1173" />
-            <location filename="../app_model.py" line="1186" />
+            <location filename="../app_model.py" line="1180" />
+            <location filename="../app_model.py" line="1193" />
             <source>Dashboard name already exists</source>
             <translation>Ya existe un tablero con ese nombre</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="1202" />
+            <location filename="../app_model.py" line="1209" />
             <source>At least one dashboard is required</source>
             <translation>Debe quedar al menos un tablero</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="1238" />
+            <location filename="../app_model.py" line="1245" />
             <source>Dashboard exported</source>
             <translation>Se exportó el tablero</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="1249" />
+            <location filename="../app_model.py" line="1256" />
             <source>Dashboard file is too large</source>
             <translation>El archivo del tablero es demasiado grande</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="1252" />
-            <location filename="../app_model.py" line="1282" />
-            <location filename="../app_model.py" line="1298" />
+            <location filename="../app_model.py" line="1259" />
+            <location filename="../app_model.py" line="1289" />
+            <location filename="../app_model.py" line="1305" />
             <source>Invalid dashboard layout</source>
             <translation>Diseño del tablero no válido</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="1255" />
+            <location filename="../app_model.py" line="1262" />
             <source>Unsupported dashboard format</source>
             <translation>Formato de tablero no compatible</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="1259" />
+            <location filename="../app_model.py" line="1266" />
             <source>Invalid dashboard version</source>
             <translation>Versión de tablero no válida</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="1261" />
+            <location filename="../app_model.py" line="1268" />
             <source>Unsupported dashboard version</source>
             <translation>Versión de tablero no compatible</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="1266" />
+            <location filename="../app_model.py" line="1273" />
             <source>Dashboard file contains too many layouts</source>
             <translation>El archivo contiene demasiados diseños</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="1272" />
-            <location filename="../app_model.py" line="1300" />
+            <location filename="../app_model.py" line="1279" />
+            <location filename="../app_model.py" line="1307" />
             <source>Dashboard contains too many gauges</source>
             <translation>El tablero contiene demasiados indicadores</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="1312" />
+            <location filename="../app_model.py" line="1319" />
             <source>Dashboard imported; locked packs: {}</source>
             <translation>Se importó el tablero; paquetes bloqueados: {}</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="1317" />
+            <location filename="../app_model.py" line="1324" />
             <source>Dashboard imported</source>
             <translation>Se importó el tablero</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="1329" />
+            <location filename="../app_model.py" line="1336" />
             <source>Installed manufacturer pack: {}</source>
             <translation>Paquete del fabricante instalado: {}</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="1343" />
+            <location filename="../app_model.py" line="1350" />
             <source>Activated manufacturer pack: {}</source>
             <translation>Paquete del fabricante activado: {}</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="1412" />
+            <location filename="../app_model.py" line="1419" />
             <source>Vehicle profile added</source>
             <translation>Se agregó el perfil del vehículo</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="1431" />
+            <location filename="../app_model.py" line="1438" />
             <source>New profile</source>
             <translation>Nuevo perfil</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="1449" />
+            <location filename="../app_model.py" line="1456" />
             <source>Enter a four-digit year or leave it blank</source>
             <translation>Escribe un año de cuatro dígitos o deja el campo en blanco</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="1465" />
+            <location filename="../app_model.py" line="1472" />
             <source>Vehicle profile saved</source>
             <translation>Se guardó el perfil del vehículo</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="1479" />
+            <location filename="../app_model.py" line="1486" />
             <source>Vehicle profile deleted</source>
             <translation>Se eliminó el perfil del vehículo</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="1545" />
+            <location filename="../app_model.py" line="1552" />
             <source>Recording · {} samples</source>
             <translation>Grabación en curso · Muestras: {}</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="1599" />
+            <location filename="../app_model.py" line="1606" />
             <source>Update check failed: </source>
             <translation>No se pudieron buscar actualizaciones: </translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="1602" />
+            <location filename="../app_model.py" line="1609" />
             <source>No published release found</source>
             <translation>No se encontró ninguna versión publicada</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="1603" />
+            <location filename="../app_model.py" line="1610" />
             <source>pyOBD {} is available</source>
             <translation>Está disponible pyOBD {}</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="1605" />
+            <location filename="../app_model.py" line="1612" />
             <source>pyOBD {} is up to date</source>
             <translation>pyOBD {} está actualizado</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="1684" />
+            <location filename="../app_model.py" line="1691" />
             <source>Selected automatically from the connected VIN</source>
             <translation>Perfil seleccionado automáticamente a partir del VIN conectado</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="1780" />
+            <location filename="../app_model.py" line="1787" />
             <source>Invalid dashboard widget</source>
             <translation>Indicador del tablero no válido</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="1783" />
+            <location filename="../app_model.py" line="1790" />
             <source>Dashboard widget is missing a PID</source>
             <translation>Al indicador del tablero le falta el PID</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="1789" />
+            <location filename="../app_model.py" line="1796" />
             <source>Dashboard widget has an invalid manufacturer pack</source>
             <translation>El indicador del tablero tiene un paquete de fabricante no válido</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="1848" />
+            <location filename="../app_model.py" line="1855" />
             <source>Requires manufacturer pack: {}</source>
             <translation>Requiere el paquete del fabricante: {}</translation>
         </message>
@@ -935,6 +940,14 @@ Basado en el trabajo de Jure Poljsak, SeCons Ltd. y Charles Donour Sizemore</tra
             <source>Load freeze frame</source>
             <translation>Cargar mediciones guardadas</translation>
         </message>
+        <message numerus="yes">
+            <location filename="../ui/FreezeFramePage.qml" line="12" />
+            <source>%n measurement(s)</source>
+            <translation>
+                <numerusform>%n medición</numerusform>
+                <numerusform>%n mediciones</numerusform>
+            </translation>
+        </message>
     </context>
     <context>
         <name>GraphsPage</name>
@@ -1345,16 +1358,19 @@ Basado en el trabajo de Jure Poljsak, SeCons Ltd. y Charles Donour Sizemore</tra
         <name>ReadinessPage</name>
         <message>
             <location filename="../ui/ReadinessPage.qml" line="14" />
+            <location filename="../ui/ReadinessPage.qml" line="75" />
             <source>Ready</source>
             <translation>Listo</translation>
         </message>
         <message>
             <location filename="../ui/ReadinessPage.qml" line="15" />
+            <location filename="../ui/ReadinessPage.qml" line="76" />
             <source>Not ready</source>
             <translation>No listo</translation>
         </message>
         <message>
             <location filename="../ui/ReadinessPage.qml" line="16" />
+            <location filename="../ui/ReadinessPage.qml" line="77" />
             <source>Unsupported</source>
             <translation>No compatible</translation>
         </message>
@@ -1457,6 +1473,16 @@ Basado en el trabajo de Jure Poljsak, SeCons Ltd. y Charles Donour Sizemore</tra
             <translation>Duración</translation>
         </message>
         <message>
+            <location filename="../ui/SessionsPage.qml" line="69" />
+            <source>Unassigned</source>
+            <translation>Sin asignar</translation>
+        </message>
+        <message>
+            <location filename="../ui/SessionsPage.qml" line="70" />
+            <source>Unknown</source>
+            <translation>Desconocido</translation>
+        </message>
+        <message>
             <location filename="../ui/SessionsPage.qml" line="80" />
             <source>Rename session</source>
             <translation>Cambiar nombre de la sesión</translation>
@@ -1476,6 +1502,14 @@ Basado en el trabajo de Jure Poljsak, SeCons Ltd. y Charles Donour Sizemore</tra
             <location filename="../ui/SessionsPage.qml" line="93" />
             <source>Untitled session</source>
             <translation>Sesión sin nombre</translation>
+        </message>
+        <message numerus="yes">
+            <location filename="../ui/SessionsPage.qml" line="22" />
+            <source>%n recorded session(s)</source>
+            <translation>
+                <numerusform>%n sesión grabada</numerusform>
+                <numerusform>%n sesiones grabadas</numerusform>
+            </translation>
         </message>
         <message>
             <location filename="../ui/SessionsPage.qml" line="24" />
@@ -1644,6 +1678,14 @@ Basado en el trabajo de Jure Poljsak, SeCons Ltd. y Charles Donour Sizemore</tra
     </context>
     <context>
         <name>TracePage</name>
+        <message numerus="yes">
+            <location filename="../ui/TracePage.qml" line="10" />
+            <source>%n log entry(s)</source>
+            <translation>
+                <numerusform>%n entrada de registro</numerusform>
+                <numerusform>%n entradas de registro</numerusform>
+            </translation>
+        </message>
         <message>
             <location filename="../ui/TracePage.qml" line="11" />
             <source>Refresh</source>
@@ -1661,6 +1703,11 @@ Basado en el trabajo de Jure Poljsak, SeCons Ltd. y Charles Donour Sizemore</tra
             <location filename="../ui/VehiclesPage.qml" line="34" />
             <source>Saved vehicles</source>
             <translation>Vehículos guardados</translation>
+        </message>
+        <message>
+            <location filename="../ui/VehiclesPage.qml" line="51" />
+            <source>No VIN</source>
+            <translation>Sin VIN</translation>
         </message>
         <message>
             <location filename="../ui/VehiclesPage.qml" line="55" />

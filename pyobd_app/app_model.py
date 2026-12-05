@@ -28,7 +28,7 @@ from pyobd_app.services import (
     bluetooth_adapters, serial_adapters,
 )
 from pyobd_app.services.settings import DEFAULT_DASHBOARD_WIDGETS, DEFAULT_WIDGETS
-from pyobd_app.technical_text import diagnostic_description, label, searchable
+from pyobd_app.technical_text import diagnostic_description, label, searchable, telemetry_value, widget_title
 
 
 class AppModel(QObject):
@@ -149,6 +149,10 @@ class AppModel(QObject):
     def telemetry(self):
         return list(self._readings.values())
 
+    @Slot(str, str, result=str)
+    def display_widget_title(self, widget_id, title):
+        return widget_title(self._language, widget_id, title)
+
     @Property("QVariantList", notify=stateChanged)
     def overviewWidgets(self):
         widgets = []
@@ -157,7 +161,7 @@ class AppModel(QObject):
             item.setdefault("type", "pid")
             reading = self._readings.get(item.get("pid", ""), {})
             item.update({
-                "value": reading.get("value", "---"),
+                "value": telemetry_value(self._language, item.get("pid", ""), reading.get("value", "---")),
                 "unit": reading.get("unit", ""),
                 "progress": reading.get("progress", 0.0),
                 "available": bool(reading),
@@ -221,7 +225,7 @@ class AppModel(QObject):
             lock_reason = self._dashboard_lock_reason(item)
             reading = {} if lock_reason else self._readings.get(item.get("pid", ""), {})
             item.update({
-                "value": "Locked" if lock_reason else reading.get("value", "---"),
+                "value": self.tr("Locked") if lock_reason else telemetry_value(self._language, item.get("pid", ""), reading.get("value", "---")),
                 "unit": reading.get("unit", ""),
                 "numericValue": self._numeric_value(reading.get("value")),
                 "locked": bool(lock_reason),
@@ -277,7 +281,9 @@ class AppModel(QObject):
 
     @Property("QVariantList", notify=diagnosticsChanged)
     def freezeFrameResults(self):
-        return [dict(row, name=label(self._language, "freeze", row["name"])) for row in self._freeze_frame]
+        return [dict(row, name=label(self._language, "freeze", row["name"]),
+                     value=telemetry_value(self._language, row["pid"], row["value"]))
+                for row in self._freeze_frame]
 
     @Property("QVariantList", notify=profileChanged)
     def vehicleProfiles(self):
@@ -400,7 +406,7 @@ class AppModel(QObject):
 
     @Property(str, notify=stateChanged)
     def connectionError(self):
-        return self._connection.error or self._operation_error
+        return label(self._language, "error", self._connection.error or self._operation_error)
 
     @Property(str, notify=stateChanged)
     def connectionTransport(self):
@@ -937,6 +943,7 @@ class AppModel(QObject):
             "pid": pid, "label": pid, "value": "---", "unit": "",
         }))
         row["label"] = label(self._language, "pid", row["label"])
+        row["value"] = telemetry_value(self._language, pid, row["value"])
         return row
 
     @Slot(str)
@@ -1328,7 +1335,7 @@ class AppModel(QObject):
             pack_id = self._packs.install_pack(path)
             self._manufacturer_pack_status = self.tr("Installed manufacturer pack: {}").format(pack_id)
         except (OSError, ValueError) as error:
-            self._manufacturer_pack_status = str(error)
+            self._manufacturer_pack_status = label(self._language, "error", str(error))
         self._refresh_dashboard_model()
         self._update_poll_scope()
         self.stateChanged.emit()
@@ -1342,7 +1349,7 @@ class AppModel(QObject):
             pack_id = self._packs.install_license(path)
             self._manufacturer_pack_status = self.tr("Activated manufacturer pack: {}").format(pack_id)
         except (OSError, ValueError) as error:
-            self._manufacturer_pack_status = str(error)
+            self._manufacturer_pack_status = label(self._language, "error", str(error))
         self._refresh_dashboard_model()
         self._update_poll_scope()
         self.stateChanged.emit()
@@ -1653,7 +1660,7 @@ class AppModel(QObject):
             reading = self._readings.get(number, {})
             rows.append({
                 "pid": number, "name": name,
-                "value": reading.get("value", "---"),
+                "value": telemetry_value(self._language, number, reading.get("value", "---")),
                 "unit": reading.get("unit", ""),
                 "favorite": favorite,
                 "selected": number in self._live_selected,

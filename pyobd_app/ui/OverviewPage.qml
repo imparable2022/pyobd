@@ -54,7 +54,7 @@ ScrollView {
                         spacing: 8
                         RowLayout {
                             Layout.fillWidth: true
-                            Label { text: modelData.title; color: "#172033"; font.pixelSize: 16; font.bold: true; Layout.fillWidth: true }
+                            Label { text: appModel.display_widget_title(modelData.id, modelData.title); color: "#172033"; font.pixelSize: 16; font.bold: true; Layout.fillWidth: true }
                             Label { text: modelData.pid || modelData.type; color: "#64748b"; font.pixelSize: 11 }
                         }
 

@@ -33,3 +33,28 @@ class TechnicalTextTest(unittest.TestCase):
                         group = "pid" if mode == 1 else "freeze"
                         self.assertNotEqual(label("es", group, command.desc), command.desc)
                         self.assertEqual(label("en", group, command.desc), command.desc)
+
+    def test_telemetry_values_preserve_measurements_and_raw_strings(self):
+        from obd.codes import AIR_STATUS, FUEL_STATUS, FUEL_TYPES, OBD_COMPLIANCE
+        from pyobd_app.technical_text import telemetry_value
+        self.assertTrue(set(AIR_STATUS + FUEL_STATUS + FUEL_TYPES + OBD_COMPLIANCE) <= set(catalog("es")["value"]))
+        self.assertEqual(telemetry_value("es", "0151", "Gasoline"), "Gasolina")
+        self.assertEqual(telemetry_value("en", "0151", "Gasoline"), "Gasoline")
+        self.assertEqual(telemetry_value("es", "0251", "Gasoline"), "Gasolina")
+        self.assertEqual(telemetry_value("es", "0151", "ACME private value"), "ACME private value")
+        self.assertEqual(telemetry_value("es", "010C", "1200"), "1200")
+        self.assertEqual(
+            telemetry_value("es", "0103", str((FUEL_STATUS[0], ""))),
+            "Lazo abierto por temperatura insuficiente del motor",
+        )
+        self.assertEqual(
+            label("es", "error", "Vehicle connection lost"),
+            "Se perdió la conexión con el vehículo",
+        )
+        self.assertEqual(label("es", "error", "NO DATA"), "NO DATA")
+
+    def test_only_default_widget_titles_are_translated(self):
+        from pyobd_app.technical_text import widget_title
+        self.assertEqual(widget_title("es", "dash-rpm", "Engine RPM"), "Revoluciones del motor (RPM)")
+        self.assertEqual(widget_title("es", "dash-rpm", "My widget"), "My widget")
+        self.assertEqual(widget_title("es", "custom", "Engine RPM"), "Engine RPM")

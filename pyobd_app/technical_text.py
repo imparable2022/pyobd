@@ -1,5 +1,6 @@
 """Translate known catalog entries for display; leave unknown source text intact."""
 from functools import lru_cache
+from itertools import product
 import json
 from pathlib import Path
 import unicodedata
@@ -32,3 +33,35 @@ def searchable(text):
         c for c in unicodedata.normalize("NFKD", text.casefold())
         if not unicodedata.combining(c)
     )
+
+
+@lru_cache(maxsize=2)
+def _fuel_status_pairs(language):
+    if language != "es":
+        return {}
+    from obd.codes import FUEL_STATUS
+    values = ["", *FUEL_STATUS]
+    table = catalog(language)["value"]
+    return {
+        str(pair): " / ".join(table.get(value, value) for value in pair if value)
+        for pair in product(values, repeat=2) if any(pair)
+    }
+
+
+def telemetry_value(language, pid, value):
+    if language != "es" or not isinstance(value, str):
+        return value
+    if pid in {"0103", "0203"}:
+        return _fuel_status_pairs(language).get(value, value)
+    if pid in {"0112", "0212", "011C", "021C", "0151", "0251"}:
+        return label(language, "value", value)
+    return value
+
+
+def widget_title(language, widget_id, source):
+    builtins = {
+        "rpm": "Engine RPM", "dash-rpm": "Engine RPM",
+        "speed": "Vehicle Speed", "dash-speed": "Vehicle Speed",
+        "health": "Vehicle Health", "readiness": "Readiness",
+    }
+    return label(language, "widget", source) if builtins.get(widget_id) == source else source

@@ -9,7 +9,7 @@ ColumnLayout {
         Layout.margins: 18
         Button { text: qsTr("Load freeze frame"); highlighted: true; enabled: appModel.connected; onClicked: appModel.refresh_freeze_frame() }
         Item { Layout.fillWidth: true }
-        Label { text: appModel.freezeFrameResults.length + " values"; color: "#64748b" }
+        Label { text: qsTr("%n measurement(s)", "", appModel.freezeFrameResults.length); color: "#64748b" }
     }
     ListView {
         id: freezeList

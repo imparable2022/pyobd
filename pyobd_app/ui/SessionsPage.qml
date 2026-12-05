@@ -19,7 +19,7 @@ ColumnLayout {
     RowLayout {
         Layout.fillWidth: true
         Layout.margins: 18
-        Label { text: appModel.recordedSessions.length + " recorded sessions"; color: "#64748b"; Layout.fillWidth: true }
+        Label { text: qsTr("%n recorded session(s)", "", appModel.recordedSessions.length); color: "#64748b"; Layout.fillWidth: true }
         Label { text: appModel.replayStatus; color: "#64748b" }
         Button { text: appModel.replayActive ? qsTr("Stop") : qsTr("Replay"); enabled: appModel.replayActive || !!selectedSession.csv_path; onClicked: appModel.replayActive ? appModel.stop_session_replay() : appModel.start_session_replay(selectedSession.csv_path) }
         Button { text: qsTr("Rename"); enabled: !!selectedSession.csv_path; onClicked: { renameField.text = selectedSession.name || ""; renameDialog.open() } }
@@ -66,8 +66,8 @@ ColumnLayout {
             onClicked: root.selectedSession = modelData
             contentItem: RowLayout {
                 Label { text: modelData.name || qsTr("Untitled session"); Layout.fillWidth: true; font.bold: true; elide: Text.ElideRight }
-                Label { text: modelData.vehicle || "Unassigned"; Layout.preferredWidth: 170; elide: Text.ElideRight; color: "#64748b" }
-                Label { text: modelData.started_at || "Unknown"; Layout.preferredWidth: 190; elide: Text.ElideRight; color: "#64748b" }
+                Label { text: modelData.vehicle || qsTr("Unassigned"); Layout.preferredWidth: 170; elide: Text.ElideRight; color: "#64748b" }
+                Label { text: modelData.started_at || qsTr("Unknown"); Layout.preferredWidth: 190; elide: Text.ElideRight; color: "#64748b" }
                 Label { text: modelData.samples || 0; Layout.preferredWidth: 80; horizontalAlignment: Text.AlignRight }
                 Label { text: root.durationLabel(modelData.duration_seconds); Layout.preferredWidth: 90; horizontalAlignment: Text.AlignRight }
             }
