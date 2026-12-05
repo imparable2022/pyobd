@@ -168,7 +168,7 @@ ColumnLayout {
                 cellHeight: 112
                 model: monitorRows
                 objectName: "readinessMonitorGrid"
-                activeFocusOnTab: true
+                activeFocusOnTab: count > 0
                 keyNavigationEnabled: true
                 Accessible.role: Accessible.List
                 Accessible.name: count ? qsTr("Readiness monitors") : qsTr("Readiness monitors, no results")
@@ -226,7 +226,7 @@ ColumnLayout {
                 spacing: 8
                 model: cylinderRows
                 objectName: "misfireResultList"
-                activeFocusOnTab: true
+                activeFocusOnTab: count > 0
                 keyNavigationEnabled: true
                 Accessible.role: Accessible.List
                 Accessible.name: count ? qsTr("Cylinder misfire results") : qsTr("Cylinder misfire results, no results")
