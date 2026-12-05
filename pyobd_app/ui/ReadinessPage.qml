@@ -81,7 +81,7 @@ ColumnLayout {
         Button {
             text: qsTr("Refresh")
             Accessible.role: Accessible.Button
-            Accessible.name: tabs.currentIndex === 0 ? "Refresh readiness monitors" : "Refresh misfire results"
+            Accessible.name: tabs.currentIndex === 0 ? qsTr("Refresh readiness monitors") : qsTr("Refresh misfire results")
             highlighted: true
             enabled: appModel.connected
             onClicked: tabs.currentIndex === 0 ? appModel.refresh_readiness() : appModel.refresh_misfire()
@@ -171,7 +171,7 @@ ColumnLayout {
                 activeFocusOnTab: true
                 keyNavigationEnabled: true
                 Accessible.role: Accessible.List
-                Accessible.name: count ? "Readiness monitors" : "Readiness monitors, no results"
+                Accessible.name: count ? qsTr("Readiness monitors") : qsTr("Readiness monitors, no results")
                 Keys.onPressed: event => {
                     if (count === 0 || (event.key !== Qt.Key_Home && event.key !== Qt.Key_End))
                         return
