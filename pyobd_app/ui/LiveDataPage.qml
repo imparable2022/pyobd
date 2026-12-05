@@ -42,7 +42,7 @@ ColumnLayout {
                 objectName: "liveSensorSearch"
                 Layout.fillWidth: true
                 placeholderText: qsTr("Search by sensor name or PID")
-                Accessible.name: "Search by sensor name or PID"
+                Accessible.name: qsTr("Search by sensor name or PID")
                 onTextChanged: appModel.set_live_filter(text, favorites.checked)
             }
             CheckBox {
@@ -110,9 +110,9 @@ ColumnLayout {
         model: appModel.liveDataModel
         activeFocusOnTab: true
         Accessible.role: Accessible.List
-        Accessible.name: "Live sensor readings"
+        Accessible.name: qsTr("Live sensor readings")
         Accessible.description: count ? root.keyboardHint : appModel.connected
-            ? "No supported PIDs match this filter" : "Connect an adapter to view live data"
+            ? qsTr("No supported PIDs match this filter") : qsTr("Connect an adapter to view live data")
 
         function enterReading() {
             if (!activeFocus || !count) return
@@ -190,7 +190,7 @@ ColumnLayout {
                     Layout.preferredWidth: 34
                     focusPolicy: Qt.ClickFocus
                     Accessible.role: Accessible.CheckBox
-                    Accessible.name: "Select " + row.sensorLabel
+                    Accessible.name: qsTr("Select %1").arg(row.sensorLabel)
                     Accessible.checkable: true
                     Accessible.checked: checked
                     Accessible.focused: activeFocus
@@ -206,7 +206,7 @@ ColumnLayout {
                     Layout.preferredHeight: 38
                     focusPolicy: Qt.ClickFocus
                     Accessible.role: Accessible.CheckBox
-                    Accessible.name: "Favorite " + row.sensorLabel
+                    Accessible.name: qsTr("Favorite %1").arg(row.sensorLabel)
                     checkable: true
                     checked: row.favorite
                     Accessible.checkable: true
