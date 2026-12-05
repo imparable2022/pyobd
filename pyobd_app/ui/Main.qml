@@ -68,7 +68,6 @@ ApplicationWindow {
                     readonly property string tabListName: qsTr("Navigation")
                     Accessible.name: tabListName
                     signal tabOpened(QtObject tab)
-                    signal selectedTabFocused(QtObject tab, string message)
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     clip: true
@@ -91,14 +90,6 @@ ApplicationWindow {
                         Accessible.selected: appModel.page === navigationButton.modelData
                         Accessible.focusable: true
                         Accessible.focused: activeFocus
-                        onActiveFocusChanged: {
-                            if (!activeFocus || !configureAccessibleSidebar || appModel.page !== modelData)
-                                return
-                            const language = languages.choice || Qt.locale().name
-                            const suffix = language.startsWith("es")
-                                ? ", pestaña, seleccionada" : ", tab, selected"
-                            navigationList.selectedTabFocused(navigationButton, text + suffix)
-                        }
                         function activateTab() {
                             const wasOpen = appModel.page === modelData
                             if (modelData === "Settings") appModel.open_settings("General")
