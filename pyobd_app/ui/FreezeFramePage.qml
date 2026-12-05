@@ -34,7 +34,7 @@ ColumnLayout {
         activeFocusOnTab: count > 0
         keyNavigationEnabled: true
         Accessible.role: Accessible.List
-        Accessible.name: "Freeze frame values"
+        Accessible.name: qsTr("Freeze frame values")
         Keys.onPressed: event => {
             if (count === 0 || (event.key !== Qt.Key_Home && event.key !== Qt.Key_End))
                 return
