@@ -28,6 +28,7 @@ from pyobd_app.services import (
     bluetooth_adapters, serial_adapters,
 )
 from pyobd_app.services.settings import DEFAULT_DASHBOARD_WIDGETS, DEFAULT_WIDGETS
+from pyobd_app.technical_text import diagnostic_description, label, searchable, telemetry_value, widget_title
 
 
 class AppModel(QObject):
@@ -45,8 +46,9 @@ class AppModel(QObject):
     performanceChanged = Signal()
     serviceEvent = Signal(object)
 
-    def __init__(self):
+    def __init__(self, language="en"):
         super().__init__()
+        self._language = language
         self._page = "Overview"
         self._settings_section = "General"
         self._connection = ConnectionState()
@@ -70,7 +72,7 @@ class AppModel(QObject):
         self._serial_adapters = serial_adapters()
         self._store = SettingsStore()
         self._packs = ManufacturerPackRegistry()
-        self._manufacturer_pack_status = "{} active manufacturer pack(s)".format(
+        self._manufacturer_pack_status = self.tr("{} active manufacturer pack(s)").format(
             len(self._packs.owned_pack_ids)
         )
         self._preferences = self._store.preferences()
@@ -150,6 +152,10 @@ class AppModel(QObject):
     def telemetry(self):
         return list(self._readings.values())
 
+    @Slot(str, str, result=str)
+    def display_widget_title(self, widget_id, title):
+        return widget_title(self._language, widget_id, title)
+
     @Property("QVariantList", notify=stateChanged)
     def overviewWidgets(self):
         widgets = []
@@ -158,18 +164,18 @@ class AppModel(QObject):
             item.setdefault("type", "pid")
             reading = self._readings.get(item.get("pid", ""), {})
             item.update({
-                "value": reading.get("value", "---"),
+                "value": telemetry_value(self._language, item.get("pid", ""), reading.get("value", "---")),
                 "unit": reading.get("unit", ""),
                 "progress": reading.get("progress", 0.0),
                 "available": bool(reading),
             })
             if item["type"] == "health":
                 count = len(self._diagnostic_codes)
-                item.update(value="No trouble codes" if count == 0 else "{} codes".format(count), unit="", available=self.connected)
+                item.update(value=self.tr("No trouble codes") if count == 0 else self.tr("%n code(s)", "", count), unit="", available=self.connected)
             elif item["type"] == "readiness":
                 supported = [row for row in self._readiness if row.get("supported")]
                 ready = sum(row.get("status") == "Ready" for row in supported)
-                item.update(value="{} / {} ready".format(ready, len(supported)), unit="", available=bool(self._readiness))
+                item.update(value=self.tr("{} / {} ready").format(ready, len(supported)), unit="", available=bool(self._readiness))
             elif item["type"] == "connection":
                 item.update(value=self.connectionStatus, unit=self.protocol if self.connected else "", available=True)
             elif item["type"] == "vehicle":
@@ -182,16 +188,17 @@ class AppModel(QObject):
 
     @Property("QVariantList", notify=stateChanged)
     def widgetCatalog(self):
-        catalog = [dict(item, type="pid") for item in self._supported_pids]
+        catalog = [dict(item, type="pid", name=label(self._language, "pid", item["name"]))
+                   for item in self._supported_pids]
         if not any(item.get("pid") == "ATRV" for item in catalog):
-            catalog.append({"pid": "ATRV", "name": "Adapter Voltage", "type": "pid"})
+            catalog.append({"pid": "ATRV", "name": label(self._language, "pid", "Adapter Voltage"), "type": "pid"})
         catalog.extend([
-            {"pid": "@graph", "sourcePid": "010C", "name": "Engine RPM Graph", "type": "graph"},
-            {"pid": "@health", "name": "Vehicle Health", "type": "health"},
-            {"pid": "@readiness", "name": "Readiness Summary", "type": "readiness"},
-            {"pid": "@connection", "name": "Connection Details", "type": "connection"},
-            {"pid": "@vehicle", "name": "Vehicle Profile", "type": "vehicle"},
-            {"pid": "@shortcut", "name": "Dashboard Shortcut", "type": "shortcut"},
+            {"pid": "@graph", "sourcePid": "010C", "name": self.tr("Engine RPM Graph"), "type": "graph"},
+            {"pid": "@health", "name": self.tr("Vehicle Health"), "type": "health"},
+            {"pid": "@readiness", "name": self.tr("Readiness Summary"), "type": "readiness"},
+            {"pid": "@connection", "name": self.tr("Connection Details"), "type": "connection"},
+            {"pid": "@vehicle", "name": self.tr("Vehicle Profile"), "type": "vehicle"},
+            {"pid": "@shortcut", "name": self.tr("Dashboard Shortcut"), "type": "shortcut"},
         ])
         return catalog
 
@@ -221,7 +228,7 @@ class AppModel(QObject):
             lock_reason = self._dashboard_lock_reason(item)
             reading = {} if lock_reason else self._readings.get(item.get("pid", ""), {})
             item.update({
-                "value": "Locked" if lock_reason else reading.get("value", "---"),
+                "value": self.tr("Locked") if lock_reason else telemetry_value(self._language, item.get("pid", ""), reading.get("value", "---")),
                 "unit": reading.get("unit", ""),
                 "numericValue": self._numeric_value(reading.get("value")),
                 "locked": bool(lock_reason),
@@ -264,11 +271,12 @@ class AppModel(QObject):
 
     @Property("QVariantList", notify=diagnosticsChanged)
     def diagnosticCodes(self):
-        return self._diagnostic_codes
+        return [dict(row, description=diagnostic_description(self._language, row["code"], row["description"]))
+                for row in self._diagnostic_codes]
 
     @Property("QVariantList", notify=diagnosticsChanged)
     def readinessResults(self):
-        return self._readiness
+        return [dict(row, name=label(self._language, "monitor", row["name"])) for row in self._readiness]
 
     @Property("QVariantList", notify=diagnosticsChanged)
     def misfireResults(self):
@@ -276,7 +284,9 @@ class AppModel(QObject):
 
     @Property("QVariantList", notify=diagnosticsChanged)
     def freezeFrameResults(self):
-        return self._freeze_frame
+        return [dict(row, name=label(self._language, "freeze", row["name"]),
+                     value=telemetry_value(self._language, row["pid"], row["value"]))
+                for row in self._freeze_frame]
 
     @Property("QVariantList", notify=profileChanged)
     def vehicleProfiles(self):
@@ -301,7 +311,7 @@ class AppModel(QObject):
     @Property(str, notify=profileChanged)
     def activeVehicleName(self):
         if self._connection.transport == "Demo" and self.connected:
-            return "DEMO MODE"
+            return self.tr("DEMO MODE")
         profile = next(
             (item for item in self._profiles if item.get("profile_id") == self._active_profile_id),
             None,
@@ -374,18 +384,24 @@ class AppModel(QObject):
     def pollingStatus(self):
         requested = self._vehicle_service.requested_pids
         if requested is None:
-            return "All supported PIDs"
+            return self.tr("All supported PIDs")
         if not requested:
-            return "Paused"
-        return "{} PID{}".format(len(requested), "" if len(requested) == 1 else "s")
+            return self.tr("Paused")
+        return self.tr("%n PID(s)", "", len(requested))
 
     @Property(str, notify=stateChanged)
     def workerStatus(self):
-        return "Running" if self._vehicle_service.running else "Stopped"
+        return self.tr("Running") if self._vehicle_service.running else self.tr("Stopped")
 
     @Property(str, notify=stateChanged)
     def connectionStatus(self):
-        return self._connection.status.value
+        return {
+            "Disconnected": self.tr("Disconnected"),
+            "Connecting": self.tr("Connecting"),
+            "Connected": self.tr("Connected"),
+            "Reconnecting": self.tr("Reconnecting"),
+            "Failed": self.tr("Failed"),
+        }.get(self._connection.status.value, self._connection.status.value)
 
     @Property(bool, notify=stateChanged)
     def connected(self):
@@ -393,7 +409,7 @@ class AppModel(QObject):
 
     @Property(str, notify=stateChanged)
     def connectionError(self):
-        return self._connection.error or self._operation_error
+        return label(self._language, "error", self._connection.error or self._operation_error)
 
     @Property(str, notify=stateChanged)
     def connectionTransport(self):
@@ -447,7 +463,7 @@ class AppModel(QObject):
     ):
         self._operation_error = ""
         if not self._vehicle_service.stop():
-            self._operation_error = "Previous connection is still shutting down"
+            self._operation_error = self.tr("Previous connection is still shutting down")
             self.stateChanged.emit()
             return
         self._vehicle_service = VehicleService(self._event_sink, self._poll_interval)
@@ -482,7 +498,7 @@ class AppModel(QObject):
     @Slot()
     def disconnect_vehicle(self):
         if not self._vehicle_service.stop():
-            self._operation_error = "Connection is still shutting down"
+            self._operation_error = self.tr("Connection is still shutting down")
             self.stateChanged.emit()
 
     @Slot()
@@ -583,7 +599,7 @@ class AppModel(QObject):
     @Slot(str)
     def start_recording(self, name):
         if not self._live_selected:
-            self._recording_status = "Select at least one PID"
+            self._recording_status = self.tr("Select at least one PID")
             self.stateChanged.emit()
             return
         try:
@@ -592,7 +608,7 @@ class AppModel(QObject):
                 self._live_selected,
                 self.vin if self.vin != "----" else "Unassigned",
             )
-            self._recording_status = "Recording to " + path.name
+            self._recording_status = self.tr("Recording to ") + path.name
             self._log.info(self._recording_status)
             self._update_poll_scope()
         except OSError as error:
@@ -605,7 +621,7 @@ class AppModel(QObject):
         try:
             result = self._recording.stop()
             if result:
-                self._recording_status = "Saved {} samples".format(result["samples"])
+                self._recording_status = self.tr("Saved {} samples").format(result["samples"])
                 self._log.info(self._recording_status)
                 self.refresh_sessions()
             self._update_poll_scope()
@@ -626,7 +642,7 @@ class AppModel(QObject):
             return
         try:
             self._recording.rename_session(csv_path, name)
-            self._replay_status = "Session renamed"
+            self._replay_status = self.tr("Session renamed")
         except OSError as error:
             self._replay_status = str(error)
         self.refresh_sessions()
@@ -636,7 +652,7 @@ class AppModel(QObject):
         if self._replay_timer.isActive():
             self.stop_session_replay()
         self._recording.delete_session(csv_path)
-        self._replay_status = "Session deleted"
+        self._replay_status = self.tr("Session deleted")
         self.refresh_sessions()
 
     @Slot(str, str)
@@ -646,7 +662,7 @@ class AppModel(QObject):
             return
         try:
             self._recording.export_session(csv_path, destination)
-            self._replay_status = "Session exported"
+            self._replay_status = self.tr("Session exported")
         except OSError as error:
             self._replay_status = str(error)
         self.sessionsChanged.emit()
@@ -654,7 +670,7 @@ class AppModel(QObject):
     @Slot(str)
     def start_session_replay(self, csv_path):
         if self.connected:
-            self._replay_status = "Disconnect from the vehicle before replaying a session"
+            self._replay_status = self.tr("Disconnect from the vehicle before replaying a session")
             self.sessionsChanged.emit()
             return
         rows = []
@@ -683,7 +699,7 @@ class AppModel(QObject):
             self.sessionsChanged.emit()
             return
         if not rows:
-            self._replay_status = "This session has no replayable PID data"
+            self._replay_status = self.tr("This session has no replayable PID data")
             self.sessionsChanged.emit()
             return
         rows.sort(key=lambda item: item["elapsed"])
@@ -704,7 +720,7 @@ class AppModel(QObject):
         self._graph_pids = pids
         self._store.save_graph_pids(pids)
         self.graphSelectionChanged.emit()
-        self._replay_status = "Replaying session"
+        self._replay_status = self.tr("Replaying session")
         self._replay_timer.start()
         self.select_page("Graphs")
         self.sessionsChanged.emit()
@@ -713,7 +729,7 @@ class AppModel(QObject):
     @Slot()
     def stop_session_replay(self):
         self._replay_timer.stop()
-        self._replay_status = "Replay stopped"
+        self._replay_status = self.tr("Replay stopped")
         self.sessionsChanged.emit()
 
     @Slot()
@@ -744,7 +760,7 @@ class AppModel(QObject):
             self.stateChanged.emit()
         if self._replay_index >= len(self._replay_rows):
             self._replay_timer.stop()
-            self._replay_status = "Replay complete"
+            self._replay_status = self.tr("Replay complete")
             self.sessionsChanged.emit()
 
     @Slot(str)
@@ -783,9 +799,9 @@ class AppModel(QObject):
 
     @Slot()
     def check_for_updates(self):
-        if self._update_status == "Checking for updates…":
+        if self._update_status == self.tr("Checking for updates…"):
             return
-        self._update_status = "Checking for updates…"
+        self._update_status = self.tr("Checking for updates…")
         self.stateChanged.emit()
 
         def check():
@@ -1005,9 +1021,12 @@ class AppModel(QObject):
 
     @Slot(str, result="QVariantMap")
     def reading_for_pid(self, pid):
-        return dict(self._readings.get(pid, {
+        row = dict(self._readings.get(pid, {
             "pid": pid, "label": pid, "value": "---", "unit": "",
         }))
+        row["label"] = label(self._language, "pid", row["label"])
+        row["value"] = telemetry_value(self._language, pid, row["value"])
+        return row
 
     @Slot(str)
     def open_shortcut(self, destination):
@@ -1239,7 +1258,7 @@ class AppModel(QObject):
     def create_dashboard(self, name):
         name = name.strip()
         if not name or name in self._dashboard_layouts:
-            self._dashboard_message = "Dashboard name already exists"
+            self._dashboard_message = self.tr("Dashboard name already exists")
             self.stateChanged.emit()
             return
         self._dashboard_layouts[name] = {"widgets": []}
@@ -1252,7 +1271,7 @@ class AppModel(QObject):
         name = name.strip()
         old_name = self._dashboard_current
         if not name or (name != old_name and name in self._dashboard_layouts):
-            self._dashboard_message = "Dashboard name already exists"
+            self._dashboard_message = self.tr("Dashboard name already exists")
             self.stateChanged.emit()
             return
         if name == old_name:
@@ -1268,7 +1287,7 @@ class AppModel(QObject):
     @Slot()
     def delete_dashboard(self):
         if len(self._dashboard_layouts) <= 1:
-            self._dashboard_message = "At least one dashboard is required"
+            self._dashboard_message = self.tr("At least one dashboard is required")
             self.stateChanged.emit()
             return
         removed = self._dashboard_current
@@ -1304,7 +1323,7 @@ class AppModel(QObject):
                     }
                 },
             }, indent=2), encoding="utf-8")
-            self._dashboard_message = "Dashboard exported"
+            self._dashboard_message = self.tr("Dashboard exported")
         except OSError as error:
             self._dashboard_message = str(error)
         self.stateChanged.emit()
@@ -1316,30 +1335,30 @@ class AppModel(QObject):
             return
         try:
             if path.stat().st_size > 1024 * 1024:
-                raise ValueError("Dashboard file is too large")
+                raise ValueError(self.tr("Dashboard file is too large"))
             payload = json.loads(path.read_text(encoding="utf-8"))
             if not isinstance(payload, dict):
-                raise ValueError("Invalid dashboard layout")
+                raise ValueError(self.tr("Invalid dashboard layout"))
             file_format = payload.get("format")
             if file_format not in (None, "pyobd-dashboard", "pyobd-dashboard-layouts"):
-                raise ValueError("Unsupported dashboard format")
+                raise ValueError(self.tr("Unsupported dashboard format"))
             try:
                 version = int(payload.get("version", 1))
             except (TypeError, ValueError) as error:
-                raise ValueError("Invalid dashboard version") from error
+                raise ValueError(self.tr("Invalid dashboard version")) from error
             if version < 1 or version > 2:
-                raise ValueError("Unsupported dashboard version")
+                raise ValueError(self.tr("Unsupported dashboard version"))
             layouts = payload.get("layouts")
             imported_widgets = []
             if isinstance(layouts, dict):
                 if len(layouts) > 20:
-                    raise ValueError("Dashboard file contains too many layouts")
+                    raise ValueError(self.tr("Dashboard file contains too many layouts"))
                 imported = {}
                 for name, layout in layouts.items():
                     if not isinstance(layout, dict) or not isinstance(layout.get("widgets"), list):
                         continue
                     if len(layout["widgets"]) > 200:
-                        raise ValueError("Dashboard contains too many gauges")
+                        raise ValueError(self.tr("Dashboard contains too many gauges"))
                     imported[str(name)] = {"widgets": [
                         self._normalized_dashboard_widget(item)
                         for item in layout["widgets"]
@@ -1349,7 +1368,7 @@ class AppModel(QObject):
                     )
                     imported_widgets.extend(imported[str(name)]["widgets"])
                 if not imported:
-                    raise ValueError("Invalid dashboard layout")
+                    raise ValueError(self.tr("Invalid dashboard layout"))
                 for name, layout in imported.items():
                     unique_name = name
                     suffix = 2
@@ -1365,9 +1384,9 @@ class AppModel(QObject):
             else:
                 widgets = payload.get("widgets")
                 if not isinstance(widgets, list):
-                    raise ValueError("Invalid dashboard layout")
+                    raise ValueError(self.tr("Invalid dashboard layout"))
                 if len(widgets) > 200:
-                    raise ValueError("Dashboard contains too many gauges")
+                    raise ValueError(self.tr("Dashboard contains too many gauges"))
                 self._dashboard_widgets = [
                     self._normalized_dashboard_widget(item) for item in widgets
                 ]
@@ -1379,11 +1398,11 @@ class AppModel(QObject):
                 imported_widgets, payload.get("requires", [])
             )
             if missing:
-                self._dashboard_message = "Dashboard imported; locked packs: {}".format(
+                self._dashboard_message = self.tr("Dashboard imported; locked packs: {}").format(
                     ", ".join(missing)
                 )
             else:
-                self._dashboard_message = "Dashboard imported"
+                self._dashboard_message = self.tr("Dashboard imported")
             self._save_dashboard()
         except (OSError, ValueError, TypeError) as error:
             self._dashboard_message = str(error)
@@ -1396,9 +1415,9 @@ class AppModel(QObject):
             return
         try:
             pack_id = self._packs.install_pack(path)
-            self._manufacturer_pack_status = "Installed manufacturer pack: {}".format(pack_id)
+            self._manufacturer_pack_status = self.tr("Installed manufacturer pack: {}").format(pack_id)
         except (OSError, ValueError) as error:
-            self._manufacturer_pack_status = str(error)
+            self._manufacturer_pack_status = label(self._language, "error", str(error))
         self._refresh_dashboard_model()
         self._update_poll_scope()
         self.stateChanged.emit()
@@ -1410,9 +1429,9 @@ class AppModel(QObject):
             return
         try:
             pack_id = self._packs.install_license(path)
-            self._manufacturer_pack_status = "Activated manufacturer pack: {}".format(pack_id)
+            self._manufacturer_pack_status = self.tr("Activated manufacturer pack: {}").format(pack_id)
         except (OSError, ValueError) as error:
-            self._manufacturer_pack_status = str(error)
+            self._manufacturer_pack_status = label(self._language, "error", str(error))
         self._refresh_dashboard_model()
         self._update_poll_scope()
         self.stateChanged.emit()
@@ -1434,12 +1453,13 @@ class AppModel(QObject):
 
     @Slot(str, result="QVariantList")
     def lookup_diagnostic_codes(self, query):
-        query = query.strip().casefold()
-        return [
-            {"code": code, "description": description}
-            for code, description in sorted(pcodes.items())
-            if not query or query in code.casefold() or query in description.casefold()
-        ]
+        query = searchable(query.strip())
+        rows = []
+        for code, source in sorted(pcodes.items()):
+            description = diagnostic_description(self._language, code, source)
+            if not query or any(query in searchable(value) for value in (code, source, description)):
+                rows.append({"code": code, "description": description})
+        return rows
 
     @Slot()
     def clear_diagnostics(self):
@@ -1477,7 +1497,7 @@ class AppModel(QObject):
         self._profiles.sort(key=lambda item: item["nickname"].lower())
         self._active_profile_id = profile["profile_id"]
         self._store.save_profiles(self._profiles)
-        self._vehicle_profile_status = "Vehicle profile added"
+        self._vehicle_profile_status = self.tr("Vehicle profile added")
         self.profileChanged.emit()
         self.stateChanged.emit()
 
@@ -1496,7 +1516,7 @@ class AppModel(QObject):
         self._profiles.append(profile)
         self._active_profile_id = profile["profile_id"]
         self._store.save_profiles(self._profiles)
-        self._vehicle_profile_status = "New profile"
+        self._vehicle_profile_status = self.tr("New profile")
         self.profileChanged.emit()
         self.stateChanged.emit()
 
@@ -1514,7 +1534,7 @@ class AppModel(QObject):
         vin = re.sub(r"[^A-Za-z0-9]", "", vin).upper()[:17]
         year = year.strip()
         if year and (not year.isdigit() or len(year) != 4):
-            self._vehicle_profile_status = "Enter a four-digit year or leave it blank"
+            self._vehicle_profile_status = self.tr("Enter a four-digit year or leave it blank")
             self.stateChanged.emit()
             return
         profile.update({
@@ -1530,7 +1550,7 @@ class AppModel(QObject):
         })
         self._profiles.sort(key=lambda item: self._profile_name(item).casefold())
         self._store.save_profiles(self._profiles)
-        self._vehicle_profile_status = "Vehicle profile saved"
+        self._vehicle_profile_status = self.tr("Vehicle profile saved")
         self._apply_profile_dashboard(profile)
         self.profileChanged.emit()
         self.stateChanged.emit()
@@ -1544,7 +1564,7 @@ class AppModel(QObject):
         if self._active_profile_id == profile_id:
             self._active_profile_id = ""
         self._store.save_profiles(self._profiles)
-        self._vehicle_profile_status = "Vehicle profile deleted"
+        self._vehicle_profile_status = self.tr("Vehicle profile deleted")
         self.profileChanged.emit()
         self.stateChanged.emit()
 
@@ -1611,7 +1631,7 @@ class AppModel(QObject):
             try:
                 self._recording.write(event.payload)
                 if self._recording.active:
-                    self._recording_status = "Recording · {} samples".format(
+                    self._recording_status = self.tr("Recording · {} samples").format(
                         self._recording.samples
                     )
             except OSError as error:
@@ -1665,13 +1685,13 @@ class AppModel(QObject):
         elif event.channel == EventChannel.UPDATE_STATUS:
             latest, self._update_url, error = event.payload
             if error:
-                self._update_status = "Update check failed: " + error
+                self._update_status = self.tr("Update check failed: ") + error
             elif not latest:
-                self._update_status = "No published release found"
+                self._update_status = self.tr("No published release found")
             elif self._version_numbers(latest) > self._version_numbers(APP_VERSION):
-                self._update_status = "pyOBD {} is available".format(latest)
+                self._update_status = self.tr("pyOBD {} is available").format(latest)
             else:
-                self._update_status = "pyOBD {} is up to date".format(APP_VERSION)
+                self._update_status = self.tr("pyOBD {} is up to date").format(APP_VERSION)
         else:
             return
         if emit_state:
@@ -1710,8 +1730,11 @@ class AppModel(QObject):
         rows = []
         for pid in self._supported_pids:
             number = pid.get("pid", "")
-            name = pid.get("name", number)
-            if self._live_search and self._live_search not in (name + " " + number).lower():
+            original_name = pid.get("name", number)
+            name = label(self._language, "pid", original_name)
+            if self._live_search and searchable(self._live_search) not in searchable(
+                " ".join((name, original_name, number))
+            ):
                 continue
             favorite = number in self._favorites
             if self._favorites_only and not favorite:
@@ -1719,7 +1742,7 @@ class AppModel(QObject):
             reading = self._readings.get(number, {})
             rows.append({
                 "pid": number, "name": name,
-                "value": reading.get("value", "---"),
+                "value": telemetry_value(self._language, number, reading.get("value", "---")),
                 "unit": reading.get("unit", ""),
                 "favorite": favorite,
                 "selected": number in self._live_selected,
@@ -1746,7 +1769,7 @@ class AppModel(QObject):
         if profile is None:
             return
         self._active_profile_id = profile.get("profile_id", "")
-        self._vehicle_profile_status = "Selected automatically from the connected VIN"
+        self._vehicle_profile_status = self.tr("Selected automatically from the connected VIN")
         self._apply_profile_dashboard(profile)
 
     def _apply_profile_dashboard(self, profile):
@@ -1843,16 +1866,16 @@ class AppModel(QObject):
 
     def _normalized_dashboard_widget(self, item):
         if not isinstance(item, dict):
-            raise ValueError("Invalid dashboard widget")
+            raise ValueError(self.tr("Invalid dashboard widget"))
         pid = self._normalized_dashboard_pid(item.get("pid", ""))
         if not pid:
-            raise ValueError("Dashboard widget is missing a PID")
+            raise ValueError(self.tr("Dashboard widget is missing a PID"))
         center_pid = self._normalized_dashboard_pid(item.get("center_pid", ""))
         pack_id = str(item.get("pack_id", "")).strip().lower()
         if not pack_id and ":" in pid:
             pack_id = pid.split(":", 1)[0]
         if pack_id and not self._valid_pack_id(pack_id):
-            raise ValueError("Dashboard widget has an invalid manufacturer pack")
+            raise ValueError(self.tr("Dashboard widget has an invalid manufacturer pack"))
         style = str(item.get("style", item.get("type", "combined"))).lower()
         if style not in ("digital", "dial", "combined"):
             style = "combined"
@@ -1911,7 +1934,7 @@ class AppModel(QObject):
             for pack_id in self._dashboard_widget_packs(widget)
             if not self._packs.is_entitled(pack_id, minimum)
         )
-        return "Requires manufacturer pack: {}".format(", ".join(missing)) if missing else ""
+        return self.tr("Requires manufacturer pack: {}").format(", ".join(missing)) if missing else ""
 
     def _dashboard_requirements(self, widgets):
         requirements = {}
