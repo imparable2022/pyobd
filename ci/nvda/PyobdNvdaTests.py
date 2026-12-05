@@ -692,6 +692,20 @@ def verify_tab_selection():
         f"NVDA focus report after Enter: {reported!r}"
     )
 
+    # Capture the automatic speech before requesting a different focus report.
+    live_speech = press("Tab to Live Data without opening it", "tab", minimum_observation=3.0)
+    away = snapshot("Focus left Dashboard; Dashboard stays selected", "Dashboard")
+    return_speech = press("Shift+Tab back to the open Dashboard", "shift+tab", minimum_observation=4.0)
+    returned = snapshot("Focus returned to the still-selected Dashboard", "Dashboard")
+    return_report = press("Explicit focus report after returning", "NVDA+tab")
+    assert away["Dashboard"] == {"focused": False, "selected": True}, away
+    assert is_tab("Live Data", live_speech) and not says_selected(live_speech), live_speech
+    assert returned == after, returned
+    assert is_tab("Dashboard", return_speech) and says_selected(return_speech), (
+        f"Focus and selection returned correctly; automatic speech: {return_speech!r}; "
+        f"explicit focus report: {return_report!r}"
+    )
+
 
 def stop_demo():
     if process is not None and process.poll() is None:
