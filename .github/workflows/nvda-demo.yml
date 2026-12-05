@@ -24,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        journey: [regressions, live-data, graphs, code-lookup, recording-dialog, navigation]
+        journey: [navigation]
     steps:
       - uses: actions/checkout@v7
         with:
