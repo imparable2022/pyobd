@@ -38,28 +38,28 @@ ColumnLayout {
         const raw = String(unit || "")
         const normalized = raw.toLowerCase().replace(/°/g, "").replace(/_/g, " ").trim()
         const known = {
-            "%": "percent", "percent": "percent",
-            "c": "degrees Celsius", "degree celsius": "degrees Celsius",
-            "f": "degrees Fahrenheit", "degree fahrenheit": "degrees Fahrenheit",
-            "rpm": "revolutions per minute",
-            "km/h": "kilometers per hour", "kph": "kilometers per hour",
-            "kilometer / hour": "kilometers per hour", "kilometer/hour": "kilometers per hour",
-            "mph": "miles per hour", "mile / hour": "miles per hour", "mile/hour": "miles per hour",
-            "v": "volts", "volt": "volts", "volts": "volts",
-            "kpa": "kilopascals", "kilopascal": "kilopascals",
-            "pa": "pascals", "pascal": "pascals",
-            "psi": "pounds per square inch",
-            "g/s": "grams per second", "gram / second": "grams per second",
-            "gram/second": "grams per second",
-            "l/h": "liters per hour", "liter / hour": "liters per hour",
-            "nm": "newton meters"
+            "%": qsTr("percent"), "percent": qsTr("percent"),
+            "c": qsTr("degrees Celsius"), "degree celsius": qsTr("degrees Celsius"),
+            "f": qsTr("degrees Fahrenheit"), "degree fahrenheit": qsTr("degrees Fahrenheit"),
+            "rpm": qsTr("revolutions per minute"),
+            "km/h": qsTr("kilometers per hour"), "kph": qsTr("kilometers per hour"),
+            "kilometer / hour": qsTr("kilometers per hour"), "kilometer/hour": qsTr("kilometers per hour"),
+            "mph": qsTr("miles per hour"), "mile / hour": qsTr("miles per hour"), "mile/hour": qsTr("miles per hour"),
+            "v": qsTr("volts"), "volt": qsTr("volts"), "volts": qsTr("volts"),
+            "kpa": qsTr("kilopascals"), "kilopascal": qsTr("kilopascals"),
+            "pa": qsTr("pascals"), "pascal": qsTr("pascals"),
+            "psi": qsTr("pounds per square inch"),
+            "g/s": qsTr("grams per second"), "gram / second": qsTr("grams per second"),
+            "gram/second": qsTr("grams per second"),
+            "l/h": qsTr("liters per hour"), "liter / hour": qsTr("liters per hour"),
+            "nm": qsTr("newton meters")
         }
         return known[raw] || known[normalized] || raw.replace(/_/g, " ")
     }
 
     function spokenMeasure(value, unit) {
         if (value === undefined || value === null || String(value).length === 0 || String(value) === "---")
-            return "not available"
+            return qsTr("not available")
         const spoken = root.spokenUnit(unit)
         return String(value) + (spoken.length ? " " + spoken : "")
     }
@@ -71,15 +71,15 @@ ColumnLayout {
     }
 
     function summaryDescription(summary) {
-        if (!summary) return "No data available"
+        if (!summary) return qsTr("No data available")
         if (!summary.sampleCount)
-            return "Current " + root.spokenMeasure(summary.current, summary.unit)
-                    + ". No samples in the selected time range."
-        return "Current " + root.spokenMeasure(summary.current, summary.unit)
-                + ". Minimum " + root.spokenMeasure(summary.minimum, summary.unit)
-                + ". Average " + root.spokenMeasure(summary.average, summary.unit)
-                + ". Maximum " + root.spokenMeasure(summary.maximum, summary.unit)
-                + ". " + summary.sampleCount + (summary.sampleCount === 1 ? " sample." : " samples.")
+            return qsTr("Current %1. No samples in the selected time range.")
+                    .arg(root.spokenMeasure(summary.current, summary.unit))
+        return qsTr("Current %1. Minimum %2. Average %3. Maximum %4. %n sample(s).", "", summary.sampleCount)
+                .arg(root.spokenMeasure(summary.current, summary.unit))
+                .arg(root.spokenMeasure(summary.minimum, summary.unit))
+                .arg(root.spokenMeasure(summary.average, summary.unit))
+                .arg(root.spokenMeasure(summary.maximum, summary.unit))
     }
 
     function openSamples(pid, opener) {
@@ -208,7 +208,7 @@ ColumnLayout {
                     onClicked: root.combinedView = !root.combinedView
                 }
                 Item { Layout.fillWidth: true }
-                Label { text: root.graphPids.length + (root.graphPids.length === 1 ? " graph" : " graphs"); color: "#64748b" }
+                Label { text: qsTr("%n graph(s)", "", root.graphPids.length); color: "#64748b" }
             }
             RowLayout {
                 Layout.fillWidth: true
