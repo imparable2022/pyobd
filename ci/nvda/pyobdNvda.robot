@@ -49,3 +49,8 @@ Global sidebar navigation announces every section and preserves focus
     [Tags]    navigation
     Start Demo    Navigation
     Verify Global Navigation
+
+Combo boxes announce changed values and open and close with keyboard
+    [Tags]    combo-boxes
+    Start Demo    Combo Boxes
+    Verify Combo Boxes

@@ -234,6 +234,7 @@ ColumnLayout {
                 Label { text: qsTr("Time range"); color: "#64748b" }
                 AccessibleComboBox {
                     id: timeWindow
+                    objectName: "graphTimeRangeChoice"
                     accessibleName: qsTr("Time range")
                     textRole: "label"
                     valueRole: "seconds"

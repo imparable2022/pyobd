@@ -20,7 +20,8 @@ def configure_case(page):
     folders = {"Diagnostics": "diagnostics", "Freeze Frame": "freeze-frame",
                "Readiness": "readiness", "Live Data": "live-data",
                "Graphs": "graphs", "Code Lookup": "code-lookup",
-               "Recording Dialog": "recording-dialog", "Navigation": "navigation"}
+               "Recording Dialog": "recording-dialog", "Navigation": "navigation",
+               "Combo Boxes": "combo-boxes"}
     OUT = EVIDENCE / folders[page]
     OUT.mkdir(parents=True, exist_ok=True)
     FIXTURE = OUT / "fixture.json"
@@ -30,7 +31,7 @@ def demo(page):
     configure_case(page)
     from PySide6.QtCore import QUrl, QTimer
     from PySide6.QtGui import QGuiApplication
-    from PySide6.QtQml import QQmlApplicationEngine
+    from PySide6.QtQml import QQmlApplicationEngine, QQmlExpression
     from PySide6.QtQuickControls2 import QQuickStyle
     from pyobd_app.app_model import AppModel
 
@@ -43,6 +44,48 @@ def demo(page):
     if not engine.rootObjects():
         model.shutdown()
         return 2
+
+    if page == "Combo Boxes":
+        # This fixture leaves the vehicle disconnected: both selectors are
+        # actual controls on Graphs rather than mocked keyboard elements.
+        model.select_page("Graphs")
+        model.set_graph_view_mode("graphs")
+        state_expression = QQmlExpression(engine.rootContext(), engine.rootObjects()[0], """
+            (function () {
+                const pending = [contentItem]
+                const result = {}
+                while (pending.length) {
+                    const item = pending.pop()
+                    const name = item.objectName
+                    const key = name === "graphTimeRangeChoice" ? "time"
+                              : name === "graphViewChoice" ? "view" : ""
+                    if (key && item.visible)
+                        result[key] = {value: item.currentValue, open: item.optionsOpen,
+                                       text: item.currentText}
+                    for (const child of item.children || []) pending.push(child)
+                }
+                return JSON.stringify(result)
+            })()
+        """)
+        timer = QTimer()
+        def record_combos():
+            data, undefined = state_expression.evaluate()
+            if undefined or state_expression.hasError():
+                return
+            if set(json.loads(data)) != {"time", "view"}:
+                return
+            temp = FIXTURE.with_suffix(".tmp")
+            temp.write_text(data, encoding="utf-8")
+            try:
+                temp.replace(FIXTURE)
+            except PermissionError:
+                pass
+        timer.timeout.connect(record_combos)
+        timer.start(100)
+        try:
+            return app.exec()
+        finally:
+            model.shutdown()
 
     navigation_state = OUT / "navigation.json"
     if page == "Navigation":
@@ -637,6 +680,53 @@ def verify_global_navigation():
         "verified sidebar navigation, page activation, expected focus and return from Live Data",
         pages=pages,
     )
+
+
+def verify_combo_boxes():
+    def state(key, value, opened):
+        deadline = time.monotonic() + 6
+        while time.monotonic() < deadline:
+            try:
+                data = json.loads(FIXTURE.read_text(encoding="utf-8"))[key]
+                if data["value"] == value and data["open"] == opened:
+                    return
+            except (OSError, KeyError, json.JSONDecodeError):
+                pass
+            time.sleep(0.1)
+        raise AssertionError(f"Unexpected {key} selector state; expected {value!r}, open={opened}")
+
+    def has_combo(spoken, name):
+        words = normalized(spoken)
+        return name in words and ("combo box" in words or "combobox" in words)
+
+    def heard_seconds(text, count):
+        return bool(re.search(r"\b" + str(count) + r"\s+(?:s|seconds)\b", normalized(text)))
+
+    reach_by_tab("Time range combo box", lambda s: has_combo(s, "time range"), maximum=40)
+    state("time", 0, False)
+    initial = press("read Time range current value", "NVDA+tab")
+    assert has_combo(initial, "time range") and "auto" in normalized(initial), initial
+    first = press("move Time range to 15 seconds", "downArrow")
+    state("time", 15, False)
+    assert heard_seconds(first, 15), first
+    press("open Time range options", "alt+downArrow")
+    state("time", 15, True)
+    press("close Time range options", "alt+upArrow")
+    state("time", 15, False)
+    second = press("move Time range to 30 seconds", "downArrow")
+    state("time", 30, False)
+    assert heard_seconds(second, 30), second
+
+    reach_by_tab("View combo box", lambda s: has_combo(s, "view"), maximum=10)
+    state("view", "graphs", False)
+    table = press("choose Data table in View", "downArrow")
+    state("view", "table", False)
+    assert "data table" in normalized(table), table
+    press("open View options", "alt+downArrow")
+    state("view", "table", True)
+    press("cancel View options", "escape")
+    state("view", "table", False)
+    record("verified Windows NVDA speech for both combo boxes and real popup states")
 
 
 def stop_demo():

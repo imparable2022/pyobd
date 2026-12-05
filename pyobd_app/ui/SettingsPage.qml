@@ -63,11 +63,11 @@ ColumnLayout {
                 RowLayout {
                     Layout.fillWidth: true
                     Label { text: qsTr("Application language"); font.bold: true }
-                    ComboBox {
+                    AccessibleComboBox {
                         readonly property var languageCodes: ["", "en", "es"]
                         model: [qsTr("System language"), "English", "Español"]
                         currentIndex: Math.max(0, languageCodes.indexOf(languages.choice))
-                        Accessible.name: qsTr("Application language")
+                        accessibleName: qsTr("Application language")
                         onActivated: {
                             languages.save(languageCodes[index])
                             restartLabel.visible = true
