@@ -30,9 +30,9 @@ ColumnLayout {
         centerPidChoice.currentIndex = catalogIndex(card.centerPid || card.pid)
         sameCenterPid.checked = !card.centerPid
         titleField.text = card.title
-        displayChoice.currentIndex = displayChoice.model.indexOf(card.style)
-        shapeChoice.currentIndex = shapeChoice.model.indexOf(card.shape)
-        colourChoice.currentIndex = colourChoice.model.indexOf(card.colour)
+        displayChoice.currentIndex = displayChoice.indexOfValue(card.style)
+        shapeChoice.currentIndex = shapeChoice.indexOfValue(card.shape)
+        colourChoice.currentIndex = colourChoice.indexOfValue(card.colour)
         minimumField.text = card.minimum.toString()
         maximumField.text = card.maximum.toString()
         divisionsSpin.value = card.divisions
@@ -394,7 +394,7 @@ ColumnLayout {
         modal: true
         standardButtons: Dialog.Yes | Dialog.No
         onAccepted: appModel.delete_dashboard()
-        Label { text: "Delete “" + appModel.currentDashboard + "”?" }
+        Label { text: qsTr("Delete “%1”?").arg(appModel.currentDashboard) }
     }
 
     Dialog {
@@ -404,7 +404,7 @@ ColumnLayout {
         modal: true
         standardButtons: Dialog.Yes | Dialog.No
         onAccepted: appModel.clear_dashboard()
-        Label { text: "Remove every gauge from “" + appModel.currentDashboard + "”?" }
+        Label { text: qsTr("Remove every gauge from “%1”?").arg(appModel.currentDashboard) }
     }
 
     Dialog {
@@ -417,8 +417,8 @@ ColumnLayout {
             const centerPid = sameCenterPid.checked ? "" : (centerPidChoice.currentValue || pid)
             appModel.update_dashboard_properties(
                 root.selectedWidgetId, pid, centerPid, titleField.text,
-                displayChoice.currentText, shapeChoice.currentText,
-                colourChoice.currentText, minimumField.text,
+                displayChoice.currentValue, shapeChoice.currentValue,
+                colourChoice.currentValue, minimumField.text,
                 maximumField.text, divisionsSpin.value
             )
             appModel.resize_dashboard_widget(root.selectedWidgetId, widthSpin.value, heightSpin.value)
@@ -447,28 +447,28 @@ ColumnLayout {
             Label { text: qsTr("Widget name") }
             TextField { id: titleField; Layout.fillWidth: true }
             Label { text: qsTr("Display") }
-            ComboBox { id: displayChoice; Layout.fillWidth: true; model: ["digital", "dial", "combined"] }
-            Label { text: qsTr("Center PID"); visible: displayChoice.currentText === "combined" }
+            ComboBox { id: displayChoice; Layout.fillWidth: true; model: [{key: "digital", label: qsTr("Digital")}, {key: "dial", label: qsTr("Dial")}, {key: "combined", label: qsTr("Combined")}]; textRole: "label"; valueRole: "key" }
+            Label { text: qsTr("Center PID"); visible: displayChoice.currentValue === "combined" }
             ColumnLayout {
-                visible: displayChoice.currentText === "combined"
+                visible: displayChoice.currentValue === "combined"
                 Layout.fillWidth: true
                 CheckBox { id: sameCenterPid; text: qsTr("Same as main PID") }
                 ComboBox { id: centerPidChoice; enabled: !sameCenterPid.checked; Layout.fillWidth: true; model: appModel.dashboardCatalog; textRole: "name"; valueRole: "pid" }
             }
             Label { text: qsTr("Shape") }
-            ComboBox { id: shapeChoice; Layout.fillWidth: true; model: ["rounded", "circle", "rectangle"] }
+            ComboBox { id: shapeChoice; Layout.fillWidth: true; model: [{key: "rounded", label: qsTr("Rounded")}, {key: "circle", label: qsTr("Circle")}, {key: "rectangle", label: qsTr("Rectangle")}]; textRole: "label"; valueRole: "key" }
             Label { text: qsTr("Colour") }
-            ComboBox { id: colourChoice; Layout.fillWidth: true; model: ["blue", "green", "orange", "red", "purple", "cyan"] }
+            ComboBox { id: colourChoice; Layout.fillWidth: true; model: [{key: "blue", label: qsTr("Blue")}, {key: "green", label: qsTr("Green")}, {key: "orange", label: qsTr("Orange")}, {key: "red", label: qsTr("Red")}, {key: "purple", label: qsTr("Purple")}, {key: "cyan", label: qsTr("Cyan")}]; textRole: "label"; valueRole: "key" }
             Label { text: qsTr("Width") }
-            SpinBox { id: widthSpin; Layout.fillWidth: true; from: displayChoice.currentText === "digital" ? 120 : 240; to: 800; editable: true }
+            SpinBox { id: widthSpin; Layout.fillWidth: true; from: displayChoice.currentValue === "digital" ? 120 : 240; to: 800; editable: true }
             Label { text: qsTr("Height") }
-            SpinBox { id: heightSpin; Layout.fillWidth: true; from: displayChoice.currentText === "digital" ? 100 : 240; to: 600; editable: true }
-            Label { text: qsTr("Dial minimum"); visible: displayChoice.currentText !== "digital" }
-            TextField { id: minimumField; visible: displayChoice.currentText !== "digital"; Layout.fillWidth: true }
-            Label { text: qsTr("Dial maximum"); visible: displayChoice.currentText !== "digital" }
-            TextField { id: maximumField; visible: displayChoice.currentText !== "digital"; Layout.fillWidth: true }
-            Label { text: qsTr("Dial divisions"); visible: displayChoice.currentText !== "digital" }
-            SpinBox { id: divisionsSpin; visible: displayChoice.currentText !== "digital"; Layout.fillWidth: true; from: 2; to: 20; editable: true }
+            SpinBox { id: heightSpin; Layout.fillWidth: true; from: displayChoice.currentValue === "digital" ? 100 : 240; to: 600; editable: true }
+            Label { text: qsTr("Dial minimum"); visible: displayChoice.currentValue !== "digital" }
+            TextField { id: minimumField; visible: displayChoice.currentValue !== "digital"; Layout.fillWidth: true }
+            Label { text: qsTr("Dial maximum"); visible: displayChoice.currentValue !== "digital" }
+            TextField { id: maximumField; visible: displayChoice.currentValue !== "digital"; Layout.fillWidth: true }
+            Label { text: qsTr("Dial divisions"); visible: displayChoice.currentValue !== "digital" }
+            SpinBox { id: divisionsSpin; visible: displayChoice.currentValue !== "digital"; Layout.fillWidth: true; from: 2; to: 20; editable: true }
 
             RowLayout {
                 Layout.columnSpan: 2
@@ -513,7 +513,7 @@ ColumnLayout {
         id: importDialog
         title: qsTr("Import dashboard")
         fileMode: FileDialog.OpenFile
-        nameFilters: ["pyOBD Dashboard (*.pyOBD)"]
+        nameFilters: [qsTr("pyOBD Dashboard (*.pyOBD)")]
         onAccepted: appModel.import_dashboard(selectedFile.toString())
     }
     FileDialog {
@@ -521,7 +521,7 @@ ColumnLayout {
         title: qsTr("Export dashboard")
         fileMode: FileDialog.SaveFile
         defaultSuffix: "pyOBD"
-        nameFilters: ["pyOBD Dashboard (*.pyOBD)"]
+        nameFilters: [qsTr("pyOBD Dashboard (*.pyOBD)")]
         onAccepted: appModel.export_dashboard(selectedFile.toString())
     }
 }

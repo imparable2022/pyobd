@@ -5,10 +5,10 @@ import QtQuick.Layouts
 ScrollView {
     id: root
     function connectionAddress() {
-        if (transport.currentText === "Wi-Fi") return wifiAddress.text
-        if (transport.currentText === "USB / Serial") return serialAddress.text
-        if (transport.currentText === "Bluetooth") return bluetoothAddress.text
-        if (transport.currentText === "Custom URL") return customAddress.text
+        if (transport.currentValue === "Wi-Fi") return wifiAddress.text
+        if (transport.currentValue === "USB / Serial") return serialAddress.text
+        if (transport.currentValue === "Bluetooth") return bluetoothAddress.text
+        if (transport.currentValue === "Custom URL") return customAddress.text
         return ""
     }
     clip: true
@@ -17,7 +17,7 @@ ScrollView {
     ScrollBar.vertical.policy: ScrollBar.AsNeeded
     Component.onCompleted: {
         const saved = appModel.saved_connection()
-        transport.currentIndex = Math.max(0, transport.model.indexOf(saved.transport))
+        transport.currentIndex = Math.max(0, transport.indexOfValue(saved.transport))
         if (saved.transport === "Wi-Fi") wifiAddress.text = saved.address
         else if (saved.transport === "USB / Serial") serialAddress.text = saved.address
         else if (saved.transport === "Bluetooth") bluetoothAddress.text = saved.address
@@ -26,8 +26,8 @@ ScrollView {
         baudrate.currentIndex = Math.max(0, baudrate.model.indexOf(saved.baudrate))
         timeout.text = saved.timeout
         retries.value = Number(saved.retries)
-        sendMode.currentIndex = Math.max(0, sendMode.model.indexOf(saved.send_mode))
-        measurements.currentIndex = Math.max(0, measurements.model.indexOf(saved.measurement_system))
+        sendMode.currentIndex = Math.max(0, sendMode.indexOfValue(saved.send_mode))
+        measurements.currentIndex = Math.max(0, measurements.indexOfValue(saved.measurement_system))
     }
 
     ColumnLayout {
@@ -50,39 +50,39 @@ ScrollView {
                 ComboBox {
                     id: transport
                     Layout.fillWidth: true
-                    model: ["Auto detect", "Demo", "USB / Serial", "Wi-Fi", "Bluetooth", "Custom URL"]
-                    onCurrentTextChanged: {
-                        if (currentText === "Wi-Fi" && wifiAddress.text.trim().length === 0)
+                    model: [{key: "Auto detect", label: qsTr("Auto detect")}, {key: "Demo", label: qsTr("Demo")}, {key: "USB / Serial", label: qsTr("USB / Serial")}, {key: "Wi-Fi", label: qsTr("Wi-Fi")}, {key: "Bluetooth", label: qsTr("Bluetooth")}, {key: "Custom URL", label: qsTr("Custom URL")}]; textRole: "label"; valueRole: "key"
+                    onCurrentValueChanged: {
+                        if (currentValue === "Wi-Fi" && wifiAddress.text.trim().length === 0)
                             wifiAddress.text = "192.168.0.10"
                     }
                 }
                 TextField {
                     id: wifiAddress
                     Layout.fillWidth: true
-                    visible: transport.currentText === "Wi-Fi"
+                    visible: transport.currentValue === "Wi-Fi"
                     placeholderText: qsTr("Adapter IP address")
                     text: "192.168.0.10"
                 }
-                TextField { id: serialAddress; Layout.fillWidth: true; visible: transport.currentText === "USB / Serial"; placeholderText: qsTr("COM port or serial device (blank scans automatically)") }
-                TextField { id: bluetoothAddress; Layout.fillWidth: true; visible: transport.currentText === "Bluetooth"; placeholderText: qsTr("RFCOMM address or COM port") }
-                TextField { id: customAddress; Layout.fillWidth: true; visible: transport.currentText === "Custom URL"; placeholderText: qsTr("Connection URL") }
-                TextField { id: port; Layout.fillWidth: true; visible: transport.currentText === "Wi-Fi"; placeholderText: qsTr("Port"); text: "35000" }
+                TextField { id: serialAddress; Layout.fillWidth: true; visible: transport.currentValue === "USB / Serial"; placeholderText: qsTr("COM port or serial device (blank scans automatically)") }
+                TextField { id: bluetoothAddress; Layout.fillWidth: true; visible: transport.currentValue === "Bluetooth"; placeholderText: qsTr("RFCOMM address or COM port") }
+                TextField { id: customAddress; Layout.fillWidth: true; visible: transport.currentValue === "Custom URL"; placeholderText: qsTr("Connection URL") }
+                TextField { id: port; Layout.fillWidth: true; visible: transport.currentValue === "Wi-Fi"; placeholderText: qsTr("Port"); text: "35000" }
                 ComboBox {
                     id: baudrate
                     Layout.fillWidth: true
-                    visible: transport.currentText !== "Wi-Fi" && transport.currentText !== "Demo"
+                    visible: transport.currentValue !== "Wi-Fi" && transport.currentValue !== "Demo"
                     model: ["AUTO", "38400", "9600", "115200", "57600", "19200", "14400", "3000000", "2000000", "1000000", "250000", "230400", "128000", "500000", "460800", "576000", "921600", "1152000", "1500000", "2500000", "3500000", "4000000"]
                 }
                 RowLayout {
                     Layout.fillWidth: true
-                    visible: transport.currentText !== "Demo"
+                    visible: transport.currentValue !== "Demo"
                     TextField { id: timeout; Layout.fillWidth: true; placeholderText: qsTr("Connection timeout (seconds)"); text: "1.0" }
                     Label { text: qsTr("Reconnect attempts"); color: "#64748b" }
                     SpinBox { id: retries; from: 1; to: 10; value: 5; editable: true }
                 }
                 ColumnLayout {
                     Layout.fillWidth: true
-                    visible: transport.currentText === "USB / Serial"
+                    visible: transport.currentValue === "USB / Serial"
                     RowLayout {
                         Layout.fillWidth: true
                         Label { text: qsTr("Detected serial adapters"); font.bold: true; Layout.fillWidth: true }
@@ -94,14 +94,14 @@ ScrollView {
                         delegate: Button {
                             required property var modelData
                             Layout.fillWidth: true
-                            text: (modelData.connected ? "✓ Connected  " : "") + modelData.label
+                            text: (modelData.connected ? qsTr("✓ Connected") + "  " : "") + modelData.label
                             onClicked: serialAddress.text = modelData.target
                         }
                     }
                 }
                 ColumnLayout {
                     Layout.fillWidth: true
-                    visible: transport.currentText === "Bluetooth"
+                    visible: transport.currentValue === "Bluetooth"
                     RowLayout {
                         Layout.fillWidth: true
                         Label { text: qsTr("Detected Bluetooth serial adapters"); font.bold: true; Layout.fillWidth: true }
@@ -117,7 +117,7 @@ ScrollView {
                         delegate: Button {
                             required property var modelData
                             Layout.fillWidth: true
-                            text: (modelData.connected ? "✓ Connected  " : "") + modelData.label
+                            text: (modelData.connected ? qsTr("✓ Connected") + "  " : "") + modelData.label
                             onClicked: bluetoothAddress.text = modelData.target
                         }
                     }
@@ -125,9 +125,9 @@ ScrollView {
                 RowLayout {
                     Layout.fillWidth: true
                     Label { text: qsTr("Send mode"); color: "#64748b" }
-                    ComboBox { id: sendMode; Layout.fillWidth: true; model: ["FAST", "NORMAL"]; currentIndex: 1 }
+                    ComboBox { id: sendMode; Layout.fillWidth: true; model: [{key: "FAST", label: qsTr("Fast")}, {key: "NORMAL", label: qsTr("Normal")}]; textRole: "label"; valueRole: "key"; currentIndex: 1 }
                     Label { text: qsTr("Measurements"); color: "#64748b" }
-                    ComboBox { id: measurements; Layout.fillWidth: true; model: ["IMPERIAL", "METRIC"] }
+                    ComboBox { id: measurements; Layout.fillWidth: true; model: [{key: "IMPERIAL", label: qsTr("Imperial")}, {key: "METRIC", label: qsTr("Metric")}]; textRole: "label"; valueRole: "key" }
                 }
                 CheckBox { text: qsTr("Auto-connect"); enabled: false }
                 RowLayout {
@@ -135,18 +135,18 @@ ScrollView {
                     Button {
                         text: qsTr("Save settings")
                         onClicked: appModel.save_connection_settings(
-                            transport.currentText, root.connectionAddress(), port.text,
+                            transport.currentValue, root.connectionAddress(), port.text,
                             baudrate.currentText, timeout.text, retries.value.toString(),
-                            sendMode.currentText, measurements.currentText
+                            sendMode.currentValue, measurements.currentValue
                         )
                     }
                     Button {
                         text: appModel.connected ? "Reconnect" : "Connect"
                         highlighted: true
                         onClicked: appModel.connect_vehicle(
-                            transport.currentText, root.connectionAddress(), port.text,
+                            transport.currentValue, root.connectionAddress(), port.text,
                             baudrate.currentText, timeout.text, retries.value.toString(),
-                            sendMode.currentText, measurements.currentText
+                            sendMode.currentValue, measurements.currentValue
                         )
                     }
                     Button { text: qsTr("Disconnect"); enabled: appModel.connectionStatus !== "Disconnected"; onClicked: appModel.disconnect_vehicle() }
@@ -160,7 +160,7 @@ ScrollView {
                     Label { text: qsTr("Changes apply on the next connection"); color: "#64748b" }
                 }
                 Label {
-                    visible: transport.currentText === "Custom URL"
+                    visible: transport.currentValue === "Custom URL"
                     text: qsTr("Examples: socket://192.168.0.10:35000 or rfc2217://host:port")
                     color: "#64748b"
                 }

@@ -6,6 +6,15 @@ ColumnLayout {
     id: root
     spacing: 12
 
+    function categoryLabel(category) {
+        switch (category) {
+        case "Stored": return qsTr("Stored")
+        case "Pending": return qsTr("Pending")
+        case "Permanent": return qsTr("Permanent")
+        default: return category
+        }
+    }
+
     function categoryCount(category) {
         let count = 0
         for (let index = 0; index < appModel.diagnosticCodes.length; ++index)
@@ -20,7 +29,7 @@ ColumnLayout {
         Button { text: qsTr("Code lookup"); onClicked: lookupDialog.open() }
         Button { text: qsTr("Clear codes"); enabled: appModel.connected; onClicked: clearDialog.open() }
         Item { Layout.fillWidth: true }
-        Label { text: appModel.diagnosticCodes.length + " codes"; color: "#64748b" }
+        Label { text: qsTr("%n code(s)", "", appModel.diagnosticCodes.length); color: "#64748b" }
     }
     RowLayout {
         Layout.fillWidth: true
@@ -43,7 +52,7 @@ ColumnLayout {
                 RowLayout {
                     anchors.fill: parent
                     anchors.margins: 14
-                    Label { text: modelData.name; color: "#64748b"; Layout.fillWidth: true }
+                    Label { text: root.categoryLabel(modelData.name); color: "#64748b"; Layout.fillWidth: true }
                     Label { text: root.categoryCount(modelData.name); color: modelData.colour; font.pixelSize: 20; font.bold: true }
                 }
             }
@@ -74,7 +83,7 @@ ColumnLayout {
                 ColumnLayout {
                     Layout.fillWidth: true
                     Label { text: modelData.description; font.bold: true; color: "#172033"; wrapMode: Text.Wrap; Layout.fillWidth: true }
-                    Label { text: modelData.category; color: "#64748b" }
+                    Label { text: root.categoryLabel(modelData.category); color: "#64748b" }
                 }
             }
         }
@@ -110,7 +119,7 @@ ColumnLayout {
                 placeholderText: qsTr("Search code or description")
                 onTextChanged: lookupDialog.results = appModel.lookup_diagnostic_codes(text)
             }
-            Label { text: lookupDialog.results.length + " codes"; color: "#64748b" }
+            Label { text: qsTr("%n code(s)", "", lookupDialog.results.length); color: "#64748b" }
             ListView {
                 id: lookupList
                 Layout.fillWidth: true

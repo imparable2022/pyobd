@@ -96,7 +96,7 @@ RowLayout {
                     id: defaultDashboard
                     Layout.fillWidth: true
                     enabled: root.profileId.length > 0
-                    model: ["No default"].concat(appModel.dashboardNames)
+                    model: [qsTr("No default")].concat(appModel.dashboardNames)
                 }
                 RowLayout {
                     Layout.fillWidth: true

@@ -64,7 +64,7 @@ For translation contributors, edit the Spanish catalog
 `pyobd_app/resources/pyobd_es.ts`. Refresh and compile it with Qt for Python:
 
 ```sh
-pyside6-lupdate pyobd_app/ui -ts pyobd_app/resources/pyobd_es.ts
+pyside6-lupdate pyobd_app/ui pyobd_app/app_model.py -ts pyobd_app/resources/pyobd_es.ts
 pyside6-lrelease -nounfinished pyobd_app/resources/pyobd_es.ts -qm pyobd_app/resources/pyobd_es.qm
 ```
 

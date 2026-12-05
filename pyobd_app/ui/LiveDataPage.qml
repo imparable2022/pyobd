@@ -27,10 +27,10 @@ ColumnLayout {
                 text: qsTr("Favorites only")
                 onToggled: appModel.set_live_filter(search.text, checked)
             }
-            Label { text: appModel.selectedLiveCount + " selected"; color: "#64748b" }
+            Label { text: qsTr("%n selected", "", appModel.selectedLiveCount); color: "#64748b" }
             Button { text: qsTr("Clear"); enabled: appModel.selectedLiveCount > 0 && !appModel.recordingActive; onClicked: appModel.clear_live_selection() }
             Button {
-                text: appModel.recordingActive ? "Stop recording" : "Record selected"
+                text: appModel.recordingActive ? qsTr("Stop recording") : qsTr("Record selected")
                 enabled: appModel.recordingActive || appModel.selectedLiveCount > 0
                 highlighted: appModel.recordingActive
                 onClicked: appModel.recordingActive ? appModel.stop_recording() : recordingDialog.open()
@@ -153,7 +153,7 @@ ColumnLayout {
             anchors.fill: parent
             Label { text: qsTr("Recording name"); font.bold: true }
             TextField { id: recordingName; Layout.fillWidth: true; text: qsTr("Live Data Session"); selectByMouse: true }
-            Label { text: appModel.selectedLiveCount + " PID(s) will be recorded to CSV"; color: "#64748b" }
+            Label { text: qsTr("%n PID(s) will be recorded to CSV", "", appModel.selectedLiveCount); color: "#64748b" }
         }
     }
 

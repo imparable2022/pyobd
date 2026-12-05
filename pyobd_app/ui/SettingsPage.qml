@@ -88,7 +88,7 @@ ColumnLayout {
                         }
                         Label { text: qsTr("The new polling interval applies on the next connection."); color: "#64748b"; font.pixelSize: 12 }
                         Label {
-                            text: qsTr("Current polling: ") + appModel.pollingStatus + "  ·  Vehicle worker: " + appModel.workerStatus
+                            text: qsTr("Current polling: %1 · Vehicle worker: %2").arg(appModel.pollingStatus).arg(appModel.workerStatus)
                             color: "#64748b"
                         }
                     }
@@ -171,7 +171,7 @@ ColumnLayout {
         id: packDialog
         title: qsTr("Install manufacturer PID pack")
         fileMode: FileDialog.OpenFile
-        nameFilters: ["pyOBD Manufacturer Pack (*.pyobd-pack)"]
+        nameFilters: [qsTr("pyOBD Manufacturer Pack (*.pyobd-pack)")]
         onAccepted: appModel.import_manufacturer_pack(selectedFile.toString())
     }
 
@@ -179,7 +179,7 @@ ColumnLayout {
         id: licenseDialog
         title: qsTr("Install manufacturer pack license")
         fileMode: FileDialog.OpenFile
-        nameFilters: ["pyOBD Pack License (*.pyobd-license)"]
+        nameFilters: [qsTr("pyOBD Pack License (*.pyobd-license)")]
         onAccepted: appModel.import_pack_license(selectedFile.toString())
     }
 }

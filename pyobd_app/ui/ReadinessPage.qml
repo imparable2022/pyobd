@@ -9,6 +9,15 @@ ColumnLayout {
     property int unsupportedCount: 0
     spacing: 10
 
+    function statusLabel(status) {
+        switch (status) {
+        case "Ready": return qsTr("Ready")
+        case "Not ready": return qsTr("Not ready")
+        case "Unsupported": return qsTr("Unsupported")
+        default: return status
+        }
+    }
+
     function updateCounts() {
         let ready = 0, notReady = 0, unsupported = 0
         const rows = appModel.readinessResults
@@ -29,7 +38,7 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.margins: 18
         Label {
-            text: tabs.currentIndex === 0 ? "Readiness monitor status" : "Mode 06 misfire results"
+            text: tabs.currentIndex === 0 ? qsTr("Readiness monitor status") : qsTr("Mode 06 misfire results")
             color: "#64748b"
             Layout.fillWidth: true
         }
@@ -117,7 +126,7 @@ ColumnLayout {
                             anchors.margins: 15
                             Label { text: modelData.name; font.bold: true; color: "#172033"; wrapMode: Text.Wrap; Layout.fillWidth: true }
                             Item { Layout.fillHeight: true }
-                            Label { text: modelData.status; color: modelData.status === "Ready" ? "#18864b" : modelData.status === "Not ready" ? "#c2410c" : "#64748b"; font.bold: true }
+                            Label { text: root.statusLabel(modelData.status); color: modelData.status === "Ready" ? "#18864b" : modelData.status === "Not ready" ? "#c2410c" : "#64748b"; font.bold: true }
                         }
                     }
                 }

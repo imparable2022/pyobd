@@ -90,14 +90,14 @@ ColumnLayout {
         modal: true
         standardButtons: Dialog.Yes | Dialog.No
         onAccepted: { appModel.delete_session(root.selectedSession.csv_path); root.selectedSession = ({}) }
-        Label { text: "Delete “" + (root.selectedSession.name || "Untitled session") + "”?" }
+        Label { text: qsTr("Delete “%1”?").arg(root.selectedSession.name || qsTr("Untitled session")) }
     }
     FileDialog {
         id: exportDialog
         title: qsTr("Export recorded session")
         fileMode: FileDialog.SaveFile
         defaultSuffix: "csv"
-        nameFilters: ["CSV files (*.csv)"]
+        nameFilters: [qsTr("CSV files (*.csv)")]
         onAccepted: appModel.export_session(root.selectedSession.csv_path, selectedFile.toString())
     }
 }

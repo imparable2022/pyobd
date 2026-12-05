@@ -141,7 +141,7 @@ ColumnLayout {
                 ComboBox {
                     id: presetChoice
                     Layout.preferredWidth: 220
-                    model: ["Select preset"].concat(appModel.graphPresetNames)
+                    model: [qsTr("Select preset")].concat(appModel.graphPresetNames)
                     onActivated: if (currentIndex > 0) appModel.select_graph_preset(currentText)
                     Connections {
                         target: appModel
@@ -160,7 +160,7 @@ ColumnLayout {
                     id: timeWindow
                     textRole: "label"
                     valueRole: "seconds"
-                    model: [{label: "Auto", seconds: 0}, {label: "15 s", seconds: 15},
+                    model: [{label: qsTr("Auto"), seconds: 0}, {label: "15 s", seconds: 15},
                             {label: "30 s", seconds: 30}, {label: "1 min", seconds: 60},
                             {label: "2 min", seconds: 120}]
                 }
@@ -411,6 +411,6 @@ ColumnLayout {
         modal: true
         standardButtons: Dialog.Cancel | Dialog.Ok
         onAccepted: appModel.delete_graph_preset()
-        Label { text: "Delete “" + appModel.currentGraphPreset + "”?" }
+        Label { text: qsTr("Delete “%1”?").arg(appModel.currentGraphPreset) }
     }
 }

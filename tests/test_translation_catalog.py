@@ -13,9 +13,12 @@ class TranslationCatalogTest(unittest.TestCase):
             source = message.findtext("source")
             translation = message.find("translation")
             with self.subTest(source=source):
-                self.assertTrue(translation.text)
+                variants = [item.text for item in translation.findall('numerusform')] or [translation.text]
+                for variant in variants:
+                    self.assertTrue(variant)
+                    self.assertCountEqual(re.findall(r'%[1-9n]', source), re.findall(r'%[1-9n]', variant))
                 self.assertNotIn(translation.get("type"), {"unfinished", "obsolete", "vanished"})
-                self.assertCountEqual(re.findall(r"%[1-9n]", source), re.findall(r"%[1-9n]", translation.text))
+
 
     def test_compiled_translation_is_packaged(self):
         root = Path(__file__).resolve().parents[1] / "pyobd_app"

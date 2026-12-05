@@ -9,7 +9,7 @@ ApplicationWindow {
     height: 900
     minimumWidth: 1050
     minimumHeight: 680
-    title: "pyOBD v" + appModel.appVersion + " - Modified by Fare Brothers, LLC"
+    title: qsTr("pyOBD v%1 - Modified by Fare Brothers, LLC").arg(appModel.appVersion)
     color: "#f3f6fa"
 
     readonly property color navy: "#122337"
