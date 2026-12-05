@@ -229,7 +229,7 @@ def start_demo(page="Diagnostics"):
         spoken = normalized(press("foreground window", "NVDA+t"))
         if foreground_is_demo() and re.search(r"\bpy\s*obd\s+v\s+\d", spoken):
             return
-        if page in ("Live Data", "Recording Dialog") and foreground_is_demo() and not switched:
+        if page in ("Live Data", "Recording Dialog", "Navigation") and foreground_is_demo() and not switched:
             # Windows sees pyOBD while NVDA still sees the previous window.
             press("refresh the actual foreground activation", "alt+tab")
             if not foreground_is_demo():
