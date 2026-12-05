@@ -89,7 +89,7 @@ ColumnLayout {
         delegate: Rectangle {
             required property var modelData
             Accessible.role: Accessible.ListItem
-            Accessible.name: [modelData.code, modelData.description, modelData.category]
+            Accessible.name: [modelData.code, modelData.description, root.categoryLabel(modelData.category)]
                              .filter(value => !!value).join(", ")
             Accessible.focusable: true
             Accessible.focused: activeFocus
