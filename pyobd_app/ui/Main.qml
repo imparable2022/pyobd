@@ -85,13 +85,13 @@ ApplicationWindow {
                         flat: true
                         focusPolicy: Qt.StrongFocus
                         Accessible.role: Accessible.PageTab
-                        // NVDA can omit the native state from focus speech in single-selection groups.
-                        // Keep the programmatic state and expose it in the Windows spoken label.
-                        Accessible.name: text + (!configureAccessibleSidebar || appModel.page !== modelData
-                            ? "" : (languages.choice || Qt.locale().name).startsWith("es")
-                                ? ", Seleccionada" : ", Selected")
+                        Accessible.name: text
                         Accessible.selectable: true
                         Accessible.selected: appModel.page === navigationButton.modelData
+                        // NVDA suppresses the native state on focus in a single-selection group.
+                        // Keep the real state and expose the open tab as a short description.
+                        Accessible.description: appModel.page !== navigationButton.modelData ? ""
+                            : (languages.choice || Qt.locale().name).startsWith("es") ? "Seleccionada" : "Selected"
                         Accessible.focusable: true
                         Accessible.focused: activeFocus
                         function activateTab() {
