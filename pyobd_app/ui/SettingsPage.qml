@@ -24,6 +24,12 @@ ColumnLayout {
                     "Connection": qsTr("Connection"), "General": qsTr("General"),
                     "Trace": qsTr("Trace"), "About": qsTr("About")
                 })[modelData]
+                Accessible.role: Accessible.PageTab
+                Accessible.name: text
+                Accessible.selectable: true
+                Accessible.selected: checked
+                Accessible.focusable: true
+                Accessible.focused: activeFocus
                 onClicked: appModel.open_settings(modelData)
             }
         }
