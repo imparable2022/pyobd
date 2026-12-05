@@ -49,7 +49,7 @@ ScrollView {
                 Label { text: qsTr("Adapter connection"); font.pixelSize: 20; font.bold: true; color: "#172033" }
                 AccessibleComboBox {
                     id: transport
-                    accessibleName: "Connection transport"
+                    accessibleName: qsTr("Connection transport")
                     Layout.fillWidth: true
                     model: [{key: "Auto detect", label: qsTr("Auto detect")}, {key: "Demo", label: qsTr("Demo")}, {key: "USB / Serial", label: qsTr("USB / Serial")}, {key: "Wi-Fi", label: qsTr("Wi-Fi")}, {key: "Bluetooth", label: qsTr("Bluetooth")}, {key: "Custom URL", label: qsTr("Custom URL")}]; textRole: "label"; valueRole: "key"
                     onCurrentValueChanged: {
@@ -59,7 +59,7 @@ ScrollView {
                 }
                 AccessibleTextField {
                     id: wifiAddress
-                    accessibleName: "Adapter IP address"
+                    accessibleName: qsTr("Adapter IP address")
                     Layout.fillWidth: true
                     visible: transport.currentValue === "Wi-Fi"
                     placeholderText: qsTr("Adapter IP address")
@@ -71,7 +71,7 @@ ScrollView {
                 AccessibleTextField { id: port; accessibleName: placeholderText; Layout.fillWidth: true; visible: transport.currentValue === "Wi-Fi"; placeholderText: qsTr("Port"); text: "35000" }
                 AccessibleComboBox {
                     id: baudrate
-                    accessibleName: "Baud rate"
+                    accessibleName: qsTr("Baud rate")
                     Layout.fillWidth: true
                     visible: transport.currentValue !== "Wi-Fi" && transport.currentValue !== "Demo"
                     model: ["AUTO", "38400", "9600", "115200", "57600", "19200", "14400", "3000000", "2000000", "1000000", "250000", "230400", "128000", "500000", "460800", "576000", "921600", "1152000", "1500000", "2500000", "3500000", "4000000"]
@@ -81,7 +81,7 @@ ScrollView {
                     visible: transport.currentValue !== "Demo"
                     AccessibleTextField { id: timeout; accessibleName: placeholderText; Layout.fillWidth: true; placeholderText: qsTr("Connection timeout (seconds)"); text: "1.0" }
                     Label { text: qsTr("Reconnect attempts"); color: "#64748b" }
-                    AccessibleSpinBox { id: retries; accessibleName: "Reconnect attempts"; from: 1; to: 10; value: 5; editable: true }
+                    AccessibleSpinBox { id: retries; accessibleName: qsTr("Reconnect attempts"); from: 1; to: 10; value: 5; editable: true }
                 }
                 ColumnLayout {
                     Layout.fillWidth: true
