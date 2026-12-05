@@ -318,7 +318,7 @@ ColumnLayout {
                     Canvas {
                         id: combinedCanvas
                         objectName: "combinedGraphCanvas"
-                        activeFocusOnTab: count > 0
+                        activeFocusOnTab: true
                         Accessible.role: Accessible.Graphic
                         Accessible.name: {
                             const names = []
@@ -438,7 +438,7 @@ ColumnLayout {
                             Canvas {
                                 id: graphCanvas
                                 objectName: "liveGraphCanvas"
-                                activeFocusOnTab: count > 0
+                                activeFocusOnTab: true
                                 Accessible.role: Accessible.Graphic
                                 Accessible.name: root.pidName(graphCard.pid)
                                 Accessible.focusable: true
@@ -545,10 +545,11 @@ ColumnLayout {
             Layout.fillHeight: true
             clip: true
             model: root.graphPids
-            activeFocusOnTab: count > 0
+            activeFocusOnTab: true
             boundsBehavior: Flickable.StopAtBounds
             Accessible.role: Accessible.List
-            Accessible.name: qsTr("Graph data table")
+            Accessible.name: count ? qsTr("Graph data table") : qsTr("Graph data table, no sensors selected")
+            Accessible.focusable: true
             Accessible.description: count
                 ? qsTr("Use the up and down arrows to move through sensors")
                 : qsTr("No sensors selected")
@@ -701,9 +702,10 @@ ColumnLayout {
                 Layout.fillHeight: true
                 clip: true
                 model: root.sampleRows
-                activeFocusOnTab: count > 0
+                activeFocusOnTab: true
                 Accessible.role: Accessible.List
-                Accessible.name: qsTr("Samples for %1").arg(root.pidName(root.samplePid))
+                Accessible.name: (count ? qsTr("Samples for %1") : qsTr("Samples for %1, no samples")).arg(root.pidName(root.samplePid))
+                Accessible.focusable: true
 
                 function focusFirst() {
                     if (!count) return

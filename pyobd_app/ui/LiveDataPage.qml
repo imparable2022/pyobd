@@ -108,9 +108,10 @@ ColumnLayout {
         clip: true
         boundsBehavior: Flickable.StopAtBounds
         model: appModel.liveDataModel
-        activeFocusOnTab: count > 0
+        activeFocusOnTab: true
         Accessible.role: Accessible.List
-        Accessible.name: qsTr("Live sensor readings")
+        Accessible.name: count ? qsTr("Live sensor readings") : qsTr("Live sensor readings, no results")
+        Accessible.focusable: true
         Accessible.description: count ? root.keyboardHint : appModel.connected
             ? qsTr("No supported PIDs match this filter") : qsTr("Connect an adapter to view live data")
 

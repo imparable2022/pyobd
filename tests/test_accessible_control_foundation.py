@@ -78,7 +78,7 @@ class AccessibleControlFoundationTests(unittest.TestCase):
 
     def test_trace_list_is_keyboard_navigable(self):
         qml = self.read("TracePage.qml")
-        self.assertIn("activeFocusOnTab: count > 0", qml)
+        self.assertIn("activeFocusOnTab: true", qml)
         self.assertIn("keyNavigationEnabled: true", qml)
         self.assertIn("Accessible.role: Accessible.List", qml)
         self.assertIn("Accessible.role: Accessible.ListItem", qml)
@@ -91,10 +91,14 @@ class AccessibleControlFoundationTests(unittest.TestCase):
             self.assertNotIn("focusPolicy: Qt.NoFocus", qml, path.name)
             self.assertNotIn("activeFocusOnTab: false", qml, path.name)
 
-    def test_empty_data_lists_are_not_tab_stops(self):
-        for name in ("GraphsPage.qml", "LiveDataPage.qml", "ReadinessPage.qml", "DiagnosticsPage.qml"):
+    def test_visible_data_lists_stay_in_tab_order_when_empty(self):
+        for name in ("GraphsPage.qml", "LiveDataPage.qml", "ReadinessPage.qml",
+                     "DiagnosticsPage.qml", "FreezeFramePage.qml", "TracePage.qml",
+                     "AccessibleListView.qml"):
             qml = self.read(name)
-            self.assertNotIn("activeFocusOnTab: true", qml)
+            self.assertIn("activeFocusOnTab: true", qml, name)
+            self.assertNotIn("activeFocusOnTab: count", qml, name)
+            self.assertRegex(qml, r"Accessible.name: .*count", name)
 
 if __name__ == "__main__":
     unittest.main()

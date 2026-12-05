@@ -75,10 +75,11 @@ ColumnLayout {
         spacing: 8
         model: appModel.diagnosticCodes
         objectName: "diagnosticCodeList"
-        activeFocusOnTab: count > 0
+        activeFocusOnTab: true
         keyNavigationEnabled: true
         Accessible.role: Accessible.List
-        Accessible.name: qsTr("Diagnostic codes")
+        Accessible.name: count ? qsTr("Diagnostic codes") : qsTr("Diagnostic codes, no results")
+        Accessible.focusable: true
         Keys.onPressed: event => {
             if (count === 0 || (event.key !== Qt.Key_Home && event.key !== Qt.Key_End))
                 return
@@ -164,10 +165,11 @@ ColumnLayout {
                 clip: true
                 spacing: 4
                 model: lookupDialog.results
-                activeFocusOnTab: count > 0
+                activeFocusOnTab: true
                 keyNavigationEnabled: true
                 Accessible.role: Accessible.List
-                Accessible.name: count ? "Code lookup results" : "Code lookup results, no matching codes"
+                Accessible.name: count ? qsTr("Code lookup results") : qsTr("Code lookup results, no matching codes")
+                Accessible.focusable: true
                 Keys.onPressed: event => {
                     if (count === 0 || (event.key !== Qt.Key_Home && event.key !== Qt.Key_End))
                         return

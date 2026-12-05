@@ -11,7 +11,7 @@ class AccessibleListFoundationTests(unittest.TestCase):
     def test_list_wrapper_exposes_semantics_and_keyboard_edges(self):
         qml = self.read("AccessibleListView.qml")
         self.assertIn("Accessible.role: Accessible.List", qml)
-        self.assertIn("activeFocusOnTab: count > 0", qml)
+        self.assertIn("activeFocusOnTab: true", qml)
         self.assertIn("keyNavigationEnabled: true", qml)
         self.assertIn("Qt.Key_Home", qml)
         self.assertIn("Qt.Key_End", qml)

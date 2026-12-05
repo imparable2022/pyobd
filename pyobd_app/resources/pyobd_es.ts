@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE TS>
 <TS version="2.1" language="es" sourcelanguage="en">
     <context>
@@ -67,6 +67,14 @@ Basado en el trabajo de Jure Poljsak, SeCons Ltd. y Charles Donour Sizemore</tra
         </message>
     </context>
     <context>
+        <name>AccessibleListView</name>
+        <message>
+            <location filename="../ui/AccessibleListView.qml" line="10" />
+            <source>%1, empty</source>
+            <translation>%1, sin contenido</translation>
+        </message>
+    </context>
+    <context>
         <name>AppModel</name>
         <message>
             <location filename="../app_model.py" line="75" />
@@ -127,17 +135,17 @@ Basado en el trabajo de Jure Poljsak, SeCons Ltd. y Charles Donour Sizemore</tra
             <translation>Bloqueado</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="314" />
+            <location filename="../app_model.py" line="315" />
             <source>DEMO MODE</source>
             <translation>MODO DEMOSTRACIÓN</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="387" />
+            <location filename="../app_model.py" line="388" />
             <source>All supported PIDs</source>
             <translation>Todos los PID compatibles</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="389" />
+            <location filename="../app_model.py" line="390" />
             <source>Paused</source>
             <translation>En pausa</translation>
         </message>
@@ -155,7 +163,7 @@ Basado en el trabajo de Jure Poljsak, SeCons Ltd. y Charles Donour Sizemore</tra
             <translation>En ejecución</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="394" />
+            <location filename="../app_model.py" line="396" />
             <source>Stopped</source>
             <translation>Detenido</translation>
         </message>
@@ -185,17 +193,17 @@ Basado en el trabajo de Jure Poljsak, SeCons Ltd. y Charles Donour Sizemore</tra
             <translation>Error de conexión</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="466" />
+            <location filename="../app_model.py" line="467" />
             <source>Previous connection is still shutting down</source>
             <translation>La conexión anterior aún se está cerrando</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="501" />
+            <location filename="../app_model.py" line="502" />
             <source>Connection is still shutting down</source>
             <translation>La conexión aún se está cerrando</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="602" />
+            <location filename="../app_model.py" line="603" />
             <source>Select at least one PID</source>
             <translation>Selecciona al menos un PID</translation>
         </message>
@@ -210,64 +218,64 @@ Basado en el trabajo de Jure Poljsak, SeCons Ltd. y Charles Donour Sizemore</tra
             <translation>Muestras guardadas: {}</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="645" />
+            <location filename="../app_model.py" line="646" />
             <source>Session renamed</source>
             <translation>Se cambió el nombre de la sesión</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="655" />
+            <location filename="../app_model.py" line="656" />
             <source>Session deleted</source>
             <translation>Se eliminó la sesión</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="665" />
+            <location filename="../app_model.py" line="666" />
             <source>Session exported</source>
             <translation>Se exportó la sesión</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="673" />
+            <location filename="../app_model.py" line="674" />
             <source>Disconnect from the vehicle before replaying a session</source>
             <translation>Desconecta el vehículo antes de reproducir una sesión</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="702" />
+            <location filename="../app_model.py" line="703" />
             <source>This session has no replayable PID data</source>
             <translation>Esta sesión no tiene datos de PID que se puedan reproducir</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="723" />
+            <location filename="../app_model.py" line="724" />
             <source>Replaying session</source>
             <translation>Reproduciendo la sesión</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="732" />
+            <location filename="../app_model.py" line="733" />
             <source>Replay stopped</source>
             <translation>Reproducción detenida</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="763" />
+            <location filename="../app_model.py" line="764" />
             <source>Replay complete</source>
             <translation>Reproducción finalizada</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="802" />
-            <location filename="../app_model.py" line="804" />
+            <location filename="../app_model.py" line="803" />
+            <location filename="../app_model.py" line="805" />
             <source>Checking for updates…</source>
             <translation>Buscando actualizaciones…</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="1261" />
-            <location filename="../app_model.py" line="1274" />
+            <location filename="../app_model.py" line="1262" />
+            <location filename="../app_model.py" line="1275" />
             <source>Dashboard name already exists</source>
             <translation>Ya existe un tablero con ese nombre</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="1290" />
+            <location filename="../app_model.py" line="1291" />
             <source>At least one dashboard is required</source>
             <translation>Debe quedar al menos un tablero</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="1326" />
+            <location filename="../app_model.py" line="1327" />
             <source>Dashboard exported</source>
             <translation>Se exportó el tablero</translation>
         </message>
@@ -315,7 +323,7 @@ Basado en el trabajo de Jure Poljsak, SeCons Ltd. y Charles Donour Sizemore</tra
             <translation>Se importó el tablero; paquetes bloqueados: {}</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="1405" />
+            <location filename="../app_model.py" line="1406" />
             <source>Dashboard imported</source>
             <translation>Se importó el tablero</translation>
         </message>
@@ -330,27 +338,27 @@ Basado en el trabajo de Jure Poljsak, SeCons Ltd. y Charles Donour Sizemore</tra
             <translation>Paquete del fabricante activado: {}</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="1500" />
+            <location filename="../app_model.py" line="1501" />
             <source>Vehicle profile added</source>
             <translation>Se agregó el perfil del vehículo</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="1519" />
+            <location filename="../app_model.py" line="1520" />
             <source>New profile</source>
             <translation>Nuevo perfil</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="1537" />
+            <location filename="../app_model.py" line="1538" />
             <source>Enter a four-digit year or leave it blank</source>
             <translation>Escribe un año de cuatro dígitos o deja el campo en blanco</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="1553" />
+            <location filename="../app_model.py" line="1554" />
             <source>Vehicle profile saved</source>
             <translation>Se guardó el perfil del vehículo</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="1567" />
+            <location filename="../app_model.py" line="1568" />
             <source>Vehicle profile deleted</source>
             <translation>Se eliminó el perfil del vehículo</translation>
         </message>
@@ -365,7 +373,7 @@ Basado en el trabajo de Jure Poljsak, SeCons Ltd. y Charles Donour Sizemore</tra
             <translation>No se pudieron buscar actualizaciones: </translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="1690" />
+            <location filename="../app_model.py" line="1691" />
             <source>No published release found</source>
             <translation>No se encontró ninguna versión publicada</translation>
         </message>
@@ -380,7 +388,7 @@ Basado en el trabajo de Jure Poljsak, SeCons Ltd. y Charles Donour Sizemore</tra
             <translation>pyOBD {} está actualizado</translation>
         </message>
         <message>
-            <location filename="../app_model.py" line="1772" />
+            <location filename="../app_model.py" line="1773" />
             <source>Selected automatically from the connected VIN</source>
             <translation>Perfil seleccionado automáticamente a partir del VIN conectado</translation>
         </message>
@@ -941,8 +949,8 @@ Basado en el trabajo de Jure Poljsak, SeCons Ltd. y Charles Donour Sizemore</tra
         </message>
         <message numerus="yes">
             <location filename="../ui/DiagnosticsPage.qml" line="37" />
-            <location filename="../ui/DiagnosticsPage.qml" line="156" />
-            <location filename="../ui/DiagnosticsPage.qml" line="159" />
+            <location filename="../ui/DiagnosticsPage.qml" line="157" />
+            <location filename="../ui/DiagnosticsPage.qml" line="160" />
             <source>%n code(s)</source>
             <translation>
                 <numerusform>%n código</numerusform>
@@ -955,30 +963,45 @@ Basado en el trabajo de Jure Poljsak, SeCons Ltd. y Charles Donour Sizemore</tra
             <translation>Códigos de diagnóstico</translation>
         </message>
         <message>
-            <location filename="../ui/DiagnosticsPage.qml" line="120" />
+            <location filename="../ui/DiagnosticsPage.qml" line="81" />
+            <source>Diagnostic codes, no results</source>
+            <translation>Códigos de falla, sin resultados</translation>
+        </message>
+        <message>
+            <location filename="../ui/DiagnosticsPage.qml" line="121" />
             <source>Clear diagnostic codes?</source>
             <translation>¿Borrar los códigos de falla?</translation>
         </message>
         <message>
-            <location filename="../ui/DiagnosticsPage.qml" line="124" />
+            <location filename="../ui/DiagnosticsPage.qml" line="125" />
             <source>This also resets readiness monitors and may remove freeze-frame data.</source>
             <translation>Esto también reinicia los monitores de emisiones y puede borrar las mediciones guardadas.</translation>
         </message>
         <message>
-            <location filename="../ui/DiagnosticsPage.qml" line="134" />
+            <location filename="../ui/DiagnosticsPage.qml" line="135" />
             <source>Diagnostic trouble code lookup</source>
             <translation>Consulta de códigos de falla</translation>
         </message>
         <message>
-            <location filename="../ui/DiagnosticsPage.qml" line="146" />
-            <location filename="../ui/DiagnosticsPage.qml" line="148" />
+            <location filename="../ui/DiagnosticsPage.qml" line="147" />
+            <location filename="../ui/DiagnosticsPage.qml" line="149" />
             <source>Search code or description</source>
             <translation>Buscar código o descripción</translation>
         </message>
         <message>
-            <location filename="../ui/DiagnosticsPage.qml" line="156" />
+            <location filename="../ui/DiagnosticsPage.qml" line="157" />
             <source>No matching codes</source>
             <translation>No hay códigos coincidentes</translation>
+        </message>
+        <message>
+            <location filename="../ui/DiagnosticsPage.qml" line="171" />
+            <source>Code lookup results</source>
+            <translation>Resultados de la búsqueda de códigos</translation>
+        </message>
+        <message>
+            <location filename="../ui/DiagnosticsPage.qml" line="171" />
+            <source>Code lookup results, no matching codes</source>
+            <translation>Resultados de la búsqueda de códigos, sin coincidencias</translation>
         </message>
     </context>
     <context>
@@ -1031,23 +1054,25 @@ Basado en el trabajo de Jure Poljsak, SeCons Ltd. y Charles Donour Sizemore</tra
             <source>Freeze frame values</source>
             <translation>Valores de mediciones guardadas</translation>
         </message>
+        <message>
+            <location filename="../ui/FreezeFramePage.qml" line="37" />
+            <source>Freeze frame values, no results</source>
+            <translation>Mediciones guardadas, sin resultados</translation>
+        </message>
     </context>
     <context>
         <name>GraphsPage</name>
         <message>
-            <location filename="../ui/GraphsPage.qml" line="41" />
             <location filename="../ui/GraphsPage.qml" line="41" />
             <source>percent</source>
             <translation>por ciento</translation>
         </message>
         <message>
             <location filename="../ui/GraphsPage.qml" line="42" />
-            <location filename="../ui/GraphsPage.qml" line="42" />
             <source>degrees Celsius</source>
             <translation>grados Celsius</translation>
         </message>
         <message>
-            <location filename="../ui/GraphsPage.qml" line="43" />
             <location filename="../ui/GraphsPage.qml" line="43" />
             <source>degrees Fahrenheit</source>
             <translation>grados Fahrenheit</translation>
@@ -1059,34 +1084,26 @@ Basado en el trabajo de Jure Poljsak, SeCons Ltd. y Charles Donour Sizemore</tra
         </message>
         <message>
             <location filename="../ui/GraphsPage.qml" line="45" />
-            <location filename="../ui/GraphsPage.qml" line="45" />
-            <location filename="../ui/GraphsPage.qml" line="46" />
             <location filename="../ui/GraphsPage.qml" line="46" />
             <source>kilometers per hour</source>
             <translation>kilómetros por hora</translation>
         </message>
         <message>
             <location filename="../ui/GraphsPage.qml" line="47" />
-            <location filename="../ui/GraphsPage.qml" line="47" />
-            <location filename="../ui/GraphsPage.qml" line="47" />
             <source>miles per hour</source>
             <translation>millas por hora</translation>
         </message>
         <message>
-            <location filename="../ui/GraphsPage.qml" line="48" />
-            <location filename="../ui/GraphsPage.qml" line="48" />
             <location filename="../ui/GraphsPage.qml" line="48" />
             <source>volts</source>
             <translation>voltios</translation>
         </message>
         <message>
             <location filename="../ui/GraphsPage.qml" line="49" />
-            <location filename="../ui/GraphsPage.qml" line="49" />
             <source>kilopascals</source>
             <translation>kilopascales</translation>
         </message>
         <message>
-            <location filename="../ui/GraphsPage.qml" line="50" />
             <location filename="../ui/GraphsPage.qml" line="50" />
             <source>pascals</source>
             <translation>pascales</translation>
@@ -1098,13 +1115,11 @@ Basado en el trabajo de Jure Poljsak, SeCons Ltd. y Charles Donour Sizemore</tra
         </message>
         <message>
             <location filename="../ui/GraphsPage.qml" line="52" />
-            <location filename="../ui/GraphsPage.qml" line="52" />
             <location filename="../ui/GraphsPage.qml" line="53" />
             <source>grams per second</source>
             <translation>gramos por segundo</translation>
         </message>
         <message>
-            <location filename="../ui/GraphsPage.qml" line="54" />
             <location filename="../ui/GraphsPage.qml" line="54" />
             <source>liters per hour</source>
             <translation>litros por hora</translation>
@@ -1313,37 +1328,42 @@ Basado en el trabajo de Jure Poljsak, SeCons Ltd. y Charles Donour Sizemore</tra
             <translation>Tabla de datos de gráficos</translation>
         </message>
         <message>
-            <location filename="../ui/GraphsPage.qml" line="553" />
+            <location filename="../ui/GraphsPage.qml" line="551" />
+            <source>Graph data table, no sensors selected</source>
+            <translation>Tabla de gráficos, sin sensores seleccionados</translation>
+        </message>
+        <message>
+            <location filename="../ui/GraphsPage.qml" line="554" />
             <source>Use the up and down arrows to move through sensors</source>
             <translation>Use las flechas arriba y abajo para recorrer los sensores</translation>
         </message>
         <message>
-            <location filename="../ui/GraphsPage.qml" line="554" />
+            <location filename="../ui/GraphsPage.qml" line="555" />
             <source>No sensors selected</source>
             <translation>No hay sensores seleccionados</translation>
         </message>
         <message>
-            <location filename="../ui/GraphsPage.qml" line="653" />
+            <location filename="../ui/GraphsPage.qml" line="654" />
             <source>View samples</source>
             <translation>Ver muestras</translation>
         </message>
         <message>
-            <location filename="../ui/GraphsPage.qml" line="656" />
+            <location filename="../ui/GraphsPage.qml" line="657" />
             <source>View samples for %1</source>
             <translation>Ver muestras de %1</translation>
         </message>
         <message>
-            <location filename="../ui/GraphsPage.qml" line="665" />
+            <location filename="../ui/GraphsPage.qml" line="666" />
             <source>Add a PID to display data</source>
             <translation>Agregue un PID para mostrar datos</translation>
         </message>
         <message>
-            <location filename="../ui/GraphsPage.qml" line="683" />
+            <location filename="../ui/GraphsPage.qml" line="684" />
             <source>Samples: %1</source>
             <translation>Muestras: %1</translation>
         </message>
         <message numerus="yes">
-            <location filename="../ui/GraphsPage.qml" line="693" />
+            <location filename="../ui/GraphsPage.qml" line="694" />
             <source>%n sample(s)</source>
             <translation>
                 <numerusform>%n muestra</numerusform>
@@ -1351,48 +1371,53 @@ Basado en el trabajo de Jure Poljsak, SeCons Ltd. y Charles Donour Sizemore</tra
             </translation>
         </message>
         <message>
-            <location filename="../ui/GraphsPage.qml" line="694" />
+            <location filename="../ui/GraphsPage.qml" line="695" />
             <source>No samples in the selected range</source>
             <translation>No hay muestras en el intervalo seleccionado</translation>
         </message>
         <message>
-            <location filename="../ui/GraphsPage.qml" line="706" />
+            <location filename="../ui/GraphsPage.qml" line="707" />
             <source>Samples for %1</source>
             <translation>Muestras de %1</translation>
         </message>
         <message>
-            <location filename="../ui/GraphsPage.qml" line="733" />
+            <location filename="../ui/GraphsPage.qml" line="707" />
+            <source>Samples for %1, no samples</source>
+            <translation>Muestras de %1, sin muestras</translation>
+        </message>
+        <message>
+            <location filename="../ui/GraphsPage.qml" line="735" />
             <source>%1 seconds ago</source>
             <translation>Hace %1 segundos</translation>
         </message>
         <message>
-            <location filename="../ui/GraphsPage.qml" line="758" />
+            <location filename="../ui/GraphsPage.qml" line="760" />
             <source>%1 s ago</source>
             <translation>Hace %1 s</translation>
         </message>
         <message>
-            <location filename="../ui/GraphsPage.qml" line="777" />
+            <location filename="../ui/GraphsPage.qml" line="779" />
             <source>Save graph preset</source>
             <translation>Guardar preajuste del gráfico</translation>
         </message>
         <message>
-            <location filename="../ui/GraphsPage.qml" line="782" />
-            <location filename="../ui/GraphsPage.qml" line="793" />
+            <location filename="../ui/GraphsPage.qml" line="784" />
+            <location filename="../ui/GraphsPage.qml" line="795" />
             <source>Preset name</source>
             <translation>Nombre del preajuste</translation>
         </message>
         <message>
-            <location filename="../ui/GraphsPage.qml" line="789" />
+            <location filename="../ui/GraphsPage.qml" line="791" />
             <source>Rename graph preset</source>
             <translation>Cambiar nombre del preajuste</translation>
         </message>
         <message>
-            <location filename="../ui/GraphsPage.qml" line="800" />
+            <location filename="../ui/GraphsPage.qml" line="802" />
             <source>Delete graph preset?</source>
             <translation>¿Eliminar el preajuste del gráfico?</translation>
         </message>
         <message>
-            <location filename="../ui/GraphsPage.qml" line="804" />
+            <location filename="../ui/GraphsPage.qml" line="806" />
             <source>Delete “%1”?</source>
             <translation>¿Eliminar «%1»?</translation>
         </message>
@@ -1509,44 +1534,49 @@ Basado en el trabajo de Jure Poljsak, SeCons Ltd. y Charles Donour Sizemore</tra
             <translation>Lecturas de sensores en vivo</translation>
         </message>
         <message>
-            <location filename="../ui/LiveDataPage.qml" line="115" />
-            <location filename="../ui/LiveDataPage.qml" line="268" />
+            <location filename="../ui/LiveDataPage.qml" line="113" />
+            <source>Live sensor readings, no results</source>
+            <translation>Datos en vivo de los sensores, sin resultados</translation>
+        </message>
+        <message>
+            <location filename="../ui/LiveDataPage.qml" line="116" />
+            <location filename="../ui/LiveDataPage.qml" line="269" />
             <source>No supported PIDs match this filter</source>
             <translation>Ningún PID compatible coincide con este filtro</translation>
         </message>
         <message>
-            <location filename="../ui/LiveDataPage.qml" line="115" />
-            <location filename="../ui/LiveDataPage.qml" line="268" />
+            <location filename="../ui/LiveDataPage.qml" line="116" />
+            <location filename="../ui/LiveDataPage.qml" line="269" />
             <source>Connect an adapter to view live data</source>
             <translation>Conecte un adaptador para ver datos en vivo</translation>
         </message>
         <message>
-            <location filename="../ui/LiveDataPage.qml" line="193" />
+            <location filename="../ui/LiveDataPage.qml" line="194" />
             <source>Select %1</source>
             <translation>Seleccionar %1</translation>
         </message>
         <message>
-            <location filename="../ui/LiveDataPage.qml" line="209" />
+            <location filename="../ui/LiveDataPage.qml" line="210" />
             <source>Favorite %1</source>
             <translation>Favorito %1</translation>
         </message>
         <message>
-            <location filename="../ui/LiveDataPage.qml" line="281" />
+            <location filename="../ui/LiveDataPage.qml" line="282" />
             <source>New live-data recording</source>
             <translation>Nueva grabación de datos en vivo</translation>
         </message>
         <message>
-            <location filename="../ui/LiveDataPage.qml" line="293" />
+            <location filename="../ui/LiveDataPage.qml" line="294" />
             <source>Recording name</source>
             <translation>Nombre de la grabación</translation>
         </message>
         <message>
-            <location filename="../ui/LiveDataPage.qml" line="299" />
+            <location filename="../ui/LiveDataPage.qml" line="300" />
             <source>Live Data Session</source>
             <translation>Sesión de datos en vivo</translation>
         </message>
         <message numerus="yes">
-            <location filename="../ui/LiveDataPage.qml" line="302" />
+            <location filename="../ui/LiveDataPage.qml" line="303" />
             <source>%n PID(s) will be recorded to CSV</source>
             <translation>
                 <numerusform>Se guardará %n PID en un archivo CSV</numerusform>
@@ -1822,37 +1852,37 @@ Basado en el trabajo de Jure Poljsak, SeCons Ltd. y Charles Donour Sizemore</tra
             <translation>Monitores de emisiones, sin resultados</translation>
         </message>
         <message>
-            <location filename="../ui/ReadinessPage.qml" line="214" />
+            <location filename="../ui/ReadinessPage.qml" line="215" />
             <source>Mode 06 misfire results are shown only for cylinder monitors supported by the vehicle.</source>
             <translation>El modo 06 solo muestra fallos de encendido de los cilindros cuyos monitores son compatibles con el vehículo.</translation>
         </message>
         <message>
-            <location filename="../ui/ReadinessPage.qml" line="233" />
+            <location filename="../ui/ReadinessPage.qml" line="234" />
             <source>Cylinder misfire results</source>
             <translation>Resultados de fallos de encendido por cilindro</translation>
         </message>
         <message>
-            <location filename="../ui/ReadinessPage.qml" line="233" />
+            <location filename="../ui/ReadinessPage.qml" line="234" />
             <source>Cylinder misfire results, no results</source>
             <translation>Resultados de fallos de encendido por cilindro, sin resultados</translation>
         </message>
         <message>
-            <location filename="../ui/ReadinessPage.qml" line="246" />
+            <location filename="../ui/ReadinessPage.qml" line="248" />
             <source>Cylinder %1, %2</source>
             <translation>Cilindro %1, %2</translation>
         </message>
         <message>
-            <location filename="../ui/ReadinessPage.qml" line="259" />
+            <location filename="../ui/ReadinessPage.qml" line="261" />
             <source>Cylinder </source>
             <translation>Cilindro </translation>
         </message>
         <message>
-            <location filename="../ui/ReadinessPage.qml" line="271" />
+            <location filename="../ui/ReadinessPage.qml" line="273" />
             <source>No supported per-cylinder misfire monitors</source>
             <translation>No hay monitores compatibles de fallos de encendido por cilindro</translation>
         </message>
         <message>
-            <location filename="../ui/ReadinessPage.qml" line="271" />
+            <location filename="../ui/ReadinessPage.qml" line="273" />
             <source>Connect to read misfire monitors</source>
             <translation>Conecta el vehículo para leer los monitores de fallos de encendido</translation>
         </message>
@@ -2173,6 +2203,11 @@ Basado en el trabajo de Jure Poljsak, SeCons Ltd. y Charles Donour Sizemore</tra
             <location filename="../ui/TracePage.qml" line="25" />
             <source>Trace</source>
             <translation>Registro técnico</translation>
+        </message>
+        <message>
+            <location filename="../ui/TracePage.qml" line="25" />
+            <source>Trace, no entries</source>
+            <translation>Registro técnico, sin entradas</translation>
         </message>
     </context>
     <context>

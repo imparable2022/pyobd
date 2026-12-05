@@ -19,10 +19,11 @@ ColumnLayout {
         Layout.margins: 18
         clip: true
         model: appModel.traceLines
-        activeFocusOnTab: count > 0
+        activeFocusOnTab: true
         keyNavigationEnabled: true
         Accessible.role: Accessible.List
-        Accessible.name: qsTr("Trace")
+        Accessible.name: count ? qsTr("Trace") : qsTr("Trace, no entries")
+        Accessible.focusable: true
         Keys.onPressed: event => {
             if (count === 0 || (event.key !== Qt.Key_Home && event.key !== Qt.Key_End))
                 return

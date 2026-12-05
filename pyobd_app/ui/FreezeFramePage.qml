@@ -31,10 +31,11 @@ ColumnLayout {
         ScrollBar.vertical: ScrollBar { policy: ScrollBar.AlwaysOn }
         model: appModel.freezeFrameResults
         objectName: "freezeFrameList"
-        activeFocusOnTab: count > 0
+        activeFocusOnTab: true
         keyNavigationEnabled: true
         Accessible.role: Accessible.List
-        Accessible.name: qsTr("Freeze frame values")
+        Accessible.name: count ? qsTr("Freeze frame values") : qsTr("Freeze frame values, no results")
+        Accessible.focusable: true
         Keys.onPressed: event => {
             if (count === 0 || (event.key !== Qt.Key_Home && event.key !== Qt.Key_End))
                 return
