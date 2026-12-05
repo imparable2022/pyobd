@@ -27,9 +27,9 @@ class GraphAccessibilityTests(unittest.TestCase):
         self.assertGreaterEqual(self.qml.count("Accessible.role: Accessible.Graphic"), 2)
 
     def test_view_selector_uses_the_agreed_labels(self):
-        self.assertIn('{label: "Gráficos", value: "graphs"}', self.qml)
-        self.assertIn('{label: "Tabla de datos", value: "table"}', self.qml)
-        self.assertIn('{label: "Ambos", value: "both"}', self.qml)
+        self.assertIn('{label: qsTr("Graphs"), value: "graphs"}', self.qml)
+        self.assertIn('{label: qsTr("Data table"), value: "table"}', self.qml)
+        self.assertIn('{label: qsTr("Both"), value: "both"}', self.qml)
         self.assertIn("appModel.set_graph_view_mode(currentValue)", self.qml)
 
     def test_data_table_exposes_one_semantic_row_per_pid(self):
@@ -57,10 +57,10 @@ class GraphAccessibilityTests(unittest.TestCase):
         self.assertIn('self._preferences["graph_view_mode"] = mode', self.model)
 
     def test_each_data_row_offers_accessible_sample_inspection(self):
-        self.assertIn('text: "Ver muestras"', self.qml)
+        self.assertIn('text: qsTr("View samples")', self.qml)
         self.assertIn('objectName: "graphSamplesDialog"', self.qml)
         self.assertIn('objectName: "graphSampleList"', self.qml)
-        self.assertIn('Accessible.name: "Hace " + modelData.age + " segundos"', self.qml)
+        self.assertIn('Accessible.name: qsTr("%1 seconds ago").arg(modelData.age)', self.qml)
         self.assertIn("def graph_sample_rows(self, pid, window_seconds):", self.model)
 
     def test_graph_focus_is_visually_indicated(self):

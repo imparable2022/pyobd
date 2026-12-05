@@ -11,7 +11,7 @@ dependencies = [
 ]
 
 name = "pyobd2"
-version = "3.1.1"
+version = "3.1.2"
 description = "A modern cross-platform OBD-II diagnostic application"
 authors = [{ "name" = "Jure Poljsak" }, { "name" = "Charles Donour Sizemore" }, { "name" = "FareBrothers, LLC" }]
 readme = "README.md"

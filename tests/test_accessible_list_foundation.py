@@ -25,17 +25,17 @@ class AccessibleListFoundationTests(unittest.TestCase):
 
     def test_sessions_read_as_complete_rows(self):
         qml = self.read("SessionsPage.qml")
-        self.assertIn('accessibleName: "Recorded sessions"', qml)
+        self.assertIn('accessibleName: qsTr("Recorded sessions")', qml)
         self.assertIn("delegate: AccessibleListItem", qml)
-        self.assertIn('"Duration " + root.durationLabel', qml)
+        self.assertIn('qsTr("Duration %1").arg(root.durationLabel', qml)
         self.assertIn("focus: ListView.isCurrentItem", qml)
         self.assertGreaterEqual(qml.count("Accessible.ignored: true"), 5)
 
     def test_vehicles_read_name_and_vin_as_one_row(self):
         qml = self.read("VehiclesPage.qml")
-        self.assertIn('accessibleName: "Saved vehicles"', qml)
+        self.assertIn('accessibleName: qsTr("Saved vehicles")', qml)
         self.assertIn("delegate: AccessibleListItem", qml)
-        self.assertIn('modelData.display_name + ", " + (modelData.vin || "No VIN")', qml)
+        self.assertIn('modelData.display_name + ", " + (modelData.vin || qsTr("No VIN"))', qml)
         self.assertGreaterEqual(qml.count("Accessible.ignored: true"), 2)
 
 if __name__ == "__main__":

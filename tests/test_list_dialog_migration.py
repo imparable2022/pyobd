@@ -12,7 +12,7 @@ class ListDialogMigrationTests(unittest.TestCase):
         qml = self.read("DashboardPage.qml")
         self.assertIn("opener: addGaugeButton", qml)
         self.assertIn("initialFocusItem: addGaugeList", qml)
-        self.assertIn('accessibleName: "Available dashboard gauges"', qml)
+        self.assertIn('accessibleName: qsTr("Available dashboard gauges")', qml)
         self.assertIn("delegate: AccessibleListItem", qml)
         self.assertIn('accessibleName: modelData.name + ", PID " + modelData.pid', qml)
 
@@ -20,7 +20,7 @@ class ListDialogMigrationTests(unittest.TestCase):
         qml = self.read("OverviewPage.qml")
         self.assertIn("opener: addOverviewWidgetButton", qml)
         self.assertIn("initialFocusItem: addWidgetList", qml)
-        self.assertIn('accessibleName: "Available Overview widgets"', qml)
+        self.assertIn('accessibleName: qsTr("Available Overview widgets")', qml)
         self.assertIn("delegate: AccessibleListItem", qml)
 
     def test_graph_samples_restore_focus_to_exact_opening_button(self):

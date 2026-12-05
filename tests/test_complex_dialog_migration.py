@@ -20,7 +20,7 @@ class ComplexDialogMigrationTests(unittest.TestCase):
         self.assertIn("initialStandardButton: Dialog.Cancel", qml)
         self.assertIn("opener: lookupButton", qml)
         self.assertIn("initialFocusItem: lookupSearch", qml)
-        self.assertIn('accessibleName: "Search code or description"', qml)
+        self.assertIn('accessibleName: qsTr("Search code or description")', qml)
 
     def test_recording_dialog_uses_shared_focus_contract(self):
         qml = self.read("LiveDataPage.qml")
