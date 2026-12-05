@@ -14,6 +14,9 @@ def catalog(language):
 
 
 def label(language, group, source):
+    if group == "freeze":
+        # Mode 02 reuses the Mode 01 descriptions with a "DTC " prefix.
+        return catalog(language).get("pid", {}).get(source[4:] if source.startswith("DTC ") else source, source)
     return catalog(language).get(group, {}).get(source, source)
 
 

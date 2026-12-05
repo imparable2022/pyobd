@@ -76,6 +76,258 @@
       "source": "Crankshaft Position - Camshaft Position Correlation",
       "translation": "Correlación entre las posiciones del cigüeñal y el árbol de levas"
     },
+    "P0026": {
+      "source": "Intake Valve Control Solenoid Circuit Range/Performance",
+      "translation": "Circuito del solenoide de control de la válvula de admisión: rango o rendimiento"
+    },
+    "P0027": {
+      "source": "Exhaust Valve Control Solenoid Circuit Range/Performance",
+      "translation": "Circuito del solenoide de control de la válvula de escape: rango o rendimiento"
+    },
+    "P0028": {
+      "source": "Intake Valve Control Solenoid Circuit Range/Performance",
+      "translation": "Circuito del solenoide de control de la válvula de admisión: rango o rendimiento"
+    },
+    "P0029": {
+      "source": "Exhaust Valve Control Solenoid Circuit Range/Performance",
+      "translation": "Circuito del solenoide de control de la válvula de escape: rango o rendimiento"
+    },
+    "P0030": {
+      "source": "HO2S Heater Control Circuit",
+      "translation": "Circuito de control del calefactor del sensor de oxígeno (HO2S)"
+    },
+    "P0031": {
+      "source": "HO2S Heater Control Circuit Low",
+      "translation": "Circuito de control del calefactor del sensor de oxígeno (HO2S): señal baja"
+    },
+    "P0032": {
+      "source": "HO2S Heater Control Circuit High",
+      "translation": "Circuito de control del calefactor del sensor de oxígeno (HO2S): señal alta"
+    },
+    "P0033": {
+      "source": "Turbo Charger Bypass Valve Control Circuit",
+      "translation": "Circuito de control de la válvula de derivación del turbocompresor"
+    },
+    "P0034": {
+      "source": "Turbo Charger Bypass Valve Control Circuit Low",
+      "translation": "Circuito de control de la válvula de derivación del turbocompresor: señal baja"
+    },
+    "P0035": {
+      "source": "Turbo Charger Bypass Valve Control Circuit High",
+      "translation": "Circuito de control de la válvula de derivación del turbocompresor: señal alta"
+    },
+    "P0036": {
+      "source": "HO2S Heater Control Circuit",
+      "translation": "Circuito de control del calefactor del sensor de oxígeno (HO2S)"
+    },
+    "P0037": {
+      "source": "HO2S Heater Control Circuit Low",
+      "translation": "Circuito de control del calefactor del sensor de oxígeno (HO2S): señal baja"
+    },
+    "P0038": {
+      "source": "HO2S Heater Control Circuit High",
+      "translation": "Circuito de control del calefactor del sensor de oxígeno (HO2S): señal alta"
+    },
+    "P0039": {
+      "source": "Turbo/Super Charger Bypass Valve Control Circuit Range/Performance",
+      "translation": "Circuito de control de la válvula de derivación de la sobrealimentación: rango o rendimiento"
+    },
+    "P0042": {
+      "source": "HO2S Heater Control Circuit",
+      "translation": "Circuito de control del calefactor del sensor de oxígeno (HO2S)"
+    },
+    "P0043": {
+      "source": "HO2S Heater Control Circuit Low",
+      "translation": "Circuito de control del calefactor del sensor de oxígeno (HO2S): señal baja"
+    },
+    "P0044": {
+      "source": "HO2S Heater Control Circuit High",
+      "translation": "Circuito de control del calefactor del sensor de oxígeno (HO2S): señal alta"
+    },
+    "P0050": {
+      "source": "HO2S Heater Control Circuit",
+      "translation": "Circuito de control del calefactor del sensor de oxígeno (HO2S)"
+    },
+    "P0051": {
+      "source": "HO2S Heater Control Circuit Low",
+      "translation": "Circuito de control del calefactor del sensor de oxígeno (HO2S): señal baja"
+    },
+    "P0052": {
+      "source": "HO2S Heater Control Circuit High",
+      "translation": "Circuito de control del calefactor del sensor de oxígeno (HO2S): señal alta"
+    },
+    "P0056": {
+      "source": "HO2S Heater Control Circuit",
+      "translation": "Circuito de control del calefactor del sensor de oxígeno (HO2S)"
+    },
+    "P0057": {
+      "source": "HO2S Heater Control Circuit Low",
+      "translation": "Circuito de control del calefactor del sensor de oxígeno (HO2S): señal baja"
+    },
+    "P0058": {
+      "source": "HO2S Heater Control Circuit High",
+      "translation": "Circuito de control del calefactor del sensor de oxígeno (HO2S): señal alta"
+    },
+    "P0062": {
+      "source": "HO2S Heater Control Circuit",
+      "translation": "Circuito de control del calefactor del sensor de oxígeno (HO2S)"
+    },
+    "P0063": {
+      "source": "HO2S Heater Control Circuit Low",
+      "translation": "Circuito de control del calefactor del sensor de oxígeno (HO2S): señal baja"
+    },
+    "P0064": {
+      "source": "HO2S Heater Control Circuit High",
+      "translation": "Circuito de control del calefactor del sensor de oxígeno (HO2S): señal alta"
+    },
+    "P0075": {
+      "source": "Intake Valve Control Solenoid Circuit",
+      "translation": "Circuito del solenoide de control de la válvula de admisión"
+    },
+    "P0076": {
+      "source": "Intake Valve Control Solenoid Circuit Low",
+      "translation": "Circuito del solenoide de control de la válvula de admisión: señal baja"
+    },
+    "P0077": {
+      "source": "Intake Valve Control Solenoid Circuit High",
+      "translation": "Circuito del solenoide de control de la válvula de admisión: señal alta"
+    },
+    "P0078": {
+      "source": "Exhaust Valve Control Solenoid Circuit",
+      "translation": "Circuito del solenoide de control de la válvula de escape"
+    },
+    "P0079": {
+      "source": "Exhaust Valve Control Solenoid Circuit Low",
+      "translation": "Circuito del solenoide de control de la válvula de escape: señal baja"
+    },
+    "P0080": {
+      "source": "Exhaust Valve Control Solenoid Circuit High",
+      "translation": "Circuito del solenoide de control de la válvula de escape: señal alta"
+    },
+    "P0081": {
+      "source": "Intake Valve Control Solenoid Circuit",
+      "translation": "Circuito del solenoide de control de la válvula de admisión"
+    },
+    "P0082": {
+      "source": "Intake Valve Control Solenoid Circuit Low",
+      "translation": "Circuito del solenoide de control de la válvula de admisión: señal baja"
+    },
+    "P0083": {
+      "source": "Intake Valve Control Solenoid Circuit High",
+      "translation": "Circuito del solenoide de control de la válvula de admisión: señal alta"
+    },
+    "P0084": {
+      "source": "Exhaust Valve Control Solenoid Circuit",
+      "translation": "Circuito del solenoide de control de la válvula de escape"
+    },
+    "P0085": {
+      "source": "Exhaust Valve Control Solenoid Circuit Low",
+      "translation": "Circuito del solenoide de control de la válvula de escape: señal baja"
+    },
+    "P0086": {
+      "source": "Exhaust Valve Control Solenoid Circuit High",
+      "translation": "Circuito del solenoide de control de la válvula de escape: señal alta"
+    },
+    "P0100": {
+      "source": "Mass or Volume Air Flow Circuit",
+      "translation": "Circuito de medición de masa o volumen de aire"
+    },
+    "P0101": {
+      "source": "Mass or Volume Air Flow Circuit Range/Performance",
+      "translation": "Circuito de medición de masa o volumen de aire: rango o rendimiento"
+    },
+    "P0102": {
+      "source": "Mass or Volume Air Flow Circuit Low Input",
+      "translation": "Circuito de medición de masa o volumen de aire: señal de entrada baja"
+    },
+    "P0103": {
+      "source": "Mass or Volume Air Flow Circuit High Input",
+      "translation": "Circuito de medición de masa o volumen de aire: señal de entrada alta"
+    },
+    "P0104": {
+      "source": "Mass or Volume Air Flow Circuit Intermittent",
+      "translation": "Circuito de medición de masa o volumen de aire: funcionamiento intermitente"
+    },
+    "P0105": {
+      "source": "Manifold Absolute Pressure/Barometric Pressure Circuit",
+      "translation": "Circuito de presión absoluta del colector o presión barométrica"
+    },
+    "P0106": {
+      "source": "Manifold Absolute Pressure/Barometric Pressure Circuit Range/Performance",
+      "translation": "Circuito de presión absoluta del colector o presión barométrica: rango o rendimiento"
+    },
+    "P0107": {
+      "source": "Manifold Absolute Pressure/Barometric Pressure Circuit Low Input",
+      "translation": "Circuito de presión absoluta del colector o presión barométrica: señal de entrada baja"
+    },
+    "P0108": {
+      "source": "Manifold Absolute Pressure/Barometric Pressure Circuit High Input",
+      "translation": "Circuito de presión absoluta del colector o presión barométrica: señal de entrada alta"
+    },
+    "P0109": {
+      "source": "Manifold Absolute Pressure/Barometric Pressure Circuit Intermittent",
+      "translation": "Circuito de presión absoluta del colector o presión barométrica: funcionamiento intermitente"
+    },
+    "P0110": {
+      "source": "Intake Air Temperature Sensor 1 Circuit",
+      "translation": "Circuito del sensor 1 de temperatura del aire de admisión"
+    },
+    "P0111": {
+      "source": "Intake Air Temperature Sensor 1 Circuit Range/Performance",
+      "translation": "Circuito del sensor 1 de temperatura del aire de admisión: rango o rendimiento"
+    },
+    "P0112": {
+      "source": "Intake Air Temperature Sensor 1 Circuit Low",
+      "translation": "Circuito del sensor 1 de temperatura del aire de admisión: señal baja"
+    },
+    "P0113": {
+      "source": "Intake Air Temperature Sensor 1 Circuit High",
+      "translation": "Circuito del sensor 1 de temperatura del aire de admisión: señal alta"
+    },
+    "P0114": {
+      "source": "Intake Air Temperature Sensor 1 Circuit Intermittent",
+      "translation": "Circuito del sensor 1 de temperatura del aire de admisión: funcionamiento intermitente"
+    },
+    "P0115": {
+      "source": "Engine Coolant Temperature Circuit",
+      "translation": "Circuito de temperatura del refrigerante del motor"
+    },
+    "P0116": {
+      "source": "Engine Coolant Temperature Circuit Range/Performance",
+      "translation": "Circuito de temperatura del refrigerante del motor: rango o rendimiento"
+    },
+    "P0117": {
+      "source": "Engine Coolant Temperature Circuit Low",
+      "translation": "Circuito de temperatura del refrigerante del motor: señal baja"
+    },
+    "P0118": {
+      "source": "Engine Coolant Temperature Circuit High",
+      "translation": "Circuito de temperatura del refrigerante del motor: señal alta"
+    },
+    "P0119": {
+      "source": "Engine Coolant Temperature Circuit Intermittent",
+      "translation": "Circuito de temperatura del refrigerante del motor: funcionamiento intermitente"
+    },
+    "P0120": {
+      "source": "Throttle/Pedal Position Sensor/Switch 'A' Circuit",
+      "translation": "Circuito A del sensor o interruptor de posición del acelerador o pedal"
+    },
+    "P0121": {
+      "source": "Throttle/Pedal Position Sensor/Switch 'A' Circuit Range/Performance",
+      "translation": "Circuito A del sensor o interruptor de posición del acelerador o pedal: rango o rendimiento"
+    },
+    "P0122": {
+      "source": "Throttle/Pedal Position Sensor/Switch 'A' Circuit Low",
+      "translation": "Circuito A del sensor o interruptor de posición del acelerador o pedal: señal baja"
+    },
+    "P0123": {
+      "source": "Throttle/Pedal Position Sensor/Switch 'A' Circuit High",
+      "translation": "Circuito A del sensor o interruptor de posición del acelerador o pedal: señal alta"
+    },
+    "P0124": {
+      "source": "Throttle/Pedal Position Sensor/Switch 'A' Circuit Intermittent",
+      "translation": "Circuito A del sensor o interruptor de posición del acelerador o pedal: funcionamiento intermitente"
+    },
     "P0170": {
       "source": "Fuel Trim",
       "translation": "Corrección de la mezcla de combustible"
@@ -99,6 +351,42 @@
     "P0175": {
       "source": "System Too Rich",
       "translation": "Mezcla demasiado rica"
+    },
+    "P0176": {
+      "source": "Fuel Composition Sensor Circuit",
+      "translation": "Circuito del sensor de composición del combustible"
+    },
+    "P0177": {
+      "source": "Fuel Composition Sensor Circuit Range/Performance",
+      "translation": "Circuito del sensor de composición del combustible: rango o rendimiento"
+    },
+    "P0178": {
+      "source": "Fuel Composition Sensor Circuit Low",
+      "translation": "Circuito del sensor de composición del combustible: señal baja"
+    },
+    "P0179": {
+      "source": "Fuel Composition Sensor Circuit High",
+      "translation": "Circuito del sensor de composición del combustible: señal alta"
+    },
+    "P0190": {
+      "source": "Fuel Rail Pressure Sensor Circuit",
+      "translation": "Circuito del sensor de presión del riel de combustible"
+    },
+    "P0191": {
+      "source": "Fuel Rail Pressure Sensor Circuit Range/Performance",
+      "translation": "Circuito del sensor de presión del riel de combustible: rango o rendimiento"
+    },
+    "P0192": {
+      "source": "Fuel Rail Pressure Sensor Circuit Low",
+      "translation": "Circuito del sensor de presión del riel de combustible: señal baja"
+    },
+    "P0193": {
+      "source": "Fuel Rail Pressure Sensor Circuit High",
+      "translation": "Circuito del sensor de presión del riel de combustible: señal alta"
+    },
+    "P0194": {
+      "source": "Fuel Rail Pressure Sensor Circuit Intermittent",
+      "translation": "Circuito del sensor de presión del riel de combustible: funcionamiento intermitente"
     },
     "P0200": {
       "source": "Injector Circuit/Open",
@@ -151,6 +439,170 @@
     "P0212": {
       "source": "Injector Circuit/Open - Cylinder 12",
       "translation": "Circuito del inyector abierto, cilindro 12"
+    },
+    "P0220": {
+      "source": "Throttle/Pedal Position Sensor/Switch 'B' Circuit",
+      "translation": "Circuito B del sensor o interruptor de posición del acelerador o pedal"
+    },
+    "P0221": {
+      "source": "Throttle/Pedal Position Sensor/Switch 'B' Circuit Range/Performance",
+      "translation": "Circuito B del sensor o interruptor de posición del acelerador o pedal: rango o rendimiento"
+    },
+    "P0222": {
+      "source": "Throttle/Pedal Position Sensor/Switch 'B' Circuit Low",
+      "translation": "Circuito B del sensor o interruptor de posición del acelerador o pedal: señal baja"
+    },
+    "P0223": {
+      "source": "Throttle/Pedal Position Sensor/Switch 'B' Circuit High",
+      "translation": "Circuito B del sensor o interruptor de posición del acelerador o pedal: señal alta"
+    },
+    "P0224": {
+      "source": "Throttle/Pedal Position Sensor/Switch 'B' Circuit Intermittent",
+      "translation": "Circuito B del sensor o interruptor de posición del acelerador o pedal: funcionamiento intermitente"
+    },
+    "P0261": {
+      "source": "Cylinder 1 Injector Circuit Low",
+      "translation": "Circuito del inyector del cilindro 1: señal baja"
+    },
+    "P0262": {
+      "source": "Cylinder 1 Injector Circuit High",
+      "translation": "Circuito del inyector del cilindro 1: señal alta"
+    },
+    "P0263": {
+      "source": "Cylinder 1 Contribution/Balance",
+      "translation": "Contribución o equilibrio del cilindro 1"
+    },
+    "P0264": {
+      "source": "Cylinder 2 Injector Circuit Low",
+      "translation": "Circuito del inyector del cilindro 2: señal baja"
+    },
+    "P0265": {
+      "source": "Cylinder 2 Injector Circuit High",
+      "translation": "Circuito del inyector del cilindro 2: señal alta"
+    },
+    "P0266": {
+      "source": "Cylinder 2 Contribution/Balance",
+      "translation": "Contribución o equilibrio del cilindro 2"
+    },
+    "P0267": {
+      "source": "Cylinder 3 Injector Circuit Low",
+      "translation": "Circuito del inyector del cilindro 3: señal baja"
+    },
+    "P0268": {
+      "source": "Cylinder 3 Injector Circuit High",
+      "translation": "Circuito del inyector del cilindro 3: señal alta"
+    },
+    "P0269": {
+      "source": "Cylinder 3 Contribution/Balance",
+      "translation": "Contribución o equilibrio del cilindro 3"
+    },
+    "P0270": {
+      "source": "Cylinder 4 Injector Circuit Low",
+      "translation": "Circuito del inyector del cilindro 4: señal baja"
+    },
+    "P0271": {
+      "source": "Cylinder 4 Injector Circuit High",
+      "translation": "Circuito del inyector del cilindro 4: señal alta"
+    },
+    "P0272": {
+      "source": "Cylinder 4 Contribution/Balance",
+      "translation": "Contribución o equilibrio del cilindro 4"
+    },
+    "P0273": {
+      "source": "Cylinder 5 Injector Circuit Low",
+      "translation": "Circuito del inyector del cilindro 5: señal baja"
+    },
+    "P0274": {
+      "source": "Cylinder 5 Injector Circuit High",
+      "translation": "Circuito del inyector del cilindro 5: señal alta"
+    },
+    "P0275": {
+      "source": "Cylinder 5 Contribution/Balance",
+      "translation": "Contribución o equilibrio del cilindro 5"
+    },
+    "P0276": {
+      "source": "Cylinder 6 Injector Circuit Low",
+      "translation": "Circuito del inyector del cilindro 6: señal baja"
+    },
+    "P0277": {
+      "source": "Cylinder 6 Injector Circuit High",
+      "translation": "Circuito del inyector del cilindro 6: señal alta"
+    },
+    "P0278": {
+      "source": "Cylinder 6 Contribution/Balance",
+      "translation": "Contribución o equilibrio del cilindro 6"
+    },
+    "P0279": {
+      "source": "Cylinder 7 Injector Circuit Low",
+      "translation": "Circuito del inyector del cilindro 7: señal baja"
+    },
+    "P0280": {
+      "source": "Cylinder 7 Injector Circuit High",
+      "translation": "Circuito del inyector del cilindro 7: señal alta"
+    },
+    "P0281": {
+      "source": "Cylinder 7 Contribution/Balance",
+      "translation": "Contribución o equilibrio del cilindro 7"
+    },
+    "P0282": {
+      "source": "Cylinder 8 Injector Circuit Low",
+      "translation": "Circuito del inyector del cilindro 8: señal baja"
+    },
+    "P0283": {
+      "source": "Cylinder 8 Injector Circuit High",
+      "translation": "Circuito del inyector del cilindro 8: señal alta"
+    },
+    "P0284": {
+      "source": "Cylinder 8 Contribution/Balance",
+      "translation": "Contribución o equilibrio del cilindro 8"
+    },
+    "P0285": {
+      "source": "Cylinder 9 Injector Circuit Low",
+      "translation": "Circuito del inyector del cilindro 9: señal baja"
+    },
+    "P0286": {
+      "source": "Cylinder 9 Injector Circuit High",
+      "translation": "Circuito del inyector del cilindro 9: señal alta"
+    },
+    "P0287": {
+      "source": "Cylinder 9 Contribution/Balance",
+      "translation": "Contribución o equilibrio del cilindro 9"
+    },
+    "P0288": {
+      "source": "Cylinder 10 Injector Circuit Low",
+      "translation": "Circuito del inyector del cilindro 10: señal baja"
+    },
+    "P0289": {
+      "source": "Cylinder 10 Injector Circuit High",
+      "translation": "Circuito del inyector del cilindro 10: señal alta"
+    },
+    "P0290": {
+      "source": "Cylinder 10 Contribution/Balance",
+      "translation": "Contribución o equilibrio del cilindro 10"
+    },
+    "P0291": {
+      "source": "Cylinder 11 Injector Circuit Low",
+      "translation": "Circuito del inyector del cilindro 11: señal baja"
+    },
+    "P0292": {
+      "source": "Cylinder 11 Injector Circuit High",
+      "translation": "Circuito del inyector del cilindro 11: señal alta"
+    },
+    "P0293": {
+      "source": "Cylinder 11 Contribution/Balance",
+      "translation": "Contribución o equilibrio del cilindro 11"
+    },
+    "P0294": {
+      "source": "Cylinder 12 Injector Circuit Low",
+      "translation": "Circuito del inyector del cilindro 12: señal baja"
+    },
+    "P0295": {
+      "source": "Cylinder 12 Injector Circuit High",
+      "translation": "Circuito del inyector del cilindro 12: señal alta"
+    },
+    "P0296": {
+      "source": "Cylinder 12 Contribution/Balance",
+      "translation": "Contribución o equilibrio del cilindro 12"
     },
     "P0297": {
       "source": "Vehicle Overspeed Condition",
@@ -216,9 +668,233 @@
       "source": "Cylinder 12 Misfire Detected",
       "translation": "Se detectó un fallo de encendido en el cilindro 12"
     },
+    "P0320": {
+      "source": "Ignition/Distributor Engine Speed Input Circuit",
+      "translation": "Circuito de entrada de velocidad del motor desde el encendido o distribuidor"
+    },
+    "P0321": {
+      "source": "Ignition/Distributor Engine Speed Input Circuit Range/Performance",
+      "translation": "Circuito de entrada de velocidad del motor desde el encendido o distribuidor: rango o rendimiento"
+    },
+    "P0322": {
+      "source": "Ignition/Distributor Engine Speed Input Circuit No Signal",
+      "translation": "Circuito de entrada de velocidad del motor desde el encendido o distribuidor: sin señal"
+    },
+    "P0323": {
+      "source": "Ignition/Distributor Engine Speed Input Circuit Intermittent",
+      "translation": "Circuito de entrada de velocidad del motor desde el encendido o distribuidor: funcionamiento intermitente"
+    },
     "P0324": {
       "source": "Knock Control System Error",
       "translation": "Error del sistema de control de detonación"
+    },
+    "P0325": {
+      "source": "Knock Sensor 1 Circuit",
+      "translation": "Circuito del sensor de detonación 1"
+    },
+    "P0326": {
+      "source": "Knock Sensor 1 Circuit Range/Performance",
+      "translation": "Circuito del sensor de detonación 1: rango o rendimiento"
+    },
+    "P0327": {
+      "source": "Knock Sensor 1 Circuit Low",
+      "translation": "Circuito del sensor de detonación 1: señal baja"
+    },
+    "P0328": {
+      "source": "Knock Sensor 1 Circuit High",
+      "translation": "Circuito del sensor de detonación 1: señal alta"
+    },
+    "P0329": {
+      "source": "Knock Sensor 1 Circuit Input Intermittent",
+      "translation": "Circuito del sensor de detonación 1: señal de entrada intermitente"
+    },
+    "P0330": {
+      "source": "Knock Sensor 2 Circuit",
+      "translation": "Circuito del sensor de detonación 2"
+    },
+    "P0331": {
+      "source": "Knock Sensor 2 Circuit Range/Performance",
+      "translation": "Circuito del sensor de detonación 2: rango o rendimiento"
+    },
+    "P0332": {
+      "source": "Knock Sensor 2 Circuit Low",
+      "translation": "Circuito del sensor de detonación 2: señal baja"
+    },
+    "P0333": {
+      "source": "Knock Sensor 2 Circuit High",
+      "translation": "Circuito del sensor de detonación 2: señal alta"
+    },
+    "P0334": {
+      "source": "Knock Sensor 2 Circuit Input Intermittent",
+      "translation": "Circuito del sensor de detonación 2: señal de entrada intermitente"
+    },
+    "P0335": {
+      "source": "Crankshaft Position Sensor 'A' Circuit",
+      "translation": "Circuito del sensor A de posición del cigüeñal"
+    },
+    "P0336": {
+      "source": "Crankshaft Position Sensor 'A' Circuit Range/Performance",
+      "translation": "Circuito del sensor A de posición del cigüeñal: rango o rendimiento"
+    },
+    "P0337": {
+      "source": "Crankshaft Position Sensor 'A' Circuit Low",
+      "translation": "Circuito del sensor A de posición del cigüeñal: señal baja"
+    },
+    "P0338": {
+      "source": "Crankshaft Position Sensor 'A' Circuit High",
+      "translation": "Circuito del sensor A de posición del cigüeñal: señal alta"
+    },
+    "P0339": {
+      "source": "Crankshaft Position Sensor 'A' Circuit Intermittent",
+      "translation": "Circuito del sensor A de posición del cigüeñal: funcionamiento intermitente"
+    },
+    "P0340": {
+      "source": "Camshaft Position Sensor 'A' Circuit",
+      "translation": "Circuito del sensor A de posición del árbol de levas"
+    },
+    "P0341": {
+      "source": "Camshaft Position Sensor 'A' Circuit Range/Performance",
+      "translation": "Circuito del sensor A de posición del árbol de levas: rango o rendimiento"
+    },
+    "P0342": {
+      "source": "Camshaft Position Sensor 'A' Circuit Low",
+      "translation": "Circuito del sensor A de posición del árbol de levas: señal baja"
+    },
+    "P0343": {
+      "source": "Camshaft Position Sensor 'A' Circuit High",
+      "translation": "Circuito del sensor A de posición del árbol de levas: señal alta"
+    },
+    "P0344": {
+      "source": "Camshaft Position Sensor 'A' Circuit Intermittent",
+      "translation": "Circuito del sensor A de posición del árbol de levas: funcionamiento intermitente"
+    },
+    "P0345": {
+      "source": "Camshaft Position Sensor 'A' Circuit",
+      "translation": "Circuito del sensor A de posición del árbol de levas"
+    },
+    "P0346": {
+      "source": "Camshaft Position Sensor 'A' Circuit Range/Performance",
+      "translation": "Circuito del sensor A de posición del árbol de levas: rango o rendimiento"
+    },
+    "P0347": {
+      "source": "Camshaft Position Sensor 'A' Circuit Low",
+      "translation": "Circuito del sensor A de posición del árbol de levas: señal baja"
+    },
+    "P0348": {
+      "source": "Camshaft Position Sensor 'A' Circuit High",
+      "translation": "Circuito del sensor A de posición del árbol de levas: señal alta"
+    },
+    "P0349": {
+      "source": "Camshaft Position Sensor 'A' Circuit Intermittent",
+      "translation": "Circuito del sensor A de posición del árbol de levas: funcionamiento intermitente"
+    },
+    "P0351": {
+      "source": "Ignition Coil 'A' Primary/Secondary Circuit",
+      "translation": "Circuito primario o secundario de la bobina de encendido A"
+    },
+    "P0352": {
+      "source": "Ignition Coil 'B' Primary/Secondary Circuit",
+      "translation": "Circuito primario o secundario de la bobina de encendido B"
+    },
+    "P0353": {
+      "source": "Ignition Coil 'C' Primary/Secondary Circuit",
+      "translation": "Circuito primario o secundario de la bobina de encendido C"
+    },
+    "P0354": {
+      "source": "Ignition Coil 'D' Primary/Secondary Circuit",
+      "translation": "Circuito primario o secundario de la bobina de encendido D"
+    },
+    "P0355": {
+      "source": "Ignition Coil 'E' Primary/Secondary Circuit",
+      "translation": "Circuito primario o secundario de la bobina de encendido E"
+    },
+    "P0356": {
+      "source": "Ignition Coil 'F' Primary/Secondary Circuit",
+      "translation": "Circuito primario o secundario de la bobina de encendido F"
+    },
+    "P0357": {
+      "source": "Ignition Coil 'G' Primary/Secondary Circuit",
+      "translation": "Circuito primario o secundario de la bobina de encendido G"
+    },
+    "P0358": {
+      "source": "Ignition Coil 'H' Primary/Secondary Circuit",
+      "translation": "Circuito primario o secundario de la bobina de encendido H"
+    },
+    "P0359": {
+      "source": "Ignition Coil 'I' Primary/Secondary Circuit",
+      "translation": "Circuito primario o secundario de la bobina de encendido I"
+    },
+    "P0360": {
+      "source": "Ignition Coil 'J' Primary/Secondary Circuit",
+      "translation": "Circuito primario o secundario de la bobina de encendido J"
+    },
+    "P0361": {
+      "source": "Ignition Coil 'K' Primary/Secondary Circuit",
+      "translation": "Circuito primario o secundario de la bobina de encendido K"
+    },
+    "P0362": {
+      "source": "Ignition Coil 'L' Primary/Secondary Circuit",
+      "translation": "Circuito primario o secundario de la bobina de encendido L"
+    },
+    "P0365": {
+      "source": "Camshaft Position Sensor 'B' Circuit",
+      "translation": "Circuito del sensor B de posición del árbol de levas"
+    },
+    "P0366": {
+      "source": "Camshaft Position Sensor 'B' Circuit Range/Performance",
+      "translation": "Circuito del sensor B de posición del árbol de levas: rango o rendimiento"
+    },
+    "P0367": {
+      "source": "Camshaft Position Sensor 'B' Circuit Low",
+      "translation": "Circuito del sensor B de posición del árbol de levas: señal baja"
+    },
+    "P0368": {
+      "source": "Camshaft Position Sensor 'B' Circuit High",
+      "translation": "Circuito del sensor B de posición del árbol de levas: señal alta"
+    },
+    "P0369": {
+      "source": "Camshaft Position Sensor 'B' Circuit Intermittent",
+      "translation": "Circuito del sensor B de posición del árbol de levas: funcionamiento intermitente"
+    },
+    "P0385": {
+      "source": "Crankshaft Position Sensor 'B' Circuit",
+      "translation": "Circuito del sensor B de posición del cigüeñal"
+    },
+    "P0386": {
+      "source": "Crankshaft Position Sensor 'B' Circuit Range/Performance",
+      "translation": "Circuito del sensor B de posición del cigüeñal: rango o rendimiento"
+    },
+    "P0387": {
+      "source": "Crankshaft Position Sensor 'B' Circuit Low",
+      "translation": "Circuito del sensor B de posición del cigüeñal: señal baja"
+    },
+    "P0388": {
+      "source": "Crankshaft Position Sensor 'B' Circuit High",
+      "translation": "Circuito del sensor B de posición del cigüeñal: señal alta"
+    },
+    "P0389": {
+      "source": "Crankshaft Position Sensor 'B' Circuit Intermittent",
+      "translation": "Circuito del sensor B de posición del cigüeñal: funcionamiento intermitente"
+    },
+    "P0390": {
+      "source": "Camshaft Position Sensor 'B' Circuit",
+      "translation": "Circuito del sensor B de posición del árbol de levas"
+    },
+    "P0391": {
+      "source": "Camshaft Position Sensor 'B' Circuit Range/Performance",
+      "translation": "Circuito del sensor B de posición del árbol de levas: rango o rendimiento"
+    },
+    "P0392": {
+      "source": "Camshaft Position Sensor 'B' Circuit Low",
+      "translation": "Circuito del sensor B de posición del árbol de levas: señal baja"
+    },
+    "P0393": {
+      "source": "Camshaft Position Sensor 'B' Circuit High",
+      "translation": "Circuito del sensor B de posición del árbol de levas: señal alta"
+    },
+    "P0394": {
+      "source": "Camshaft Position Sensor 'B' Circuit Intermittent",
+      "translation": "Circuito del sensor B de posición del árbol de levas: funcionamiento intermitente"
     },
     "P0400": {
       "source": "Exhaust Gas Recirculation Flow",
@@ -240,6 +916,26 @@
       "source": "Exhaust Gas Recirculation Control Circuit Range/Performance",
       "translation": "Circuito de control de la recirculación de gases de escape (EGR): rango o rendimiento"
     },
+    "P0405": {
+      "source": "Exhaust Gas Recirculation Sensor 'A' Circuit Low",
+      "translation": "Circuito del sensor A de recirculación de gases de escape (EGR): señal baja"
+    },
+    "P0406": {
+      "source": "Exhaust Gas Recirculation Sensor 'A' Circuit High",
+      "translation": "Circuito del sensor A de recirculación de gases de escape (EGR): señal alta"
+    },
+    "P0407": {
+      "source": "Exhaust Gas Recirculation Sensor 'B' Circuit Low",
+      "translation": "Circuito del sensor B de recirculación de gases de escape (EGR): señal baja"
+    },
+    "P0408": {
+      "source": "Exhaust Gas Recirculation Sensor 'B' Circuit High",
+      "translation": "Circuito del sensor B de recirculación de gases de escape (EGR): señal alta"
+    },
+    "P0409": {
+      "source": "Exhaust Gas Recirculation Sensor 'A' Circuit",
+      "translation": "Circuito del sensor A de recirculación de gases de escape (EGR)"
+    },
     "P0420": {
       "source": "Catalyst System Efficiency Below Threshold",
       "translation": "Eficiencia del catalizador por debajo del umbral"
@@ -259,6 +955,46 @@
     "P0424": {
       "source": "Heated Catalyst Temperature Below Threshold",
       "translation": "Temperatura del catalizador calefactado por debajo del umbral"
+    },
+    "P0425": {
+      "source": "Catalyst Temperature Sensor",
+      "translation": "Sensor de temperatura del catalizador"
+    },
+    "P0426": {
+      "source": "Catalyst Temperature Sensor Range/Performance",
+      "translation": "Sensor de temperatura del catalizador: rango o rendimiento"
+    },
+    "P0427": {
+      "source": "Catalyst Temperature Sensor Low",
+      "translation": "Sensor de temperatura del catalizador: señal baja"
+    },
+    "P0428": {
+      "source": "Catalyst Temperature Sensor High",
+      "translation": "Sensor de temperatura del catalizador: señal alta"
+    },
+    "P0429": {
+      "source": "Catalyst Heater Control Circuit",
+      "translation": "Circuito de control del calefactor del catalizador"
+    },
+    "P0435": {
+      "source": "Catalyst Temperature Sensor",
+      "translation": "Sensor de temperatura del catalizador"
+    },
+    "P0436": {
+      "source": "Catalyst Temperature Sensor Range/Performance",
+      "translation": "Sensor de temperatura del catalizador: rango o rendimiento"
+    },
+    "P0437": {
+      "source": "Catalyst Temperature Sensor Low",
+      "translation": "Sensor de temperatura del catalizador: señal baja"
+    },
+    "P0438": {
+      "source": "Catalyst Temperature Sensor High",
+      "translation": "Sensor de temperatura del catalizador: señal alta"
+    },
+    "P0439": {
+      "source": "Catalyst Heater Control Circuit",
+      "translation": "Circuito de control del calefactor del catalizador"
     },
     "P0440": {
       "source": "Evaporative Emission System",
@@ -300,6 +1036,26 @@
       "source": "Evaporative Emission System Vent Valve/Solenoid Circuit",
       "translation": "Circuito de la válvula o solenoide de ventilación del sistema EVAP"
     },
+    "P0450": {
+      "source": "Evaporative Emission System Pressure Sensor/Switch",
+      "translation": "Sensor o interruptor de presión del sistema EVAP"
+    },
+    "P0451": {
+      "source": "Evaporative Emission System Pressure Sensor/Switch Range/Performance",
+      "translation": "Sensor o interruptor de presión del sistema EVAP: rango o rendimiento"
+    },
+    "P0452": {
+      "source": "Evaporative Emission System Pressure Sensor/Switch Low",
+      "translation": "Sensor o interruptor de presión del sistema EVAP: señal baja"
+    },
+    "P0453": {
+      "source": "Evaporative Emission System Pressure Sensor/Switch High",
+      "translation": "Sensor o interruptor de presión del sistema EVAP: señal alta"
+    },
+    "P0454": {
+      "source": "Evaporative Emission System Pressure Sensor/Switch Intermittent",
+      "translation": "Sensor o interruptor de presión del sistema EVAP: funcionamiento intermitente"
+    },
     "P0455": {
       "source": "Evaporative Emission System Leak Detected (large leak)",
       "translation": "Se detectó una fuga grande en el sistema EVAP"
@@ -312,17 +1068,145 @@
       "source": "Evaporative Emission System Leak Detected (fuel cap loose/off)",
       "translation": "Se detectó una fuga en el sistema EVAP: tapa del depósito floja o ausente"
     },
+    "P0458": {
+      "source": "Evaporative Emission System Purge Control Valve Circuit Low",
+      "translation": "Circuito de la válvula de control de purga del sistema EVAP: señal baja"
+    },
+    "P0459": {
+      "source": "Evaporative Emission System Purge Control Valve Circuit High",
+      "translation": "Circuito de la válvula de control de purga del sistema EVAP: señal alta"
+    },
+    "P0486": {
+      "source": "Exhaust Gas Recirculation Sensor 'B' Circuit",
+      "translation": "Circuito del sensor B de recirculación de gases de escape (EGR)"
+    },
     "P0500": {
       "source": "Vehicle Speed Sensor 'A'",
       "translation": "Sensor de velocidad del vehículo A"
+    },
+    "P0520": {
+      "source": "Engine Oil Pressure Sensor/Switch Circuit",
+      "translation": "Circuito del sensor o interruptor de presión del aceite del motor"
     },
     "P0562": {
       "source": "System Voltage Low",
       "translation": "Voltaje bajo del sistema"
     },
+    "P0564": {
+      "source": "Cruise Control Multi-Function Input 'A' Circuit",
+      "translation": "Circuito A de entrada multifunción del control de crucero"
+    },
+    "P0571": {
+      "source": "Brake Switch 'A' Circuit",
+      "translation": "Circuito A del interruptor del freno"
+    },
+    "P0572": {
+      "source": "Brake Switch 'A' Circuit Low",
+      "translation": "Circuito A del interruptor del freno: señal baja"
+    },
+    "P0573": {
+      "source": "Brake Switch 'A' Circuit High",
+      "translation": "Circuito A del interruptor del freno: señal alta"
+    },
+    "P0579": {
+      "source": "Cruise Control Multi-Function Input 'A' Circuit Range/Performance",
+      "translation": "Circuito A de entrada multifunción del control de crucero: rango o rendimiento"
+    },
+    "P0580": {
+      "source": "Cruise Control Multi-Function Input 'A' Circuit Low",
+      "translation": "Circuito A de entrada multifunción del control de crucero: señal baja"
+    },
+    "P0581": {
+      "source": "Cruise Control Multi-Function Input 'A' Circuit High",
+      "translation": "Circuito A de entrada multifunción del control de crucero: señal alta"
+    },
     "P0700": {
       "source": "Transmission Control System (MIL Request)",
       "translation": "Sistema de control de la transmisión: solicitud de encendido del testigo MIL"
+    },
+    "P0704": {
+      "source": "Clutch Switch Input Circuit Malfunction",
+      "translation": "Circuito de entrada del interruptor del embrague: funcionamiento incorrecto"
+    },
+    "P0706": {
+      "source": "Transmission Range Sensor Circuit Range/Performance",
+      "translation": "Circuito del sensor de rango de la transmisión: rango o rendimiento"
+    },
+    "P0707": {
+      "source": "Transmission Range Sensor Circuit Low",
+      "translation": "Circuito del sensor de rango de la transmisión: señal baja"
+    },
+    "P0708": {
+      "source": "Transmission Range Sensor Circuit High",
+      "translation": "Circuito del sensor de rango de la transmisión: señal alta"
+    },
+    "P0709": {
+      "source": "Transmission Range Sensor Circuit Intermittent",
+      "translation": "Circuito del sensor de rango de la transmisión: funcionamiento intermitente"
+    },
+    "P0720": {
+      "source": "Output Speed Sensor Circuit",
+      "translation": "Circuito del sensor de velocidad de salida"
+    },
+    "P0721": {
+      "source": "Output Speed Sensor Circuit Range/Performance",
+      "translation": "Circuito del sensor de velocidad de salida: rango o rendimiento"
+    },
+    "P0722": {
+      "source": "Output Speed Sensor Circuit No Signal",
+      "translation": "Circuito del sensor de velocidad de salida: sin señal"
+    },
+    "P0723": {
+      "source": "Output Speed Sensor Circuit Intermittent",
+      "translation": "Circuito del sensor de velocidad de salida: funcionamiento intermitente"
+    },
+    "P0729": {
+      "source": "Gear 6 Incorrect Ratio",
+      "translation": "Relación incorrecta de la marcha 6"
+    },
+    "P0731": {
+      "source": "Gear 1 Incorrect Ratio",
+      "translation": "Relación incorrecta de la marcha 1"
+    },
+    "P0732": {
+      "source": "Gear 2 Incorrect Ratio",
+      "translation": "Relación incorrecta de la marcha 2"
+    },
+    "P0733": {
+      "source": "Gear 3 Incorrect Ratio",
+      "translation": "Relación incorrecta de la marcha 3"
+    },
+    "P0734": {
+      "source": "Gear 4 Incorrect Ratio",
+      "translation": "Relación incorrecta de la marcha 4"
+    },
+    "P0735": {
+      "source": "Gear 5 Incorrect Ratio",
+      "translation": "Relación incorrecta de la marcha 5"
+    },
+    "P0750": {
+      "source": "Shift Solenoid 'A'",
+      "translation": "Solenoide de cambio A"
+    },
+    "P0755": {
+      "source": "Shift Solenoid 'B'",
+      "translation": "Solenoide de cambio B"
+    },
+    "P0760": {
+      "source": "Shift Solenoid 'C'",
+      "translation": "Solenoide de cambio C"
+    },
+    "P0765": {
+      "source": "Shift Solenoid 'D'",
+      "translation": "Solenoide de cambio D"
+    },
+    "P0770": {
+      "source": "Shift Solenoid 'E'",
+      "translation": "Solenoide de cambio E"
+    },
+    "P2706": {
+      "source": "Shift Solenoid 'F'",
+      "translation": "Solenoide de cambio F"
     }
   },
   "monitor": {
@@ -343,16 +1227,49 @@
     "Secondary air system": "Sistema de aire secundario"
   },
   "pid": {
+    "02 Sensor 1 WR Lambda Current": "Corriente lambda del sensor de oxígeno 1 de banda ancha",
+    "02 Sensor 1 WR Lambda Voltage": "Voltaje lambda del sensor de oxígeno 1 de banda ancha",
+    "02 Sensor 2 WR Lambda Current": "Corriente lambda del sensor de oxígeno 2 de banda ancha",
+    "02 Sensor 2 WR Lambda Voltage": "Voltaje lambda del sensor de oxígeno 2 de banda ancha",
+    "02 Sensor 3 WR Lambda Current": "Corriente lambda del sensor de oxígeno 3 de banda ancha",
+    "02 Sensor 3 WR Lambda Voltage": "Voltaje lambda del sensor de oxígeno 3 de banda ancha",
+    "02 Sensor 4 WR Lambda Current": "Corriente lambda del sensor de oxígeno 4 de banda ancha",
+    "02 Sensor 4 WR Lambda Voltage": "Voltaje lambda del sensor de oxígeno 4 de banda ancha",
+    "02 Sensor 5 WR Lambda Current": "Corriente lambda del sensor de oxígeno 5 de banda ancha",
+    "02 Sensor 5 WR Lambda Voltage": "Voltaje lambda del sensor de oxígeno 5 de banda ancha",
+    "02 Sensor 6 WR Lambda Current": "Corriente lambda del sensor de oxígeno 6 de banda ancha",
+    "02 Sensor 6 WR Lambda Voltage": "Voltaje lambda del sensor de oxígeno 6 de banda ancha",
+    "02 Sensor 7 WR Lambda Current": "Corriente lambda del sensor de oxígeno 7 de banda ancha",
+    "02 Sensor 7 WR Lambda Voltage": "Voltaje lambda del sensor de oxígeno 7 de banda ancha",
+    "02 Sensor 8 WR Lambda Current": "Corriente lambda del sensor de oxígeno 8 de banda ancha",
+    "02 Sensor 8 WR Lambda Voltage": "Voltaje lambda del sensor de oxígeno 8 de banda ancha",
+    "Absolute Evap system Vapor Pressure": "Presión absoluta de vapor del sistema EVAP",
     "Absolute Load Value": "Valor absoluto de carga",
+    "Absolute load value": "Valor absoluto de carga",
+    "Absolute throttle position B": "Posición absoluta B de la mariposa del acelerador",
+    "Absolute throttle position C": "Posición absoluta C de la mariposa del acelerador",
+    "Accelerator pedal position D": "Posición D del pedal del acelerador",
+    "Accelerator pedal position E": "Posición E del pedal del acelerador",
+    "Accelerator pedal position F": "Posición F del pedal del acelerador",
     "Adapter Voltage": "Voltaje del adaptador",
     "Air Flow Rate (MAF)": "Caudal de aire (MAF)",
     "Ambient Air Temperature": "Temperatura del aire ambiente",
+    "Ambient air temperature": "Temperatura del aire ambiente",
+    "Auxiliary input status (power take off)": "Estado de la entrada auxiliar (toma de fuerza)",
     "Barometric Pressure": "Presión barométrica",
     "Calculated Engine Load": "Carga calculada del motor",
+    "Catalyst Temperature: Bank 1 - Sensor 1": "Temperatura del catalizador: banco 1, sensor 1",
+    "Catalyst Temperature: Bank 1 - Sensor 2": "Temperatura del catalizador: banco 1, sensor 2",
+    "Catalyst Temperature: Bank 2 - Sensor 1": "Temperatura del catalizador: banco 2, sensor 1",
+    "Catalyst Temperature: Bank 2 - Sensor 2": "Temperatura del catalizador: banco 2, sensor 2",
     "Commanded EGR": "Recirculación de gases de escape solicitada (EGR)",
     "Commanded Evaporative Purge": "Purga de vapores solicitada",
+    "Commanded equivalence ratio": "Relación de equivalencia solicitada",
+    "Commanded throttle actuator": "Posición solicitada del actuador de la mariposa",
     "Control Module Voltage": "Voltaje del módulo de control",
+    "Control module voltage": "Voltaje del módulo de control",
     "DTC that triggered the freeze frame": "Código de falla que activó la captura de mediciones",
+    "Designed emission requirements": "Requisitos de emisiones previstos por diseño",
     "Distance Traveled with MIL on": "Distancia recorrida con el testigo MIL encendido",
     "Distance traveled since codes cleared": "Distancia recorrida desde el borrado de códigos",
     "EGR Error": "Error de recirculación de gases de escape (EGR)",
@@ -360,6 +1277,10 @@
     "Engine Oil Temperature": "Temperatura del aceite del motor",
     "Engine RPM": "Revoluciones del motor (RPM)",
     "Engine Run Time": "Tiempo de funcionamiento del motor",
+    "Engine fuel rate": "Caudal de combustible del motor",
+    "Engine oil temperature": "Temperatura del aceite del motor",
+    "Ethanol Fuel Percent": "Porcentaje de etanol en el combustible",
+    "Evap system vapor pressure": "Presión de vapor del sistema EVAP",
     "Evaporative system vapor pressure": "Presión de vapor del sistema EVAP",
     "Fuel Level Input": "Nivel de combustible",
     "Fuel Pressure": "Presión de combustible",
@@ -367,10 +1288,18 @@
     "Fuel Rail Pressure (relative to vacuum)": "Presión del riel de combustible (relativa al vacío)",
     "Fuel Rate": "Caudal de combustible",
     "Fuel System Status": "Estado del sistema de combustible",
+    "Fuel Type": "Tipo de combustible",
+    "Fuel injection timing": "Sincronización de la inyección de combustible",
+    "Fuel rail pressure (absolute)": "Presión absoluta del riel de combustible",
+    "Hybrid battery pack remaining life": "Vida útil restante de la batería híbrida",
     "Intake Air Temp": "Temperatura del aire de admisión",
     "Intake Manifold Pressure": "Presión del colector de admisión",
     "Long Term Fuel Trim - Bank 1": "Corrección de combustible a largo plazo, banco 1",
     "Long Term Fuel Trim - Bank 2": "Corrección de combustible a largo plazo, banco 2",
+    "Long term secondary O2 trim - Bank 1": "Corrección secundaria de oxígeno a largo plazo, banco 1",
+    "Long term secondary O2 trim - Bank 2": "Corrección secundaria de oxígeno a largo plazo, banco 2",
+    "Maximum value for mass air flow sensor": "Valor máximo del sensor de caudal de aire (MAF)",
+    "Monitor status this drive cycle": "Estado de los monitores en este ciclo de manejo",
     "Number of warm-ups since codes cleared": "Ciclos de calentamiento desde el borrado de códigos",
     "O2 Sensors Present": "Sensores de oxígeno presentes",
     "O2 Sensors Present (alternate)": "Sensores de oxígeno presentes (alternativo)",
@@ -383,12 +1312,22 @@
     "O2: Bank 2 - Sensor 3 Voltage": "Voltaje del sensor de oxígeno 3, banco 2",
     "O2: Bank 2 - Sensor 4 Voltage": "Voltaje del sensor de oxígeno 4, banco 2",
     "OBD Standards Compliance": "Cumplimiento de normas OBD",
+    "Relative accelerator pedal position": "Posición relativa del pedal del acelerador",
+    "Relative throttle position": "Posición relativa de la mariposa del acelerador",
     "Secondary Air Status": "Estado del sistema de aire secundario",
     "Short Term Fuel Trim - Bank 1": "Corrección de combustible a corto plazo, banco 1",
     "Short Term Fuel Trim - Bank 2": "Corrección de combustible a corto plazo, banco 2",
+    "Short term secondary O2 trim - Bank 1": "Corrección secundaria de oxígeno a corto plazo, banco 1",
+    "Short term secondary O2 trim - Bank 2": "Corrección secundaria de oxígeno a corto plazo, banco 2",
     "Status since DTCs cleared": "Estado desde el último borrado de códigos de falla",
+    "Supported PIDs [01-20]": "PID compatibles [01-20]",
+    "Supported PIDs [21-40]": "PID compatibles [21-40]",
+    "Supported PIDs [41-60]": "PID compatibles [41-60]",
     "Throttle Position": "Posición de la mariposa del acelerador",
+    "Time run with MIL on": "Tiempo de funcionamiento con el testigo MIL encendido",
+    "Time since trouble codes cleared": "Tiempo desde el borrado de los códigos de falla",
     "Timing Advance": "Avance de encendido",
+    "Various Max values": "Valores máximos de varios parámetros",
     "Vehicle Speed": "Velocidad del vehículo"
   }
 }

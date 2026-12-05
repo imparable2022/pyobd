@@ -21,3 +21,13 @@ class TechnicalTextTest(unittest.TestCase):
         self.assertEqual(label("es", "pid", "Engine RPM"), "Revoluciones del motor (RPM)")
         self.assertEqual(label("en", "pid", "Engine RPM"), "Engine RPM")
         self.assertEqual(searchable("Cilíndro"), "cilindro")
+
+    def test_standard_sensor_catalog_has_spanish_names(self):
+        from obd import commands
+        for mode in (1, 2):
+            for command in commands[mode]:
+                if command:
+                    with self.subTest(pid=command.command):
+                        group = "pid" if mode == 1 else "freeze"
+                        self.assertNotEqual(label("es", group, command.desc), command.desc)
+                        self.assertEqual(label("en", group, command.desc), command.desc)

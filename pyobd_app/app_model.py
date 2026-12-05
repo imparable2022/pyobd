@@ -277,7 +277,7 @@ class AppModel(QObject):
 
     @Property("QVariantList", notify=diagnosticsChanged)
     def freezeFrameResults(self):
-        return [dict(row, name=label(self._language, "pid", row["name"])) for row in self._freeze_frame]
+        return [dict(row, name=label(self._language, "freeze", row["name"])) for row in self._freeze_frame]
 
     @Property("QVariantList", notify=profileChanged)
     def vehicleProfiles(self):
