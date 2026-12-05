@@ -1,7 +1,7 @@
 """Expose the sidebar's actual selection through Qt's supported selection API."""
 
 from PySide6.QtCore import QPointF, QRect, qVersion
-from PySide6.QtGui import QAccessible, QAccessibleObject
+from PySide6.QtGui import QAccessible, QAccessibleEvent, QAccessibleObject
 from PySide6.QtQuick import QQuickItem
 
 try:
@@ -133,3 +133,12 @@ def install_sidebar(window):
     # Keep the Python virtual overrides reachable for the lifetime of this window.
     window._pyobd_sidebar_accessible = AccessibleSidebar(item, parent_object or window)
     QAccessible.registerAccessibleInterface(window._pyobd_sidebar_accessible)
+
+    def report_selection(tab):
+        child = QAccessible.queryAccessibleInterface(tab)
+        if child is not None and child.state().selected:
+            # Qt's Windows bridge converts SelectionAdd to ElementSelected.
+            # This reports a real selection change without pretending focus moved.
+            QAccessible.updateAccessibility(QAccessibleEvent(tab, QAccessible.Event.SelectionAdd))
+
+    item.tabOpened.connect(report_selection)

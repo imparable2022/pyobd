@@ -187,12 +187,12 @@ def record(stage, **details):
     (OUT / "speech.json").write_text(json.dumps(records, indent=2), encoding="utf-8")
 
 
-def press(stage, keys):
+def press(stage, keys, minimum_observation=0.65):
     spy = NvdaLib.getSpyLib()
     spy.wait_for_speech_to_finish()
     start = spy.get_next_speech_index()
     spy.emulateKeyPress(keys, blockUntilProcessed=False)
-    time.sleep(0.65)
+    time.sleep(minimum_observation)
     spy.wait_for_speech_to_finish()
     speech = str(spy.get_speech_at_index_until_now(start))
     record(stage, keys=keys, speech=speech)
@@ -675,9 +675,9 @@ def verify_tab_selection():
     before = snapshot("Overview has focus", "Overview")
     moved_speech = press("Tab to Dashboard without opening it", "tab")
     moved = snapshot("Dashboard has focus; Overview is still open", "Overview")
-    press("open Dashboard with Enter", "enter")
-    after_speech = press("read Dashboard after Enter", "NVDA+tab")
+    after_speech = press("open Dashboard with Enter", "enter", minimum_observation=4.0)
     after = snapshot("Dashboard is now open", "Dashboard")
+    reported = press("read Dashboard after Enter", "NVDA+tab", minimum_observation=4.0)
 
     assert before == {"Overview": {"focused": True, "selected": True},
                       "Dashboard": {"focused": False, "selected": False}}, before
@@ -687,7 +687,10 @@ def verify_tab_selection():
     assert is_tab("Dashboard", moved_speech) and not says_selected(moved_speech), moved_speech
     assert after == {"Overview": {"focused": False, "selected": False},
                      "Dashboard": {"focused": True, "selected": True}}, after
-    assert is_tab("Dashboard", after_speech) and says_selected(after_speech), after_speech
+    assert says_selected(after_speech), f"Enter did not announce selection: {after_speech!r}"
+    assert is_tab("Dashboard", reported) and says_selected(reported), (
+        f"NVDA focus report after Enter: {reported!r}"
+    )
 
 
 def stop_demo():

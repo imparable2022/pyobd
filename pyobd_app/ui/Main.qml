@@ -67,6 +67,7 @@ ApplicationWindow {
                     Accessible.role: Accessible.PageTabList
                     readonly property string tabListName: qsTr("Navigation")
                     Accessible.name: tabListName
+                    signal tabOpened(QtObject tab)
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     clip: true
@@ -90,8 +91,11 @@ ApplicationWindow {
                         Accessible.focusable: true
                         Accessible.focused: activeFocus
                         function activateTab() {
+                            const wasOpen = appModel.page === modelData
                             if (modelData === "Settings") appModel.open_settings("General")
                             else appModel.select_page(modelData)
+                            if (!wasOpen && appModel.page === modelData)
+                                navigationList.tabOpened(navigationButton)
                         }
                         onClicked: activateTab()
                         Keys.onPressed: event => {
