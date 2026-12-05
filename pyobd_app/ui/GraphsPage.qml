@@ -113,7 +113,7 @@ ColumnLayout {
             anchors.margins: 12
             RowLayout {
                 Layout.fillWidth: true
-                Label { text: "Add live graph"; font.bold: true; color: "#172033" }
+                Label { text: qsTr("Add live graph"); font.bold: true; color: "#172033" }
                 ComboBox {
                     id: pidSelector
                     Layout.preferredWidth: 320
@@ -121,7 +121,7 @@ ColumnLayout {
                     textRole: "name"
                     valueRole: "pid"
                 }
-                Button { text: "Add"; onClicked: root.addGraph(pidSelector.currentValue) }
+                Button { text: qsTr("Add"); onClicked: root.addGraph(pidSelector.currentValue) }
                 Button {
                     text: root.paused ? "Resume" : "Pause"
                     enabled: root.graphPids.length > 0
@@ -137,7 +137,7 @@ ColumnLayout {
             }
             RowLayout {
                 Layout.fillWidth: true
-                Label { text: "Preset"; color: "#64748b" }
+                Label { text: qsTr("Preset"); color: "#64748b" }
                 ComboBox {
                     id: presetChoice
                     Layout.preferredWidth: 220
@@ -151,11 +151,11 @@ ColumnLayout {
                         }
                     }
                 }
-                Button { text: "Save as"; enabled: root.graphPids.length > 0; onClicked: savePresetDialog.open() }
-                Button { text: "Rename"; enabled: appModel.currentGraphPreset.length > 0; onClicked: { presetName.text = appModel.currentGraphPreset; renamePresetDialog.open() } }
-                Button { text: "Delete"; enabled: appModel.currentGraphPreset.length > 0; onClicked: deletePresetDialog.open() }
+                Button { text: qsTr("Save as"); enabled: root.graphPids.length > 0; onClicked: savePresetDialog.open() }
+                Button { text: qsTr("Rename"); enabled: appModel.currentGraphPreset.length > 0; onClicked: { presetName.text = appModel.currentGraphPreset; renamePresetDialog.open() } }
+                Button { text: qsTr("Delete"); enabled: appModel.currentGraphPreset.length > 0; onClicked: deletePresetDialog.open() }
                 Item { Layout.fillWidth: true }
-                Label { text: "Time range"; color: "#64748b" }
+                Label { text: qsTr("Time range"); color: "#64748b" }
                 ComboBox {
                     id: timeWindow
                     textRole: "label"
@@ -195,7 +195,7 @@ ColumnLayout {
                 ColumnLayout {
                     anchors.fill: parent
                     anchors.margins: 16
-                    Label { text: "Relative scale per PID"; color: "#64748b" }
+                    Label { text: qsTr("Relative scale per PID"); color: "#64748b" }
                     Flow {
                         Layout.fillWidth: true
                         spacing: 14
@@ -311,7 +311,7 @@ ColumnLayout {
                                 font.bold: true
                                 color: "#172033"
                             }
-                            Button { text: "Remove"; onClicked: root.removeGraph(index) }
+                            Button { text: qsTr("Remove"); onClicked: root.removeGraph(index) }
                         }
 
                         Item {
@@ -377,7 +377,7 @@ ColumnLayout {
                 visible: root.graphPids.length === 0
                 width: graphFlow.width
                 height: 180
-                text: "Add a PID above to create a live graph"
+                text: qsTr("Add a PID above to create a live graph")
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
                 color: "#64748b"
@@ -388,26 +388,26 @@ ColumnLayout {
     Dialog {
         id: savePresetDialog
         anchors.centerIn: Overlay.overlay
-        title: "Save graph preset"
+        title: qsTr("Save graph preset")
         modal: true
         standardButtons: Dialog.Cancel | Dialog.Save
         onOpened: savePresetName.text = ""
         onAccepted: appModel.save_graph_preset(savePresetName.text)
-        TextField { id: savePresetName; width: 320; placeholderText: "Preset name" }
+        TextField { id: savePresetName; width: 320; placeholderText: qsTr("Preset name") }
     }
     Dialog {
         id: renamePresetDialog
         anchors.centerIn: Overlay.overlay
-        title: "Rename graph preset"
+        title: qsTr("Rename graph preset")
         modal: true
         standardButtons: Dialog.Cancel | Dialog.Save
         onAccepted: appModel.rename_graph_preset(presetName.text)
-        TextField { id: presetName; width: 320; placeholderText: "Preset name" }
+        TextField { id: presetName; width: 320; placeholderText: qsTr("Preset name") }
     }
     Dialog {
         id: deletePresetDialog
         anchors.centerIn: Overlay.overlay
-        title: "Delete graph preset?"
+        title: qsTr("Delete graph preset?")
         modal: true
         standardButtons: Dialog.Cancel | Dialog.Ok
         onAccepted: appModel.delete_graph_preset()

@@ -34,7 +34,7 @@ ColumnLayout {
             Layout.fillWidth: true
         }
         Button {
-            text: "Refresh"
+            text: qsTr("Refresh")
             highlighted: true
             enabled: appModel.connected
             onClicked: tabs.currentIndex === 0 ? appModel.refresh_readiness() : appModel.refresh_misfire()
@@ -46,8 +46,8 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.leftMargin: 18
         Layout.rightMargin: 18
-        TabButton { text: "Readiness" }
-        TabButton { text: "Misfire Results"; onClicked: if (appModel.connected) appModel.refresh_misfire() }
+        TabButton { text: qsTr("Readiness") }
+        TabButton { text: qsTr("Misfire Results"); onClicked: if (appModel.connected) appModel.refresh_misfire() }
     }
 
     StackLayout {
@@ -84,7 +84,7 @@ ColumnLayout {
                 }
             }
             Label {
-                text: "Readiness shows which emissions monitors have completed. Clearing diagnostic codes resets readiness."
+                text: qsTr("Readiness shows which emissions monitors have completed. Clearing diagnostic codes resets readiness.")
                 color: "#64748b"
                 Layout.fillWidth: true
                 Layout.leftMargin: 18
@@ -126,7 +126,7 @@ ColumnLayout {
 
         ColumnLayout {
             Label {
-                text: "Mode 06 misfire results are shown only for cylinder monitors supported by the vehicle."
+                text: qsTr("Mode 06 misfire results are shown only for cylinder monitors supported by the vehicle.")
                 color: "#64748b"
                 Layout.fillWidth: true
                 Layout.margins: 18
@@ -152,7 +152,7 @@ ColumnLayout {
                     RowLayout {
                         anchors.fill: parent
                         anchors.margins: 14
-                        Label { text: "Cylinder " + modelData.cylinder; font.bold: true; color: "#172033"; Layout.fillWidth: true }
+                        Label { text: qsTr("Cylinder ") + modelData.cylinder; font.bold: true; color: "#172033"; Layout.fillWidth: true }
                         Label {
                             text: modelData.result
                             font.bold: true

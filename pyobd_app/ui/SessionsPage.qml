@@ -22,10 +22,10 @@ ColumnLayout {
         Label { text: appModel.recordedSessions.length + " recorded sessions"; color: "#64748b"; Layout.fillWidth: true }
         Label { text: appModel.replayStatus; color: "#64748b" }
         Button { text: appModel.replayActive ? "Stop" : "Replay"; enabled: appModel.replayActive || !!selectedSession.csv_path; onClicked: appModel.replayActive ? appModel.stop_session_replay() : appModel.start_session_replay(selectedSession.csv_path) }
-        Button { text: "Rename"; enabled: !!selectedSession.csv_path; onClicked: { renameField.text = selectedSession.name || ""; renameDialog.open() } }
-        Button { text: "Export"; enabled: !!selectedSession.csv_path; onClicked: exportDialog.open() }
-        Button { text: "Delete"; enabled: !!selectedSession.csv_path; onClicked: deleteDialog.open() }
-        Button { text: "Open folder"; onClicked: appModel.open_app_link("recordings") }
+        Button { text: qsTr("Rename"); enabled: !!selectedSession.csv_path; onClicked: { renameField.text = selectedSession.name || ""; renameDialog.open() } }
+        Button { text: qsTr("Export"); enabled: !!selectedSession.csv_path; onClicked: exportDialog.open() }
+        Button { text: qsTr("Delete"); enabled: !!selectedSession.csv_path; onClicked: deleteDialog.open() }
+        Button { text: qsTr("Open folder"); onClicked: appModel.open_app_link("recordings") }
     }
 
     Rectangle {
@@ -38,11 +38,11 @@ ColumnLayout {
             anchors.fill: parent
             anchors.leftMargin: 14
             anchors.rightMargin: 14
-            Label { text: "Session"; Layout.fillWidth: true; font.bold: true; color: "#64748b" }
-            Label { text: "Vehicle"; Layout.preferredWidth: 170; font.bold: true; color: "#64748b" }
-            Label { text: "Recorded"; Layout.preferredWidth: 190; font.bold: true; color: "#64748b" }
-            Label { text: "Samples"; Layout.preferredWidth: 80; font.bold: true; color: "#64748b"; horizontalAlignment: Text.AlignRight }
-            Label { text: "Duration"; Layout.preferredWidth: 90; font.bold: true; color: "#64748b"; horizontalAlignment: Text.AlignRight }
+            Label { text: qsTr("Session"); Layout.fillWidth: true; font.bold: true; color: "#64748b" }
+            Label { text: qsTr("Vehicle"); Layout.preferredWidth: 170; font.bold: true; color: "#64748b" }
+            Label { text: qsTr("Recorded"); Layout.preferredWidth: 190; font.bold: true; color: "#64748b" }
+            Label { text: qsTr("Samples"); Layout.preferredWidth: 80; font.bold: true; color: "#64748b"; horizontalAlignment: Text.AlignRight }
+            Label { text: qsTr("Duration"); Layout.preferredWidth: 90; font.bold: true; color: "#64748b"; horizontalAlignment: Text.AlignRight }
         }
     }
 
@@ -77,7 +77,7 @@ ColumnLayout {
     Dialog {
         id: renameDialog
         anchors.centerIn: Overlay.overlay
-        title: "Rename session"
+        title: qsTr("Rename session")
         modal: true
         standardButtons: Dialog.Save | Dialog.Cancel
         onAccepted: appModel.rename_session(root.selectedSession.csv_path, renameField.text)
@@ -86,7 +86,7 @@ ColumnLayout {
     Dialog {
         id: deleteDialog
         anchors.centerIn: Overlay.overlay
-        title: "Delete session?"
+        title: qsTr("Delete session?")
         modal: true
         standardButtons: Dialog.Yes | Dialog.No
         onAccepted: { appModel.delete_session(root.selectedSession.csv_path); root.selectedSession = ({}) }
@@ -94,7 +94,7 @@ ColumnLayout {
     }
     FileDialog {
         id: exportDialog
-        title: "Export recorded session"
+        title: qsTr("Export recorded session")
         fileMode: FileDialog.SaveFile
         defaultSuffix: "csv"
         nameFilters: ["CSV files (*.csv)"]

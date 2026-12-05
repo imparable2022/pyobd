@@ -61,9 +61,9 @@ ColumnLayout {
                     currentIndex: Math.max(0, appModel.dashboardNames.indexOf(appModel.currentDashboard))
                     onActivated: appModel.select_dashboard(currentText)
                 }
-                Button { text: "New"; onClicked: newDashboardDialog.open() }
-                Button { text: "Rename"; onClicked: { renameDashboardName.text = appModel.currentDashboard; renameDashboardDialog.open() } }
-                Button { text: "Delete"; enabled: appModel.dashboardNames.length > 1; onClicked: deleteDashboardDialog.open() }
+                Button { text: qsTr("New"); onClicked: newDashboardDialog.open() }
+                Button { text: qsTr("Rename"); onClicked: { renameDashboardName.text = appModel.currentDashboard; renameDashboardDialog.open() } }
+                Button { text: qsTr("Delete"); enabled: appModel.dashboardNames.length > 1; onClicked: deleteDashboardDialog.open() }
                 Button { text: root.editing ? "Done" : "Edit Dashboard"; onClicked: root.editing = !root.editing }
                 Item { Layout.fillWidth: true }
                 Label { text: appModel.dashboardMessage; color: "#64748b"; elide: Text.ElideRight }
@@ -71,13 +71,13 @@ ColumnLayout {
             RowLayout {
                 visible: root.editing
                 Layout.fillWidth: true
-                Button { text: "Add gauge"; onClicked: addDialog.open() }
-                Button { text: "Clear all"; enabled: appModel.dashboardWidgets.length > 0; onClicked: clearDashboardDialog.open() }
-                Button { text: "Import"; onClicked: importDialog.open() }
-                Button { text: "Export"; onClicked: exportDialog.open() }
-                Button { text: "Restore"; onClicked: appModel.restore_dashboard() }
+                Button { text: qsTr("Add gauge"); onClicked: addDialog.open() }
+                Button { text: qsTr("Clear all"); enabled: appModel.dashboardWidgets.length > 0; onClicked: clearDashboardDialog.open() }
+                Button { text: qsTr("Import"); onClicked: importDialog.open() }
+                Button { text: qsTr("Export"); onClicked: exportDialog.open() }
+                Button { text: qsTr("Restore"); onClicked: appModel.restore_dashboard() }
                 Item { Layout.fillWidth: true }
-                Label { text: "Drag to move · use the blue corner to resize"; color: "#64748b" }
+                Label { text: qsTr("Drag to move · use the blue corner to resize"); color: "#64748b" }
             }
         }
     }
@@ -175,10 +175,10 @@ ColumnLayout {
                             Item { visible: card.shape === "circle"; Layout.fillWidth: true }
                             ToolButton {
                                 visible: root.editing
-                                text: "Edit"
+                                text: qsTr("Edit")
                                 Layout.preferredWidth: 52
                                 ToolTip.visible: hovered
-                                ToolTip.text: "Gauge properties"
+                                ToolTip.text: qsTr("Gauge properties")
                                 onClicked: root.openProperties(card)
                             }
                             ToolButton {
@@ -186,7 +186,7 @@ ColumnLayout {
                                 text: "×"
                                 Layout.preferredWidth: 34
                                 ToolTip.visible: hovered
-                                ToolTip.text: "Delete gauge"
+                                ToolTip.text: qsTr("Delete gauge")
                                 onClicked: appModel.remove_dashboard_widget(card.widgetId)
                             }
                         }
@@ -245,7 +245,7 @@ ColumnLayout {
                             spacing: 8
                             Label {
                                 anchors.horizontalCenter: parent.horizontalCenter
-                                text: "Locked"
+                                text: qsTr("Locked")
                                 font.pixelSize: 18
                                 font.bold: true
                             }
@@ -369,18 +369,18 @@ ColumnLayout {
         id: newDashboardDialog
         anchors.centerIn: Overlay.overlay
         width: 420
-        title: "New dashboard"
+        title: qsTr("New dashboard")
         modal: true
         standardButtons: Dialog.Save | Dialog.Cancel
         onAccepted: appModel.create_dashboard(newDashboardName.text)
-        TextField { id: newDashboardName; width: 360; placeholderText: "Dashboard name" }
+        TextField { id: newDashboardName; width: 360; placeholderText: qsTr("Dashboard name") }
     }
 
     Dialog {
         id: renameDashboardDialog
         anchors.centerIn: Overlay.overlay
         width: 420
-        title: "Rename dashboard"
+        title: qsTr("Rename dashboard")
         modal: true
         standardButtons: Dialog.Save | Dialog.Cancel
         onAccepted: appModel.rename_dashboard(renameDashboardName.text)
@@ -390,7 +390,7 @@ ColumnLayout {
     Dialog {
         id: deleteDashboardDialog
         anchors.centerIn: Overlay.overlay
-        title: "Delete dashboard?"
+        title: qsTr("Delete dashboard?")
         modal: true
         standardButtons: Dialog.Yes | Dialog.No
         onAccepted: appModel.delete_dashboard()
@@ -400,7 +400,7 @@ ColumnLayout {
     Dialog {
         id: clearDashboardDialog
         anchors.centerIn: Overlay.overlay
-        title: "Clear dashboard?"
+        title: qsTr("Clear dashboard?")
         modal: true
         standardButtons: Dialog.Yes | Dialog.No
         onAccepted: appModel.clear_dashboard()
@@ -429,7 +429,7 @@ ColumnLayout {
         width: 560
         height: 650
         modal: true
-        title: "Gauge properties"
+        title: qsTr("Gauge properties")
         standardButtons: Dialog.Save | Dialog.Cancel
         onOpened: { cancelled = false; saved = false }
         onAccepted: saveChanges()
@@ -442,42 +442,42 @@ ColumnLayout {
             rowSpacing: 10
             columnSpacing: 12
 
-            Label { text: "Main PID" }
+            Label { text: qsTr("Main PID") }
             ComboBox { id: mainPidChoice; Layout.fillWidth: true; model: appModel.dashboardCatalog; textRole: "name"; valueRole: "pid" }
-            Label { text: "Widget name" }
+            Label { text: qsTr("Widget name") }
             TextField { id: titleField; Layout.fillWidth: true }
-            Label { text: "Display" }
+            Label { text: qsTr("Display") }
             ComboBox { id: displayChoice; Layout.fillWidth: true; model: ["digital", "dial", "combined"] }
-            Label { text: "Center PID"; visible: displayChoice.currentText === "combined" }
+            Label { text: qsTr("Center PID"); visible: displayChoice.currentText === "combined" }
             ColumnLayout {
                 visible: displayChoice.currentText === "combined"
                 Layout.fillWidth: true
-                CheckBox { id: sameCenterPid; text: "Same as main PID" }
+                CheckBox { id: sameCenterPid; text: qsTr("Same as main PID") }
                 ComboBox { id: centerPidChoice; enabled: !sameCenterPid.checked; Layout.fillWidth: true; model: appModel.dashboardCatalog; textRole: "name"; valueRole: "pid" }
             }
-            Label { text: "Shape" }
+            Label { text: qsTr("Shape") }
             ComboBox { id: shapeChoice; Layout.fillWidth: true; model: ["rounded", "circle", "rectangle"] }
-            Label { text: "Colour" }
+            Label { text: qsTr("Colour") }
             ComboBox { id: colourChoice; Layout.fillWidth: true; model: ["blue", "green", "orange", "red", "purple", "cyan"] }
-            Label { text: "Width" }
+            Label { text: qsTr("Width") }
             SpinBox { id: widthSpin; Layout.fillWidth: true; from: displayChoice.currentText === "digital" ? 120 : 240; to: 800; editable: true }
-            Label { text: "Height" }
+            Label { text: qsTr("Height") }
             SpinBox { id: heightSpin; Layout.fillWidth: true; from: displayChoice.currentText === "digital" ? 100 : 240; to: 600; editable: true }
-            Label { text: "Dial minimum"; visible: displayChoice.currentText !== "digital" }
+            Label { text: qsTr("Dial minimum"); visible: displayChoice.currentText !== "digital" }
             TextField { id: minimumField; visible: displayChoice.currentText !== "digital"; Layout.fillWidth: true }
-            Label { text: "Dial maximum"; visible: displayChoice.currentText !== "digital" }
+            Label { text: qsTr("Dial maximum"); visible: displayChoice.currentText !== "digital" }
             TextField { id: maximumField; visible: displayChoice.currentText !== "digital"; Layout.fillWidth: true }
-            Label { text: "Dial divisions"; visible: displayChoice.currentText !== "digital" }
+            Label { text: qsTr("Dial divisions"); visible: displayChoice.currentText !== "digital" }
             SpinBox { id: divisionsSpin; visible: displayChoice.currentText !== "digital"; Layout.fillWidth: true; from: 2; to: 20; editable: true }
 
             RowLayout {
                 Layout.columnSpan: 2
                 Layout.fillWidth: true
-                Button { text: "Send to back"; onClicked: appModel.set_dashboard_layer_edge(root.selectedWidgetId, false) }
-                Button { text: "Bring to front"; onClicked: appModel.set_dashboard_layer_edge(root.selectedWidgetId, true) }
+                Button { text: qsTr("Send to back"); onClicked: appModel.set_dashboard_layer_edge(root.selectedWidgetId, false) }
+                Button { text: qsTr("Bring to front"); onClicked: appModel.set_dashboard_layer_edge(root.selectedWidgetId, true) }
                 Item { Layout.fillWidth: true }
                 Button {
-                    text: "Delete gauge"
+                    text: qsTr("Delete gauge")
                     onClicked: {
                         appModel.remove_dashboard_widget(root.selectedWidgetId)
                         propertiesDialog.close()
@@ -493,7 +493,7 @@ ColumnLayout {
         width: 520
         height: 560
         modal: true
-        title: "Add dashboard gauge"
+        title: qsTr("Add dashboard gauge")
         standardButtons: Dialog.Close
         ListView {
             anchors.fill: parent
@@ -511,14 +511,14 @@ ColumnLayout {
 
     FileDialog {
         id: importDialog
-        title: "Import dashboard"
+        title: qsTr("Import dashboard")
         fileMode: FileDialog.OpenFile
         nameFilters: ["pyOBD Dashboard (*.pyOBD)"]
         onAccepted: appModel.import_dashboard(selectedFile.toString())
     }
     FileDialog {
         id: exportDialog
-        title: "Export dashboard"
+        title: qsTr("Export dashboard")
         fileMode: FileDialog.SaveFile
         defaultSuffix: "pyOBD"
         nameFilters: ["pyOBD Dashboard (*.pyOBD)"]

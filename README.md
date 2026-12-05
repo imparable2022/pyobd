@@ -53,3 +53,20 @@ Available readings vary by vehicle. pyOBD focuses on standard engine OBD-II data
 pyOBD is licensed under GPL-2.0. See [COPYING](COPYING). Third-party components and licenses are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Visit [FareBrothers](https://farebros.com) for other FareBrothers projects.
+
+### Application language
+
+Open **Settings → General → Application language**, choose **System language**,
+**English**, or **Español**, and restart pyOBD. If no supported translation is
+available for the system language, pyOBD keeps the original English text.
+
+For translation contributors, edit the Spanish catalog
+`pyobd_app/resources/pyobd_es.ts`. Refresh and compile it with Qt for Python:
+
+```sh
+pyside6-lupdate pyobd_app/ui -ts pyobd_app/resources/pyobd_es.ts
+pyside6-lrelease -nounfinished pyobd_app/resources/pyobd_es.ts -qm pyobd_app/resources/pyobd_es.qm
+```
+
+Commit both files. Keep internal page identifiers, diagnostic codes, protocol
+names, and user-entered text separate from display labels.

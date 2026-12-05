@@ -19,24 +19,24 @@ ColumnLayout {
             TextField {
                 id: search
                 Layout.fillWidth: true
-                placeholderText: "Search by sensor name or PID"
+                placeholderText: qsTr("Search by sensor name or PID")
                 onTextChanged: appModel.set_live_filter(text, favorites.checked)
             }
             CheckBox {
                 id: favorites
-                text: "Favorites only"
+                text: qsTr("Favorites only")
                 onToggled: appModel.set_live_filter(search.text, checked)
             }
             Label { text: appModel.selectedLiveCount + " selected"; color: "#64748b" }
-            Button { text: "Clear"; enabled: appModel.selectedLiveCount > 0 && !appModel.recordingActive; onClicked: appModel.clear_live_selection() }
+            Button { text: qsTr("Clear"); enabled: appModel.selectedLiveCount > 0 && !appModel.recordingActive; onClicked: appModel.clear_live_selection() }
             Button {
                 text: appModel.recordingActive ? "Stop recording" : "Record selected"
                 enabled: appModel.recordingActive || appModel.selectedLiveCount > 0
                 highlighted: appModel.recordingActive
                 onClicked: appModel.recordingActive ? appModel.stop_recording() : recordingDialog.open()
             }
-            Button { text: "Open recordings"; onClicked: appModel.open_app_link("recordings") }
-            Button { text: "Add to graphs"; enabled: appModel.selectedLiveCount > 0; onClicked: appModel.add_selected_to_graphs() }
+            Button { text: qsTr("Open recordings"); onClicked: appModel.open_app_link("recordings") }
+            Button { text: qsTr("Add to graphs"); enabled: appModel.selectedLiveCount > 0; onClicked: appModel.add_selected_to_graphs() }
         }
     }
 
@@ -54,9 +54,9 @@ ColumnLayout {
             spacing: 12
             Item { Layout.preferredWidth: 34 }
             Item { Layout.preferredWidth: 38 }
-            Label { text: "PID"; Layout.preferredWidth: 72; color: "#64748b"; font.bold: true }
-            Label { text: "Sensor"; Layout.fillWidth: true; color: "#64748b"; font.bold: true }
-            Label { text: "Value"; Layout.preferredWidth: 180; horizontalAlignment: Text.AlignRight; color: "#64748b"; font.bold: true }
+            Label { text: qsTr("PID"); Layout.preferredWidth: 72; color: "#64748b"; font.bold: true }
+            Label { text: qsTr("Sensor"); Layout.fillWidth: true; color: "#64748b"; font.bold: true }
+            Label { text: qsTr("Value"); Layout.preferredWidth: 180; horizontalAlignment: Text.AlignRight; color: "#64748b"; font.bold: true }
         }
     }
 
@@ -146,13 +146,13 @@ ColumnLayout {
         anchors.centerIn: Overlay.overlay
         width: 440
         modal: true
-        title: "New live-data recording"
+        title: qsTr("New live-data recording")
         standardButtons: Dialog.Save | Dialog.Cancel
         onAccepted: appModel.start_recording(recordingName.text)
         ColumnLayout {
             anchors.fill: parent
-            Label { text: "Recording name"; font.bold: true }
-            TextField { id: recordingName; Layout.fillWidth: true; text: "Live Data Session"; selectByMouse: true }
+            Label { text: qsTr("Recording name"); font.bold: true }
+            TextField { id: recordingName; Layout.fillWidth: true; text: qsTr("Live Data Session"); selectByMouse: true }
             Label { text: appModel.selectedLiveCount + " PID(s) will be recorded to CSV"; color: "#64748b" }
         }
     }

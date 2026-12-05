@@ -46,7 +46,7 @@ ScrollView {
                 anchors.fill: parent
                 anchors.margins: 20
                 spacing: 14
-                Label { text: "Adapter connection"; font.pixelSize: 20; font.bold: true; color: "#172033" }
+                Label { text: qsTr("Adapter connection"); font.pixelSize: 20; font.bold: true; color: "#172033" }
                 ComboBox {
                     id: transport
                     Layout.fillWidth: true
@@ -60,13 +60,13 @@ ScrollView {
                     id: wifiAddress
                     Layout.fillWidth: true
                     visible: transport.currentText === "Wi-Fi"
-                    placeholderText: "Adapter IP address"
+                    placeholderText: qsTr("Adapter IP address")
                     text: "192.168.0.10"
                 }
-                TextField { id: serialAddress; Layout.fillWidth: true; visible: transport.currentText === "USB / Serial"; placeholderText: "COM port or serial device (blank scans automatically)" }
-                TextField { id: bluetoothAddress; Layout.fillWidth: true; visible: transport.currentText === "Bluetooth"; placeholderText: "RFCOMM address or COM port" }
-                TextField { id: customAddress; Layout.fillWidth: true; visible: transport.currentText === "Custom URL"; placeholderText: "Connection URL" }
-                TextField { id: port; Layout.fillWidth: true; visible: transport.currentText === "Wi-Fi"; placeholderText: "Port"; text: "35000" }
+                TextField { id: serialAddress; Layout.fillWidth: true; visible: transport.currentText === "USB / Serial"; placeholderText: qsTr("COM port or serial device (blank scans automatically)") }
+                TextField { id: bluetoothAddress; Layout.fillWidth: true; visible: transport.currentText === "Bluetooth"; placeholderText: qsTr("RFCOMM address or COM port") }
+                TextField { id: customAddress; Layout.fillWidth: true; visible: transport.currentText === "Custom URL"; placeholderText: qsTr("Connection URL") }
+                TextField { id: port; Layout.fillWidth: true; visible: transport.currentText === "Wi-Fi"; placeholderText: qsTr("Port"); text: "35000" }
                 ComboBox {
                     id: baudrate
                     Layout.fillWidth: true
@@ -76,8 +76,8 @@ ScrollView {
                 RowLayout {
                     Layout.fillWidth: true
                     visible: transport.currentText !== "Demo"
-                    TextField { id: timeout; Layout.fillWidth: true; placeholderText: "Connection timeout (seconds)"; text: "1.0" }
-                    Label { text: "Reconnect attempts"; color: "#64748b" }
+                    TextField { id: timeout; Layout.fillWidth: true; placeholderText: qsTr("Connection timeout (seconds)"); text: "1.0" }
+                    Label { text: qsTr("Reconnect attempts"); color: "#64748b" }
                     SpinBox { id: retries; from: 1; to: 10; value: 5; editable: true }
                 }
                 ColumnLayout {
@@ -85,10 +85,10 @@ ScrollView {
                     visible: transport.currentText === "USB / Serial"
                     RowLayout {
                         Layout.fillWidth: true
-                        Label { text: "Detected serial adapters"; font.bold: true; Layout.fillWidth: true }
-                        Button { text: "Refresh"; onClicked: appModel.refresh_serial_adapters() }
+                        Label { text: qsTr("Detected serial adapters"); font.bold: true; Layout.fillWidth: true }
+                        Button { text: qsTr("Refresh"); onClicked: appModel.refresh_serial_adapters() }
                     }
-                    Label { visible: appModel.serialAdapters.length === 0; text: "No serial adapters detected. Leave the port blank to scan automatically."; color: "#64748b" }
+                    Label { visible: appModel.serialAdapters.length === 0; text: qsTr("No serial adapters detected. Leave the port blank to scan automatically."); color: "#64748b" }
                     Repeater {
                         model: appModel.serialAdapters
                         delegate: Button {
@@ -104,12 +104,12 @@ ScrollView {
                     visible: transport.currentText === "Bluetooth"
                     RowLayout {
                         Layout.fillWidth: true
-                        Label { text: "Detected Bluetooth serial adapters"; font.bold: true; Layout.fillWidth: true }
-                        Button { text: "Refresh"; onClicked: appModel.refresh_bluetooth_adapters() }
+                        Label { text: qsTr("Detected Bluetooth serial adapters"); font.bold: true; Layout.fillWidth: true }
+                        Button { text: qsTr("Refresh"); onClicked: appModel.refresh_bluetooth_adapters() }
                     }
                     Label {
                         visible: appModel.bluetoothAdapters.length === 0
-                        text: "No connected Bluetooth serial adapters were detected."
+                        text: qsTr("No connected Bluetooth serial adapters were detected.")
                         color: "#64748b"
                     }
                     Repeater {
@@ -124,16 +124,16 @@ ScrollView {
                 }
                 RowLayout {
                     Layout.fillWidth: true
-                    Label { text: "Send mode"; color: "#64748b" }
+                    Label { text: qsTr("Send mode"); color: "#64748b" }
                     ComboBox { id: sendMode; Layout.fillWidth: true; model: ["FAST", "NORMAL"]; currentIndex: 1 }
-                    Label { text: "Measurements"; color: "#64748b" }
+                    Label { text: qsTr("Measurements"); color: "#64748b" }
                     ComboBox { id: measurements; Layout.fillWidth: true; model: ["IMPERIAL", "METRIC"] }
                 }
-                CheckBox { text: "Auto-connect"; enabled: false }
+                CheckBox { text: qsTr("Auto-connect"); enabled: false }
                 RowLayout {
                     Layout.fillWidth: true
                     Button {
-                        text: "Save settings"
+                        text: qsTr("Save settings")
                         onClicked: appModel.save_connection_settings(
                             transport.currentText, root.connectionAddress(), port.text,
                             baudrate.currentText, timeout.text, retries.value.toString(),
@@ -149,19 +149,19 @@ ScrollView {
                             sendMode.currentText, measurements.currentText
                         )
                     }
-                    Button { text: "Disconnect"; enabled: appModel.connectionStatus !== "Disconnected"; onClicked: appModel.disconnect_vehicle() }
+                    Button { text: qsTr("Disconnect"); enabled: appModel.connectionStatus !== "Disconnected"; onClicked: appModel.disconnect_vehicle() }
                     Item { Layout.fillWidth: true }
                     Label { text: appModel.connectionStatus; font.bold: true; color: appModel.connected ? "#18864b" : "#64748b" }
                 }
                 RowLayout {
                     Layout.fillWidth: true
-                    Button { text: "Order OBD adapter"; onClicked: appModel.open_app_link("adapter") }
+                    Button { text: qsTr("Order OBD adapter"); onClicked: appModel.open_app_link("adapter") }
                     Item { Layout.fillWidth: true }
-                    Label { text: "Changes apply on the next connection"; color: "#64748b" }
+                    Label { text: qsTr("Changes apply on the next connection"); color: "#64748b" }
                 }
                 Label {
                     visible: transport.currentText === "Custom URL"
-                    text: "Examples: socket://192.168.0.10:35000 or rfc2217://host:port"
+                    text: qsTr("Examples: socket://192.168.0.10:35000 or rfc2217://host:port")
                     color: "#64748b"
                 }
             }
@@ -176,11 +176,11 @@ ScrollView {
                 id: details
                 anchors.fill: parent
                 anchors.margins: 20
-                Label { text: "Connection details"; font.pixelSize: 18; font.bold: true }
-                Label { text: "Protocol: " + appModel.protocol; color: "#64748b" }
-                Label { text: "Adapter: " + appModel.adapter; color: "#64748b" }
-                Label { text: "Port: " + appModel.port; color: "#64748b"; wrapMode: Text.WrapAnywhere; Layout.fillWidth: true }
-                Label { text: "VIN: " + appModel.vin; color: "#64748b" }
+                Label { text: qsTr("Connection details"); font.pixelSize: 18; font.bold: true }
+                Label { text: qsTr("Protocol: ") + appModel.protocol; color: "#64748b" }
+                Label { text: qsTr("Adapter: ") + appModel.adapter; color: "#64748b" }
+                Label { text: qsTr("Port: ") + appModel.port; color: "#64748b"; wrapMode: Text.WrapAnywhere; Layout.fillWidth: true }
+                Label { text: qsTr("VIN: ") + appModel.vin; color: "#64748b" }
                 Label { visible: appModel.connectionError.length > 0; text: appModel.connectionError; color: "#b91c1c"; wrapMode: Text.Wrap; Layout.fillWidth: true }
             }
         }

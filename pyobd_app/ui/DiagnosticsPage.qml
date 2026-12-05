@@ -16,9 +16,9 @@ ColumnLayout {
     RowLayout {
         Layout.fillWidth: true
         Layout.margins: 18
-        Button { text: "Scan codes"; highlighted: true; enabled: appModel.connected; onClicked: appModel.refresh_diagnostics() }
-        Button { text: "Code lookup"; onClicked: lookupDialog.open() }
-        Button { text: "Clear codes"; enabled: appModel.connected; onClicked: clearDialog.open() }
+        Button { text: qsTr("Scan codes"); highlighted: true; enabled: appModel.connected; onClicked: appModel.refresh_diagnostics() }
+        Button { text: qsTr("Code lookup"); onClicked: lookupDialog.open() }
+        Button { text: qsTr("Clear codes"); enabled: appModel.connected; onClicked: clearDialog.open() }
         Item { Layout.fillWidth: true }
         Label { text: appModel.diagnosticCodes.length + " codes"; color: "#64748b" }
     }
@@ -82,11 +82,11 @@ ColumnLayout {
     Dialog {
         id: clearDialog
         anchors.centerIn: Overlay.overlay
-        title: "Clear diagnostic codes?"
+        title: qsTr("Clear diagnostic codes?")
         modal: true
         standardButtons: Dialog.Cancel | Dialog.Ok
         onAccepted: appModel.clear_diagnostics()
-        Label { text: "This also resets readiness monitors and may remove freeze-frame data."; wrapMode: Text.Wrap; width: 420 }
+        Label { text: qsTr("This also resets readiness monitors and may remove freeze-frame data."); wrapMode: Text.Wrap; width: 420 }
     }
     Dialog {
         id: lookupDialog
@@ -94,7 +94,7 @@ ColumnLayout {
         anchors.centerIn: Overlay.overlay
         width: Math.min(760, Overlay.overlay.width - 48)
         height: Math.min(620, Overlay.overlay.height - 48)
-        title: "Diagnostic trouble code lookup"
+        title: qsTr("Diagnostic trouble code lookup")
         modal: true
         standardButtons: Dialog.Close
         onOpened: {
@@ -107,7 +107,7 @@ ColumnLayout {
             TextField {
                 id: lookupSearch
                 Layout.fillWidth: true
-                placeholderText: "Search code or description"
+                placeholderText: qsTr("Search code or description")
                 onTextChanged: lookupDialog.results = appModel.lookup_diagnostic_codes(text)
             }
             Label { text: lookupDialog.results.length + " codes"; color: "#64748b" }

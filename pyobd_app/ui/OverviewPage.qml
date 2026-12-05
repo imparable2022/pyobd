@@ -18,11 +18,11 @@ ScrollView {
             Layout.fillWidth: true
             Layout.margins: 24
             Button { text: root.editing ? "Done" : "Edit Overview"; onClicked: root.editing = !root.editing }
-            Button { text: "Add widget"; visible: root.editing; onClicked: addDialog.open() }
-            Button { text: "Restore default"; visible: root.editing; onClicked: appModel.restore_overview() }
+            Button { text: qsTr("Add widget"); visible: root.editing; onClicked: addDialog.open() }
+            Button { text: qsTr("Restore default"); visible: root.editing; onClicked: appModel.restore_overview() }
             CheckBox {
                 visible: root.editing && appModel.vin !== "----"
-                text: "Layout for this vehicle"
+                text: qsTr("Layout for this vehicle")
                 checked: appModel.vehicleLayoutEnabled
                 onToggled: appModel.set_vehicle_layout_enabled(checked)
             }
@@ -121,7 +121,7 @@ ScrollView {
                             visible: modelData.type === "shortcut"
                             Layout.fillWidth: true
                             Layout.fillHeight: true
-                            text: "Open " + modelData.value
+                            text: qsTr("Open ") + modelData.value
                             onClicked: appModel.open_shortcut(modelData.value)
                         }
 
@@ -133,7 +133,7 @@ ScrollView {
                             Button { text: "→"; enabled: index + 1 < appModel.overviewWidgets.length; onClicked: appModel.move_overview_widget(index, 1) }
                             Button { text: modelData.size === "wide" ? "Make small" : "Make wide"; onClicked: appModel.toggle_overview_widget_size(index) }
                             Item { Layout.fillWidth: true }
-                            Button { text: "Remove"; onClicked: appModel.remove_overview_widget(index) }
+                            Button { text: qsTr("Remove"); onClicked: appModel.remove_overview_widget(index) }
                         }
                     }
                 }
@@ -148,7 +148,7 @@ ScrollView {
         width: 520
         height: 560
         modal: true
-        title: "Add Overview widget"
+        title: qsTr("Add Overview widget")
         standardButtons: Dialog.Close
         ListView {
             anchors.fill: parent
