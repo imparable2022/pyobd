@@ -568,7 +568,7 @@ def verify_global_navigation():
     def is_navigation_button(label, speech):
         words = normalized(speech)
         return bool(re.search(
-            r"\\b" + re.escape(normalized(label)) + r"\\s+button\\b", words
+            r"\b" + re.escape(normalized(label)) + r"\s+button\b", words
         ))
 
     def wait_for_page(label):
