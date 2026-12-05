@@ -17,6 +17,9 @@ class AccessibleControlFoundationTests(unittest.TestCase):
             qml = self.read(name)
             self.assertIn("property string accessibleName", qml)
             self.assertIn("Accessible.name:", qml)
+            self.assertIn("activeFocusOnTab: enabled", qml)
+            self.assertIn("Accessible.focusable: enabled", qml)
+            self.assertIn("Accessible.focused: activeFocus", qml)
 
     def test_connection_form_names_controls(self):
         qml = self.read("ConnectionPage.qml")
@@ -37,10 +40,18 @@ class AccessibleControlFoundationTests(unittest.TestCase):
         ):
             self.assertIn(f'accessibleName: "{label}"', qml)
 
-    def test_vehicle_profile_controls_have_names(self):
+    def test_vehicle_profile_controls_have_translatable_names(self):
         qml = self.read("VehiclesPage.qml")
         for label in ("VIN", "Nickname", "Year", "Make", "Model", "Notes", "Default dashboard"):
-            self.assertIn(f'accessibleName: "{label}"', qml)
+            self.assertIn(f'accessibleName: qsTr("{label}")', qml)
+
+    def test_main_navigation_exposes_selected_tab_state(self):
+        qml = self.read("Main.qml")
+        self.assertIn("Accessible.role: Accessible.PageTab", qml)
+        self.assertIn("Accessible.selectable: true", qml)
+        self.assertIn("Accessible.selected: appModel.page === navigationButton.modelData", qml)
+        self.assertIn("Accessible.focusable: true", qml)
+        self.assertIn("Accessible.focused: activeFocus", qml)
 
     def test_settings_and_graph_controls_have_names(self):
         settings = self.read("SettingsPage.qml")
