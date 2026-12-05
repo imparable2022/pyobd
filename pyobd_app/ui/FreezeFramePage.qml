@@ -7,9 +7,9 @@ ColumnLayout {
     spacing: 12
 
     function spokenUnit(unit) {
-        const names = {"%": "percent", "C": "degrees Celsius", "F": "degrees Fahrenheit",
-                       "rpm": "revolutions per minute", "km/h": "kilometers per hour",
-                       "mph": "miles per hour"}
+        const names = {"%": qsTr("percent"), "C": qsTr("degrees Celsius"), "F": qsTr("degrees Fahrenheit"),
+                       "rpm": qsTr("revolutions per minute"), "km/h": qsTr("kilometers per hour"),
+                       "mph": qsTr("miles per hour")}
         return names[unit] || (unit || "").replace(/_/g, " ")
     }
 
