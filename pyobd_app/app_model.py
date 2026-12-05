@@ -186,12 +186,12 @@ class AppModel(QObject):
         if not any(item.get("pid") == "ATRV" for item in catalog):
             catalog.append({"pid": "ATRV", "name": label(self._language, "pid", "Adapter Voltage"), "type": "pid"})
         catalog.extend([
-            {"pid": "@graph", "sourcePid": "010C", "name": "Engine RPM Graph", "type": "graph"},
-            {"pid": "@health", "name": "Vehicle Health", "type": "health"},
-            {"pid": "@readiness", "name": "Readiness Summary", "type": "readiness"},
-            {"pid": "@connection", "name": "Connection Details", "type": "connection"},
-            {"pid": "@vehicle", "name": "Vehicle Profile", "type": "vehicle"},
-            {"pid": "@shortcut", "name": "Dashboard Shortcut", "type": "shortcut"},
+            {"pid": "@graph", "sourcePid": "010C", "name": self.tr("Engine RPM Graph"), "type": "graph"},
+            {"pid": "@health", "name": self.tr("Vehicle Health"), "type": "health"},
+            {"pid": "@readiness", "name": self.tr("Readiness Summary"), "type": "readiness"},
+            {"pid": "@connection", "name": self.tr("Connection Details"), "type": "connection"},
+            {"pid": "@vehicle", "name": self.tr("Vehicle Profile"), "type": "vehicle"},
+            {"pid": "@shortcut", "name": self.tr("Dashboard Shortcut"), "type": "shortcut"},
         ])
         return catalog
 
@@ -1246,30 +1246,30 @@ class AppModel(QObject):
             return
         try:
             if path.stat().st_size > 1024 * 1024:
-                raise ValueError("Dashboard file is too large")
+                raise ValueError(self.tr("Dashboard file is too large"))
             payload = json.loads(path.read_text(encoding="utf-8"))
             if not isinstance(payload, dict):
-                raise ValueError("Invalid dashboard layout")
+                raise ValueError(self.tr("Invalid dashboard layout"))
             file_format = payload.get("format")
             if file_format not in (None, "pyobd-dashboard", "pyobd-dashboard-layouts"):
-                raise ValueError("Unsupported dashboard format")
+                raise ValueError(self.tr("Unsupported dashboard format"))
             try:
                 version = int(payload.get("version", 1))
             except (TypeError, ValueError) as error:
-                raise ValueError("Invalid dashboard version") from error
+                raise ValueError(self.tr("Invalid dashboard version")) from error
             if version < 1 or version > 2:
-                raise ValueError("Unsupported dashboard version")
+                raise ValueError(self.tr("Unsupported dashboard version"))
             layouts = payload.get("layouts")
             imported_widgets = []
             if isinstance(layouts, dict):
                 if len(layouts) > 20:
-                    raise ValueError("Dashboard file contains too many layouts")
+                    raise ValueError(self.tr("Dashboard file contains too many layouts"))
                 imported = {}
                 for name, layout in layouts.items():
                     if not isinstance(layout, dict) or not isinstance(layout.get("widgets"), list):
                         continue
                     if len(layout["widgets"]) > 200:
-                        raise ValueError("Dashboard contains too many gauges")
+                        raise ValueError(self.tr("Dashboard contains too many gauges"))
                     imported[str(name)] = {"widgets": [
                         self._normalized_dashboard_widget(item)
                         for item in layout["widgets"]
@@ -1279,7 +1279,7 @@ class AppModel(QObject):
                     )
                     imported_widgets.extend(imported[str(name)]["widgets"])
                 if not imported:
-                    raise ValueError("Invalid dashboard layout")
+                    raise ValueError(self.tr("Invalid dashboard layout"))
                 for name, layout in imported.items():
                     unique_name = name
                     suffix = 2
@@ -1295,9 +1295,9 @@ class AppModel(QObject):
             else:
                 widgets = payload.get("widgets")
                 if not isinstance(widgets, list):
-                    raise ValueError("Invalid dashboard layout")
+                    raise ValueError(self.tr("Invalid dashboard layout"))
                 if len(widgets) > 200:
-                    raise ValueError("Dashboard contains too many gauges")
+                    raise ValueError(self.tr("Dashboard contains too many gauges"))
                 self._dashboard_widgets = [
                     self._normalized_dashboard_widget(item) for item in widgets
                 ]
@@ -1777,16 +1777,16 @@ class AppModel(QObject):
 
     def _normalized_dashboard_widget(self, item):
         if not isinstance(item, dict):
-            raise ValueError("Invalid dashboard widget")
+            raise ValueError(self.tr("Invalid dashboard widget"))
         pid = self._normalized_dashboard_pid(item.get("pid", ""))
         if not pid:
-            raise ValueError("Dashboard widget is missing a PID")
+            raise ValueError(self.tr("Dashboard widget is missing a PID"))
         center_pid = self._normalized_dashboard_pid(item.get("center_pid", ""))
         pack_id = str(item.get("pack_id", "")).strip().lower()
         if not pack_id and ":" in pid:
             pack_id = pid.split(":", 1)[0]
         if pack_id and not self._valid_pack_id(pack_id):
-            raise ValueError("Dashboard widget has an invalid manufacturer pack")
+            raise ValueError(self.tr("Dashboard widget has an invalid manufacturer pack"))
         style = str(item.get("style", item.get("type", "combined"))).lower()
         if style not in ("digital", "dial", "combined"):
             style = "combined"
@@ -1845,7 +1845,7 @@ class AppModel(QObject):
             for pack_id in self._dashboard_widget_packs(widget)
             if not self._packs.is_entitled(pack_id, minimum)
         )
-        return "Requires manufacturer pack: {}".format(", ".join(missing)) if missing else ""
+        return self.tr("Requires manufacturer pack: {}").format(", ".join(missing)) if missing else ""
 
     def _dashboard_requirements(self, widgets):
         requirements = {}

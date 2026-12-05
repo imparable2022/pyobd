@@ -135,7 +135,7 @@ ColumnLayout {
         Label {
             anchors.centerIn: parent
             visible: liveList.count === 0
-            text: appModel.connected ? "No supported PIDs match this filter" : "Connect an adapter to view live data"
+            text: appModel.connected ? qsTr("No supported PIDs match this filter") : qsTr("Connect an adapter to view live data")
             color: "#64748b"
             font.pixelSize: 16
         }

@@ -172,7 +172,7 @@ ColumnLayout {
                 Label {
                     anchors.centerIn: parent
                     visible: misfireList.count === 0
-                    text: appModel.connected ? "No supported per-cylinder misfire monitors" : "Connect to read misfire monitors"
+                    text: appModel.connected ? qsTr("No supported per-cylinder misfire monitors") : qsTr("Connect to read misfire monitors")
                     color: "#64748b"
                 }
             }

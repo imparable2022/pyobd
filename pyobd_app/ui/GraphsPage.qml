@@ -123,12 +123,12 @@ ColumnLayout {
                 }
                 Button { text: qsTr("Add"); onClicked: root.addGraph(pidSelector.currentValue) }
                 Button {
-                    text: root.paused ? "Resume" : "Pause"
+                    text: root.paused ? qsTr("Resume") : qsTr("Pause")
                     enabled: root.graphPids.length > 0
                     onClicked: root.paused = !root.paused
                 }
                 Button {
-                    text: root.combinedView ? "Separate graphs" : "Combined graph"
+                    text: root.combinedView ? qsTr("Separate graphs") : qsTr("Combined graph")
                     enabled: root.graphPids.length > 1
                     onClicked: root.combinedView = !root.combinedView
                 }
@@ -347,7 +347,7 @@ ColumnLayout {
                             Label {
                                 anchors.centerIn: parent
                                 visible: !graphCanvas.hasSamples
-                                text: appModel.connected ? "Waiting for samples" : "Connect an adapter to graph live data"
+                                text: appModel.connected ? qsTr("Waiting for samples") : qsTr("Connect an adapter to graph live data")
                                 color: "#64748b"
                             }
 

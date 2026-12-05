@@ -141,7 +141,7 @@ ScrollView {
                         )
                     }
                     Button {
-                        text: appModel.connected ? "Reconnect" : "Connect"
+                        text: appModel.connected ? qsTr("Reconnect") : qsTr("Connect")
                         highlighted: true
                         onClicked: appModel.connect_vehicle(
                             transport.currentValue, root.connectionAddress(), port.text,

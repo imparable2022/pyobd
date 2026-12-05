@@ -64,7 +64,7 @@ ColumnLayout {
                 Button { text: qsTr("New"); onClicked: newDashboardDialog.open() }
                 Button { text: qsTr("Rename"); onClicked: { renameDashboardName.text = appModel.currentDashboard; renameDashboardDialog.open() } }
                 Button { text: qsTr("Delete"); enabled: appModel.dashboardNames.length > 1; onClicked: deleteDashboardDialog.open() }
-                Button { text: root.editing ? "Done" : "Edit Dashboard"; onClicked: root.editing = !root.editing }
+                Button { text: root.editing ? qsTr("Done") : qsTr("Edit Dashboard"); onClicked: root.editing = !root.editing }
                 Item { Layout.fillWidth: true }
                 Label { text: appModel.dashboardMessage; color: "#64748b"; elide: Text.ElideRight }
             }

@@ -17,7 +17,7 @@ ScrollView {
         RowLayout {
             Layout.fillWidth: true
             Layout.margins: 24
-            Button { text: root.editing ? "Done" : "Edit Overview"; onClicked: root.editing = !root.editing }
+            Button { text: root.editing ? qsTr("Done") : qsTr("Edit Overview"); onClicked: root.editing = !root.editing }
             Button { text: qsTr("Add widget"); visible: root.editing; onClicked: addDialog.open() }
             Button { text: qsTr("Restore default"); visible: root.editing; onClicked: appModel.restore_overview() }
             CheckBox {
@@ -109,7 +109,7 @@ ScrollView {
                             visible: modelData.type !== "pid" && modelData.type !== "graph" && modelData.type !== "shortcut"
                             Layout.fillWidth: true
                             Layout.fillHeight: true
-                            text: modelData.value || "Unavailable"
+                            text: modelData.value || qsTr("Unavailable")
                             color: modelData.available ? "#172033" : "#94a3b8"
                             font.pixelSize: 28
                             font.bold: true
@@ -131,7 +131,7 @@ ScrollView {
                             Layout.fillWidth: true
                             Button { text: "←"; enabled: index > 0; onClicked: appModel.move_overview_widget(index, -1) }
                             Button { text: "→"; enabled: index + 1 < appModel.overviewWidgets.length; onClicked: appModel.move_overview_widget(index, 1) }
-                            Button { text: modelData.size === "wide" ? "Make small" : "Make wide"; onClicked: appModel.toggle_overview_widget_size(index) }
+                            Button { text: modelData.size === "wide" ? qsTr("Make small") : qsTr("Make wide"); onClicked: appModel.toggle_overview_widget_size(index) }
                             Item { Layout.fillWidth: true }
                             Button { text: qsTr("Remove"); onClicked: appModel.remove_overview_widget(index) }
                         }
