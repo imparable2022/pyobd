@@ -90,6 +90,21 @@ ApplicationWindow {
                         Accessible.selected: appModel.page === navigationButton.modelData
                         Accessible.focusable: true
                         Accessible.focused: activeFocus
+                        function announceSelectedOnReturn() {
+                            if (!activeFocus || focusReason !== Qt.BacktabFocusReason
+                                    || appModel.page !== modelData
+                                    || typeof Accessible.announce !== "function")
+                                return
+                            const language = languages.choice || Qt.locale().name
+                            const suffix = language.startsWith("es")
+                                ? ", pestaña, seleccionada" : ", tab, selected"
+                            Accessible.announce(text + suffix)
+                        }
+                        onActiveFocusChanged: {
+                            // Keep genuine focus and selection; announce this otherwise silent return.
+                            if (activeFocus && configureAccessibleSidebar && appModel.page === modelData)
+                                Qt.callLater(navigationButton.announceSelectedOnReturn)
+                        }
                         function activateTab() {
                             const wasOpen = appModel.page === modelData
                             if (modelData === "Settings") appModel.open_settings("General")
