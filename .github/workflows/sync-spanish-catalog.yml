@@ -1,0 +1,178 @@
+name: Sync Spanish translation catalog
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sync-spanish-catalog.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install Qt translation tools
+        run: python -m pip install 'PySide6>=6.6,<7'
+      - name: Refresh source catalog
+        run: pyside6-lupdate pyobd_app/ui pyobd_app/app_model.py -ts pyobd_app/resources/pyobd_es.ts
+      - name: Fill new Spanish translations and verify completeness
+        shell: python
+        run: |
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          path = Path("pyobd_app/resources/pyobd_es.ts")
+          tree = ET.parse(path)
+          root = tree.getroot()
+
+          singular = {
+              "Connection transport": "Tipo de conexión",
+              "Baud rate": "Velocidad de transmisión",
+              "Available dashboard gauges": "Indicadores disponibles del tablero",
+              "Diagnostic codes": "Códigos de diagnóstico",
+              "No matching codes": "No hay códigos coincidentes",
+              "Freeze frame values": "Valores de mediciones guardadas",
+              "Sensor to graph": "Sensor para graficar",
+              "Graph preset": "Preajuste de gráficos",
+              "View": "Vista",
+              "Data table": "Tabla de datos",
+              "Both": "Ambos",
+              "The table uses the same PIDs and time range as the graphs": "La tabla usa los mismos PID y el mismo intervalo que los gráficos",
+              "Current": "Actual",
+              "Minimum": "Mínimo",
+              "Average": "Promedio",
+              "Maximum": "Máximo",
+              "Samples": "Muestras",
+              "Graph data table": "Tabla de datos de gráficos",
+              "Use the up and down arrows to move through sensors": "Use las flechas arriba y abajo para recorrer los sensores",
+              "No sensors selected": "No hay sensores seleccionados",
+              "View samples": "Ver muestras",
+              "View samples for %1": "Ver muestras de %1",
+              "Add a PID to display data": "Agregue un PID para mostrar datos",
+              "Samples: %1": "Muestras: %1",
+              "No samples in the selected range": "No hay muestras en el intervalo seleccionado",
+              "Samples for %1": "Muestras de %1",
+              "%1 seconds ago": "Hace %1 segundos",
+              "%1 s ago": "Hace %1 s",
+              "percent": "por ciento",
+              "degrees Celsius": "grados Celsius",
+              "degrees Fahrenheit": "grados Fahrenheit",
+              "revolutions per minute": "revoluciones por minuto",
+              "kilometers per hour": "kilómetros por hora",
+              "miles per hour": "millas por hora",
+              "volts": "voltios",
+              "kilopascals": "kilopascales",
+              "pascals": "pascales",
+              "pounds per square inch": "libras por pulgada cuadrada",
+              "grams per second": "gramos por segundo",
+              "liters per hour": "litros por hora",
+              "newton meters": "newton metro",
+              "not available": "no disponible",
+              "No data available": "No hay datos disponibles",
+              "Current %1. No samples in the selected time range.": "Actual %1. No hay muestras en el intervalo seleccionado.",
+              "Up and Down: readings. Right and Left: selection and favorite. Space: toggle. Tab: leave the list.": "Arriba y abajo: lecturas. Derecha e izquierda: selección y favorito. Espacio: alternar. Tab: salir de la lista.",
+              "No supported PIDs match this filter": "Ningún PID compatible coincide con este filtro",
+              "Connect an adapter to view live data": "Conecte un adaptador para ver datos en vivo",
+              "Select %1": "Seleccionar %1",
+              "Favorite %1": "Favorito %1",
+              "Available Overview widgets": "Elementos disponibles para Vista general",
+              "Refresh readiness monitors": "Actualizar monitores de emisiones",
+              "Refresh misfire results": "Actualizar resultados de fallos de encendido",
+              "Readiness monitors": "Monitores de emisiones",
+              "Readiness monitors, no results": "Monitores de emisiones, sin resultados",
+              "Cylinder misfire results": "Resultados de fallos de encendido por cilindro",
+              "Cylinder misfire results, no results": "Resultados de fallos de encendido por cilindro, sin resultados",
+              "Cylinder %1, %2": "Cilindro %1, %2",
+              "Recorded sessions": "Sesiones grabadas",
+              "Untitled session": "Sesión sin título",
+              "Unassigned vehicle": "Vehículo sin asignar",
+              "Recorded %1": "Grabada %1",
+              "unknown": "desconocido",
+              "Duration %1": "Duración %1",
+              "Selected session": "Sesión seleccionada",
+              "Live-data polling interval": "Intervalo de lectura de datos en vivo",
+              "Installation ID": "ID de instalación",
+              "Connection transport": "Tipo de conexión",
+              "Adapter IP address": "Dirección IP del adaptador",
+              "Reconnect attempts": "Intentos de reconexión",
+              "Dashboard": "Tablero",
+              "Dashboard name": "Nombre del tablero",
+              "Main PID": "PID principal",
+              "Widget name": "Nombre del indicador",
+              "Center PID": "PID central",
+              "Search code or description": "Buscar código o descripción",
+              "Search by sensor name or PID": "Buscar por nombre de sensor o PID",
+              "Live sensor readings": "Lecturas de sensores en vivo",
+              "Nickname": "Alias",
+              "Year": "Año",
+              "Make": "Marca",
+              "Model": "Modelo",
+              "Notes": "Notas",
+              "Default dashboard": "Tablero predeterminado",
+              "Saved vehicles": "Vehículos guardados",
+              "No VIN": "Sin VIN",
+              "Active vehicle": "Vehículo activo",
+          }
+
+          plural = {
+              "%n graph(s)": ("%n gráfico", "%n gráficos"),
+              "%n sample(s)": ("%n muestra", "%n muestras"),
+              "Current %1. Minimum %2. Average %3. Maximum %4. %n sample(s).": (
+                  "Actual %1. Mínimo %2. Promedio %3. Máximo %4. %n muestra.",
+                  "Actual %1. Mínimo %2. Promedio %3. Máximo %4. %n muestras.",
+              ),
+          }
+
+          for context in root.findall("context"):
+              for message in context.findall("message"):
+                  source = message.findtext("source") or ""
+                  trans = message.find("translation")
+                  if trans is None:
+                      trans = ET.SubElement(message, "translation")
+                  if source in plural:
+                      trans.attrib.pop("type", None)
+                      trans.text = None
+                      for child in list(trans):
+                          trans.remove(child)
+                      for form in plural[source]:
+                          ET.SubElement(trans, "numerusform").text = form
+                  elif source in singular:
+                      trans.attrib.pop("type", None)
+                      for child in list(trans):
+                          trans.remove(child)
+                      trans.text = singular[source]
+
+          unfinished = []
+          for context in root.findall("context"):
+              name = context.findtext("name") or ""
+              for message in context.findall("message"):
+                  trans = message.find("translation")
+                  if trans is not None and trans.get("type") == "unfinished":
+                      unfinished.append((name, message.findtext("source") or ""))
+          if unfinished:
+              raise SystemExit("Untranslated messages remain:\n" + "\n".join(f"{ctx}: {src}" for ctx, src in unfinished))
+
+          ET.indent(tree, space="    ")
+          tree.write(path, encoding="utf-8", xml_declaration=True)
+          text = path.read_text(encoding="utf-8")
+          if "<!DOCTYPE TS>" not in text:
+              text = text.replace("?>", "?>\n<!DOCTYPE TS>", 1)
+              path.write_text(text, encoding="utf-8")
+      - name: Compile Spanish catalog
+        run: pyside6-lrelease -nounfinished pyobd_app/resources/pyobd_es.ts -qm pyobd_app/resources/pyobd_es.qm
+      - name: Run translation tests
+        run: python -m unittest tests.test_translation_catalog tests.test_accessible_control_foundation
+      - name: Commit refreshed catalog
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pyobd_app/resources/pyobd_es.ts pyobd_app/resources/pyobd_es.qm
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh Spanish translation catalog"
+          git push
