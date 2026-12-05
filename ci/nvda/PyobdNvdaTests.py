@@ -602,8 +602,15 @@ def verify_global_navigation():
         press(f"activate {label} from the sidebar", "space")
         wait_for_page(label)
         retained = press(f"verify focus stayed on {label}", "NVDA+tab")
+        # NVDA can get a transient UI Automation COM error while Qt swaps
+        # pages. Retry only an unanswered query, without moving focus.
+        for attempt in range(2):
+            if retained.strip():
+                break
+            time.sleep(0.3)
+            retained = press(f"repeat silent focus query for {label} ({attempt + 1})", "NVDA+tab")
         assert is_navigation_button(label, retained), (
-            f"Focus was lost after opening {label}: {retained}"
+            f"Could not confirm focus stayed on {label}: {retained!r}"
         )
 
     for label in reversed(pages[:-1]):
