@@ -1,5 +1,5 @@
 name: Sync Spanish translation catalog
-# rerun after keyboard focus regression tests
+# final rerun after full keyboard focus audit
 
 on:
   push:
