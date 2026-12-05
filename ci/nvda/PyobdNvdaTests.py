@@ -34,13 +34,16 @@ def demo(page):
     from PySide6.QtQml import QQmlApplicationEngine
     from PySide6.QtQuickControls2 import QQuickStyle
     from pyobd_app.app_model import AppModel
+    from pyobd_app.i18n import Languages
     from pyobd_app.tab_accessibility import install_sidebar, supported
 
     QQuickStyle.setStyle("Basic")
     app = QGuiApplication([])
-    model = AppModel()
+    languages = Languages(app)
+    model = AppModel(language=languages.install(app))
     engine = QQmlApplicationEngine()
     engine.rootContext().setContextProperty("appModel", model)
+    engine.rootContext().setContextProperty("languages", languages)
     engine.rootContext().setContextProperty("configureAccessibleSidebar", supported())
     engine.load(QUrl.fromLocalFile(str(ROOT / "pyobd_app" / "ui" / "Main.qml")))
     if not engine.rootObjects():
