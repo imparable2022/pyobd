@@ -59,7 +59,7 @@ ColumnLayout {
                         Label { text: "Live-data polling interval"; color: "#64748b" }
                         RowLayout {
                             Layout.fillWidth: true
-                            Slider { id: pollSlider; Layout.fillWidth: true; from: 30; to: 1000; stepSize: 10; value: appModel.pollInterval * 1000 }
+                            AccessibleSlider { id: pollSlider; accessibleName: "Live-data polling interval"; Layout.fillWidth: true; from: 30; to: 1000; stepSize: 10; value: appModel.pollInterval * 1000 }
                             Label { text: Math.round(pollSlider.value) + " ms"; Layout.preferredWidth: 70 }
                             Button { text: "Save"; onClicked: appModel.save_poll_interval(Math.round(pollSlider.value).toString()) }
                         }
@@ -128,7 +128,8 @@ ColumnLayout {
                             Label { text: appModel.manufacturerPackStatus; color: "#64748b"; elide: Text.ElideRight }
                         }
                         Label { text: "Installation ID"; font.bold: true }
-                        TextField {
+                        AccessibleTextField {
+                            accessibleName: "Installation ID"
                             text: appModel.packDeviceId
                             readOnly: true
                             selectByMouse: true

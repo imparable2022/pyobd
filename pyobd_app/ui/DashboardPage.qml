@@ -24,7 +24,8 @@ ColumnLayout {
         return 0
     }
 
-    function openProperties(card) {
+    function openProperties(card, opener) {
+        propertiesDialog.opener = opener
         selectedWidgetId = card.widgetId
         mainPidChoice.currentIndex = catalogIndex(card.pid)
         centerPidChoice.currentIndex = catalogIndex(card.centerPid || card.pid)
@@ -55,15 +56,16 @@ ColumnLayout {
             spacing: 6
             RowLayout {
                 Layout.fillWidth: true
-                ComboBox {
+                AccessibleComboBox {
+                    accessibleName: "Dashboard"
                     Layout.preferredWidth: 210
                     model: appModel.dashboardNames
                     currentIndex: Math.max(0, appModel.dashboardNames.indexOf(appModel.currentDashboard))
                     onActivated: appModel.select_dashboard(currentText)
                 }
-                Button { text: "New"; onClicked: newDashboardDialog.open() }
-                Button { text: "Rename"; onClicked: { renameDashboardName.text = appModel.currentDashboard; renameDashboardDialog.open() } }
-                Button { text: "Delete"; enabled: appModel.dashboardNames.length > 1; onClicked: deleteDashboardDialog.open() }
+                Button { id: newDashboardButton; text: "New"; onClicked: newDashboardDialog.open() }
+                Button { id: renameDashboardButton; text: "Rename"; onClicked: { renameDashboardName.text = appModel.currentDashboard; renameDashboardDialog.open() } }
+                Button { id: deleteDashboardButton; text: "Delete"; enabled: appModel.dashboardNames.length > 1; onClicked: deleteDashboardDialog.open() }
                 Button { text: root.editing ? "Done" : "Edit Dashboard"; onClicked: root.editing = !root.editing }
                 Item { Layout.fillWidth: true }
                 Label { text: appModel.dashboardMessage; color: "#64748b"; elide: Text.ElideRight }
@@ -71,8 +73,8 @@ ColumnLayout {
             RowLayout {
                 visible: root.editing
                 Layout.fillWidth: true
-                Button { text: "Add gauge"; onClicked: addDialog.open() }
-                Button { text: "Clear all"; enabled: appModel.dashboardWidgets.length > 0; onClicked: clearDashboardDialog.open() }
+                Button { id: addGaugeButton; text: "Add gauge"; onClicked: addDialog.open() }
+                Button { id: clearDashboardButton; text: "Clear all"; enabled: appModel.dashboardWidgets.length > 0; onClicked: clearDashboardDialog.open() }
                 Button { text: "Import"; onClicked: importDialog.open() }
                 Button { text: "Export"; onClicked: exportDialog.open() }
                 Button { text: "Restore"; onClicked: appModel.restore_dashboard() }
@@ -136,8 +138,26 @@ ColumnLayout {
                             ? Math.min(width, height) / 2
                             : (shape === "rectangle" ? 0 : 18)
                     color: "white"
-                    border.width: root.editing ? 2 : 1
-                    border.color: root.editing ? accent : "#dce3ec"
+                    border.width: root.editing || semanticValue.activeFocus ? 2 : 1
+                    border.color: root.editing ? accent : (semanticValue.activeFocus ? "#1858a8" : "#dce3ec")
+
+                    AccessibleValueDisplay {
+                        id: semanticValue
+                        anchors.fill: parent
+                        visible: !root.editing
+                        accessibleName: card.locked
+                                        ? card.title + ", locked"
+                                        : card.title + ", " + card.readingValue
+                                          + (card.unit ? " " + card.unit : "")
+                        accessibleDescription: card.locked
+                                               ? card.lockReason
+                                               : "PID " + card.pid
+                                                 + (card.centerPid
+                                                    ? ". Center " + card.centerReadingValue
+                                                      + (card.centerUnit ? " " + card.centerUnit : "")
+                                                      + ", PID " + card.centerPid
+                                                    : "")
+                    }
 
                     DragHandler {
                         target: card
@@ -160,6 +180,7 @@ ColumnLayout {
                             visible: card.shape !== "circle" || root.editing
                             Layout.fillWidth: true
                             Label {
+                                Accessible.ignored: true
                                 visible: card.shape !== "circle"
                                 text: card.title
                                 font.bold: true
@@ -171,7 +192,7 @@ ColumnLayout {
                                 elide: Text.ElideRight
                                 clip: true
                             }
-                            Label { visible: card.shape !== "circle"; text: card.pid; color: "#64748b"; font.pixelSize: 11 }
+                            Label { Accessible.ignored: true; visible: card.shape !== "circle"; text: card.pid; color: "#64748b"; font.pixelSize: 11 }
                             Item { visible: card.shape === "circle"; Layout.fillWidth: true }
                             ToolButton {
                                 visible: root.editing
@@ -179,7 +200,7 @@ ColumnLayout {
                                 Layout.preferredWidth: 52
                                 ToolTip.visible: hovered
                                 ToolTip.text: "Gauge properties"
-                                onClicked: root.openProperties(card)
+                                onClicked: root.openProperties(card, this)
                             }
                             ToolButton {
                                 visible: root.editing
@@ -210,13 +231,14 @@ ColumnLayout {
                             Layout.fillWidth: true
                             Layout.fillHeight: true
                             Layout.alignment: Qt.AlignCenter
-                            Label { anchors.horizontalCenter: parent.horizontalCenter; text: card.readingValue; font.pixelSize: 44; font.bold: true; color: "#172033" }
-                            Label { anchors.horizontalCenter: parent.horizontalCenter; text: card.unit; color: "#64748b"; font.pixelSize: 16 }
+                            Label { Accessible.ignored: true; anchors.horizontalCenter: parent.horizontalCenter; text: card.readingValue; font.pixelSize: 44; font.bold: true; color: "#172033" }
+                            Label { Accessible.ignored: true; anchors.horizontalCenter: parent.horizontalCenter; text: card.unit; color: "#64748b"; font.pixelSize: 16 }
                         }
 
                     }
 
                     Label {
+                        Accessible.ignored: true
                         visible: card.shape === "circle"
                         width: card.width * 0.62
                         anchors.horizontalCenter: parent.horizontalCenter
@@ -244,12 +266,14 @@ ColumnLayout {
                             width: Math.max(120, parent.width - 40)
                             spacing: 8
                             Label {
+                                Accessible.ignored: true
                                 anchors.horizontalCenter: parent.horizontalCenter
                                 text: "Locked"
                                 font.pixelSize: 18
                                 font.bold: true
                             }
                             Label {
+                                Accessible.ignored: true
                                 width: parent.width
                                 text: card.title
                                 font.bold: true
@@ -257,6 +281,7 @@ ColumnLayout {
                                 elide: Text.ElideRight
                             }
                             Label {
+                                Accessible.ignored: true
                                 width: parent.width
                                 text: card.lockReason
                                 color: "#64748b"
@@ -365,30 +390,36 @@ ColumnLayout {
         }
     }
 
-    Dialog {
+    AccessibleDialog {
         id: newDashboardDialog
+        opener: newDashboardButton
+        initialFocusItem: newDashboardName
         anchors.centerIn: Overlay.overlay
         width: 420
         title: "New dashboard"
         modal: true
         standardButtons: Dialog.Save | Dialog.Cancel
         onAccepted: appModel.create_dashboard(newDashboardName.text)
-        TextField { id: newDashboardName; width: 360; placeholderText: "Dashboard name" }
+        AccessibleTextField { id: newDashboardName; accessibleName: "Dashboard name"; width: 360; placeholderText: "Dashboard name" }
     }
 
-    Dialog {
+    AccessibleDialog {
         id: renameDashboardDialog
+        opener: renameDashboardButton
+        initialFocusItem: renameDashboardName
         anchors.centerIn: Overlay.overlay
         width: 420
         title: "Rename dashboard"
         modal: true
         standardButtons: Dialog.Save | Dialog.Cancel
         onAccepted: appModel.rename_dashboard(renameDashboardName.text)
-        TextField { id: renameDashboardName; width: 360 }
+        AccessibleTextField { id: renameDashboardName; accessibleName: "Dashboard name"; width: 360 }
     }
 
-    Dialog {
+    AccessibleDialog {
         id: deleteDashboardDialog
+        opener: deleteDashboardButton
+        initialStandardButton: Dialog.No
         anchors.centerIn: Overlay.overlay
         title: "Delete dashboard?"
         modal: true
@@ -397,8 +428,10 @@ ColumnLayout {
         Label { text: "Delete “" + appModel.currentDashboard + "”?" }
     }
 
-    Dialog {
+    AccessibleDialog {
         id: clearDashboardDialog
+        opener: clearDashboardButton
+        initialStandardButton: Dialog.No
         anchors.centerIn: Overlay.overlay
         title: "Clear dashboard?"
         modal: true
@@ -407,8 +440,9 @@ ColumnLayout {
         Label { text: "Remove every gauge from “" + appModel.currentDashboard + "”?" }
     }
 
-    Dialog {
+    AccessibleDialog {
         id: propertiesDialog
+        initialFocusItem: mainPidChoice
         property bool cancelled: false
         property bool saved: false
 
@@ -443,32 +477,32 @@ ColumnLayout {
             columnSpacing: 12
 
             Label { text: "Main PID" }
-            ComboBox { id: mainPidChoice; Layout.fillWidth: true; model: appModel.dashboardCatalog; textRole: "name"; valueRole: "pid" }
+            AccessibleComboBox { id: mainPidChoice; accessibleName: "Main PID"; Layout.fillWidth: true; model: appModel.dashboardCatalog; textRole: "name"; valueRole: "pid" }
             Label { text: "Widget name" }
-            TextField { id: titleField; Layout.fillWidth: true }
+            AccessibleTextField { id: titleField; accessibleName: "Widget name"; Layout.fillWidth: true }
             Label { text: "Display" }
-            ComboBox { id: displayChoice; Layout.fillWidth: true; model: ["digital", "dial", "combined"] }
+            AccessibleComboBox { id: displayChoice; accessibleName: "Display"; Layout.fillWidth: true; model: ["digital", "dial", "combined"] }
             Label { text: "Center PID"; visible: displayChoice.currentText === "combined" }
             ColumnLayout {
                 visible: displayChoice.currentText === "combined"
                 Layout.fillWidth: true
                 CheckBox { id: sameCenterPid; text: "Same as main PID" }
-                ComboBox { id: centerPidChoice; enabled: !sameCenterPid.checked; Layout.fillWidth: true; model: appModel.dashboardCatalog; textRole: "name"; valueRole: "pid" }
+                AccessibleComboBox { id: centerPidChoice; accessibleName: "Center PID"; enabled: !sameCenterPid.checked; Layout.fillWidth: true; model: appModel.dashboardCatalog; textRole: "name"; valueRole: "pid" }
             }
             Label { text: "Shape" }
-            ComboBox { id: shapeChoice; Layout.fillWidth: true; model: ["rounded", "circle", "rectangle"] }
+            AccessibleComboBox { id: shapeChoice; accessibleName: "Shape"; Layout.fillWidth: true; model: ["rounded", "circle", "rectangle"] }
             Label { text: "Colour" }
-            ComboBox { id: colourChoice; Layout.fillWidth: true; model: ["blue", "green", "orange", "red", "purple", "cyan"] }
+            AccessibleComboBox { id: colourChoice; accessibleName: "Colour"; Layout.fillWidth: true; model: ["blue", "green", "orange", "red", "purple", "cyan"] }
             Label { text: "Width" }
-            SpinBox { id: widthSpin; Layout.fillWidth: true; from: displayChoice.currentText === "digital" ? 120 : 240; to: 800; editable: true }
+            AccessibleSpinBox { id: widthSpin; accessibleName: "Width"; Layout.fillWidth: true; from: displayChoice.currentText === "digital" ? 120 : 240; to: 800; editable: true }
             Label { text: "Height" }
-            SpinBox { id: heightSpin; Layout.fillWidth: true; from: displayChoice.currentText === "digital" ? 100 : 240; to: 600; editable: true }
+            AccessibleSpinBox { id: heightSpin; accessibleName: "Height"; Layout.fillWidth: true; from: displayChoice.currentText === "digital" ? 100 : 240; to: 600; editable: true }
             Label { text: "Dial minimum"; visible: displayChoice.currentText !== "digital" }
-            TextField { id: minimumField; visible: displayChoice.currentText !== "digital"; Layout.fillWidth: true }
+            AccessibleTextField { id: minimumField; accessibleName: "Dial minimum"; visible: displayChoice.currentText !== "digital"; Layout.fillWidth: true }
             Label { text: "Dial maximum"; visible: displayChoice.currentText !== "digital" }
-            TextField { id: maximumField; visible: displayChoice.currentText !== "digital"; Layout.fillWidth: true }
+            AccessibleTextField { id: maximumField; accessibleName: "Dial maximum"; visible: displayChoice.currentText !== "digital"; Layout.fillWidth: true }
             Label { text: "Dial divisions"; visible: displayChoice.currentText !== "digital" }
-            SpinBox { id: divisionsSpin; visible: displayChoice.currentText !== "digital"; Layout.fillWidth: true; from: 2; to: 20; editable: true }
+            AccessibleSpinBox { id: divisionsSpin; accessibleName: "Dial divisions"; visible: displayChoice.currentText !== "digital"; Layout.fillWidth: true; from: 2; to: 20; editable: true }
 
             RowLayout {
                 Layout.columnSpan: 2
@@ -487,23 +521,37 @@ ColumnLayout {
         }
     }
 
-    Dialog {
+    AccessibleDialog {
         id: addDialog
+        opener: addGaugeButton
+        initialFocusItem: addGaugeList
         anchors.centerIn: Overlay.overlay
         width: 520
         height: 560
         modal: true
         title: "Add dashboard gauge"
         standardButtons: Dialog.Close
-        ListView {
+        AccessibleListView {
+            id: addGaugeList
+            accessibleName: "Available dashboard gauges"
             anchors.fill: parent
             model: appModel.dashboardCatalog
+            onActiveFocusChanged: {
+                if (activeFocus && count) {
+                    currentIndex = Math.max(0, currentIndex)
+                    Qt.callLater(function() {
+                        if (currentItem) currentItem.forceActiveFocus(Qt.TabFocusReason)
+                    })
+                }
+            }
             clip: true
             ScrollBar.vertical: ScrollBar { policy: ScrollBar.AlwaysOn }
-            delegate: ItemDelegate {
+            delegate: AccessibleListItem {
                 required property var modelData
                 width: ListView.view.width
+                focus: ListView.isCurrentItem
                 text: modelData.name + "  ·  " + modelData.pid
+                accessibleName: modelData.name + ", PID " + modelData.pid
                 onClicked: { appModel.add_dashboard_widget(modelData.pid); addDialog.close() }
             }
         }

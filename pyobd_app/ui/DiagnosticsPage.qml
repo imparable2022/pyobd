@@ -17,8 +17,13 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.margins: 18
         Button { text: "Scan codes"; highlighted: true; enabled: appModel.connected; onClicked: appModel.refresh_diagnostics() }
-        Button { text: "Code lookup"; onClicked: lookupDialog.open() }
-        Button { text: "Clear codes"; enabled: appModel.connected; onClicked: clearDialog.open() }
+        Button {
+            id: lookupButton
+            text: "Code lookup"
+            Accessible.name: text
+            onClicked: lookupDialog.open()
+        }
+        Button { id: clearCodesButton; text: "Clear codes"; enabled: appModel.connected; onClicked: clearDialog.open() }
         Item { Layout.fillWidth: true }
         Label { text: appModel.diagnosticCodes.length + " codes"; color: "#64748b" }
     }
@@ -60,27 +65,48 @@ ColumnLayout {
         ScrollBar.vertical: ScrollBar { policy: ScrollBar.AlwaysOn }
         spacing: 8
         model: appModel.diagnosticCodes
+        objectName: "diagnosticCodeList"
+        activeFocusOnTab: count > 0
+        keyNavigationEnabled: true
+        Accessible.role: Accessible.List
+        Accessible.name: "Diagnostic codes"
+        Keys.onPressed: event => {
+            if (count === 0 || (event.key !== Qt.Key_Home && event.key !== Qt.Key_End))
+                return
+            currentIndex = event.key === Qt.Key_Home ? 0 : count - 1
+            event.accepted = true
+        }
+
         delegate: Rectangle {
             required property var modelData
+            Accessible.role: Accessible.ListItem
+            Accessible.name: [modelData.code, modelData.description, modelData.category]
+                             .filter(value => !!value).join(", ")
+            Accessible.focusable: true
+            Accessible.focused: activeFocus
+            focus: ListView.isCurrentItem
             width: diagnosticList.width
             height: 84
             radius: 12
             color: "white"
-            border.color: "#dce3ec"
+            border.color: activeFocus ? "#1858a8" : "#dce3ec"
+            border.width: activeFocus ? 2 : 1
             RowLayout {
                 anchors.fill: parent
                 anchors.margins: 14
-                Label { text: modelData.code; font.pixelSize: 20; font.bold: true; color: "#b91c1c"; Layout.preferredWidth: 100 }
+                Label { Accessible.ignored: true; text: modelData.code; font.pixelSize: 20; font.bold: true; color: "#b91c1c"; Layout.preferredWidth: 100 }
                 ColumnLayout {
                     Layout.fillWidth: true
-                    Label { text: modelData.description; font.bold: true; color: "#172033"; wrapMode: Text.Wrap; Layout.fillWidth: true }
-                    Label { text: modelData.category; color: "#64748b" }
+                    Label { Accessible.ignored: true; text: modelData.description; font.bold: true; color: "#172033"; wrapMode: Text.Wrap; Layout.fillWidth: true }
+                    Label { Accessible.ignored: true; text: modelData.category; color: "#64748b" }
                 }
             }
         }
     }
-    Dialog {
+    AccessibleDialog {
         id: clearDialog
+        opener: clearCodesButton
+        initialStandardButton: Dialog.Cancel
         anchors.centerIn: Overlay.overlay
         title: "Clear diagnostic codes?"
         modal: true
@@ -88,8 +114,10 @@ ColumnLayout {
         onAccepted: appModel.clear_diagnostics()
         Label { text: "This also resets readiness monitors and may remove freeze-frame data."; wrapMode: Text.Wrap; width: 420 }
     }
-    Dialog {
+    AccessibleDialog {
         id: lookupDialog
+        opener: lookupButton
+        initialFocusItem: lookupSearch
         property var results: []
         anchors.centerIn: Overlay.overlay
         width: Math.min(760, Overlay.overlay.width - 48)
@@ -100,17 +128,25 @@ ColumnLayout {
         onOpened: {
             lookupSearch.text = ""
             results = appModel.lookup_diagnostic_codes("")
-            lookupSearch.forceActiveFocus()
+            lookupSearch.forceActiveFocus(Qt.TabFocusReason)
         }
         ColumnLayout {
             anchors.fill: parent
-            TextField {
+            AccessibleTextField {
                 id: lookupSearch
+                accessibleName: "Search code or description"
                 Layout.fillWidth: true
                 placeholderText: "Search code or description"
-                onTextChanged: lookupDialog.results = appModel.lookup_diagnostic_codes(text)
+                accessibleDescription: lookupDialog.title
+                onTextChanged: {
+                    lookupDialog.results = appModel.lookup_diagnostic_codes(text)
+                    lookupList.currentIndex = lookupDialog.results.length ? 0 : -1
+                }
             }
-            Label { text: lookupDialog.results.length + " codes"; color: "#64748b" }
+            Label {
+                text: lookupDialog.results.length ? lookupDialog.results.length + " codes" : "No matching codes"
+                color: "#64748b"
+            }
             ListView {
                 id: lookupList
                 Layout.fillWidth: true
@@ -118,18 +154,36 @@ ColumnLayout {
                 clip: true
                 spacing: 4
                 model: lookupDialog.results
+                activeFocusOnTab: true
+                keyNavigationEnabled: true
+                Accessible.role: Accessible.List
+                Accessible.name: count ? "Code lookup results" : "Code lookup results, no matching codes"
+                Keys.onPressed: event => {
+                    if (count === 0 || (event.key !== Qt.Key_Home && event.key !== Qt.Key_End))
+                        return
+                    currentIndex = event.key === Qt.Key_Home ? 0 : count - 1
+                    event.accepted = true
+                }
                 ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
                 delegate: Rectangle {
+                    required property int index
                     required property var modelData
+                    Accessible.role: Accessible.ListItem
+                    Accessible.name: modelData.code + ", " + modelData.description
+                    Accessible.focusable: true
+                    Accessible.focused: activeFocus
+                    focus: ListView.isCurrentItem
                     width: lookupList.width
                     height: 58
                     radius: 8
                     color: index % 2 ? "#f8fafc" : "white"
+                    border.color: activeFocus ? "#1858a8" : "transparent"
+                    border.width: activeFocus ? 2 : 0
                     RowLayout {
                         anchors.fill: parent
                         anchors.margins: 10
-                        Label { text: modelData.code; font.bold: true; color: "#172033"; Layout.preferredWidth: 90 }
-                        Label { text: modelData.description; color: "#334155"; wrapMode: Text.Wrap; Layout.fillWidth: true }
+                        Label { Accessible.ignored: true; text: modelData.code; font.bold: true; color: "#172033"; Layout.preferredWidth: 90 }
+                        Label { Accessible.ignored: true; text: modelData.description; color: "#334155"; wrapMode: Text.Wrap; Layout.fillWidth: true }
                     }
                 }
             }

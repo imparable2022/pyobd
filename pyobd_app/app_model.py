@@ -96,6 +96,9 @@ class AppModel(QObject):
         self._graph_pids = self._store.graph_pids()
         self._graph_presets = self._store.graph_presets()
         self._current_graph_preset = ""
+        self._graph_view_mode = str(self._preferences.get("graph_view_mode", "graphs"))
+        if self._graph_view_mode not in ("graphs", "table", "both"):
+            self._graph_view_mode = "graphs"
         self._profiles = self._store.profiles()
         self._active_profile_id = ""
         self._vehicle_profile_status = ""
@@ -836,6 +839,85 @@ class AppModel(QObject):
     @Slot(str, result="QVariantList")
     def graph_samples(self, pid):
         return [list(sample) for sample in self._history.get(pid, ())]
+
+    @Slot(str, int, result="QVariantMap")
+    def graph_summary(self, pid, window_seconds):
+        samples = list(self._history.get(pid, ()))
+        if samples and window_seconds > 0:
+            end = samples[-1][0]
+            start = end - window_seconds
+            samples = [sample for sample in samples if sample[0] >= start]
+
+        reading = self._readings.get(pid, {})
+        name = reading.get("label") or next(
+            (item.get("name") for item in self._supported_pids if item.get("pid") == pid),
+            pid,
+        )
+        unit = str(reading.get("unit", ""))
+        if not samples:
+            return {
+                "pid": pid, "name": name, "unit": unit,
+                "current": str(reading.get("value", "---")),
+                "minimum": "---", "average": "---", "maximum": "---",
+                "sampleCount": 0,
+            }
+
+        values = [float(sample[1]) for sample in samples]
+        def display(value):
+            return "{:.2f}".format(value).rstrip("0").rstrip(".")
+
+        return {
+            "pid": pid, "name": name, "unit": unit,
+            "current": str(reading.get("value", display(values[-1]))),
+            "minimum": display(min(values)),
+            "average": display(sum(values) / len(values)),
+            "maximum": display(max(values)),
+            "sampleCount": len(values),
+        }
+
+    @Slot(str, int, result="QVariantList")
+    def graph_sample_rows(self, pid, window_seconds):
+        samples = list(self._history.get(pid, ()))
+        if samples and window_seconds > 0:
+            end = samples[-1][0]
+            start = end - window_seconds
+            samples = [sample for sample in samples if sample[0] >= start]
+        if not samples:
+            return []
+
+        end = samples[-1][0]
+        reading = self._readings.get(pid, {})
+        unit = str(reading.get("unit", ""))
+
+        def display(value):
+            return "{:.2f}".format(float(value)).rstrip("0").rstrip(".")
+
+        rows = []
+        for timestamp, value in samples:
+            seconds_ago = max(0.0, end - timestamp)
+            age = (
+                "{:.1f}".format(seconds_ago).rstrip("0").rstrip(".")
+                if seconds_ago < 10 else "{:.0f}".format(seconds_ago)
+            )
+            rows.append({
+                "age": age,
+                "value": display(value),
+                "unit": unit,
+            })
+        return rows
+
+    @Property(str, notify=stateChanged)
+    def graphViewMode(self):
+        return self._graph_view_mode
+
+    @Slot(str)
+    def set_graph_view_mode(self, mode):
+        if mode not in ("graphs", "table", "both") or mode == self._graph_view_mode:
+            return
+        self._graph_view_mode = mode
+        self._preferences["graph_view_mode"] = mode
+        self._store.save_preferences(self._preferences)
+        self.stateChanged.emit()
 
     @Property("QStringList", notify=graphSelectionChanged)
     def graphPids(self):

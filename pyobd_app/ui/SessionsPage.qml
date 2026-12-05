@@ -22,9 +22,9 @@ ColumnLayout {
         Label { text: appModel.recordedSessions.length + " recorded sessions"; color: "#64748b"; Layout.fillWidth: true }
         Label { text: appModel.replayStatus; color: "#64748b" }
         Button { text: appModel.replayActive ? "Stop" : "Replay"; enabled: appModel.replayActive || !!selectedSession.csv_path; onClicked: appModel.replayActive ? appModel.stop_session_replay() : appModel.start_session_replay(selectedSession.csv_path) }
-        Button { text: "Rename"; enabled: !!selectedSession.csv_path; onClicked: { renameField.text = selectedSession.name || ""; renameDialog.open() } }
+        Button { id: renameSessionButton; text: "Rename"; enabled: !!selectedSession.csv_path; onClicked: { renameField.text = selectedSession.name || ""; renameDialog.open() } }
         Button { text: "Export"; enabled: !!selectedSession.csv_path; onClicked: exportDialog.open() }
-        Button { text: "Delete"; enabled: !!selectedSession.csv_path; onClicked: deleteDialog.open() }
+        Button { id: deleteSessionButton; text: "Delete"; enabled: !!selectedSession.csv_path; onClicked: deleteDialog.open() }
         Button { text: "Open folder"; onClicked: appModel.open_app_link("recordings") }
     }
 
@@ -46,8 +46,9 @@ ColumnLayout {
         }
     }
 
-    ListView {
+    AccessibleListView {
         id: sessionList
+        accessibleName: "Recorded sessions"
         Layout.fillWidth: true
         Layout.fillHeight: true
         Layout.minimumHeight: 0
@@ -57,25 +58,36 @@ ColumnLayout {
         clip: true
         model: appModel.recordedSessions
         ScrollBar.vertical: ScrollBar { policy: ScrollBar.AlwaysOn }
-        delegate: ItemDelegate {
+        delegate: AccessibleListItem {
             required property int index
             required property var modelData
             width: sessionList.width
             height: 62
+            focus: ListView.isCurrentItem
+            accessibleName: [
+                modelData.name || "Untitled session",
+                modelData.vehicle || "Unassigned vehicle",
+                "Recorded " + (modelData.started_at || "unknown"),
+                (modelData.samples || 0) + " samples",
+                "Duration " + root.durationLabel(modelData.duration_seconds)
+            ].join(", ")
+            accessibleDescription: highlighted ? "Selected session" : ""
             highlighted: root.selectedSession.csv_path === modelData.csv_path
             onClicked: root.selectedSession = modelData
             contentItem: RowLayout {
-                Label { text: modelData.name || "Untitled session"; Layout.fillWidth: true; font.bold: true; elide: Text.ElideRight }
-                Label { text: modelData.vehicle || "Unassigned"; Layout.preferredWidth: 170; elide: Text.ElideRight; color: "#64748b" }
-                Label { text: modelData.started_at || "Unknown"; Layout.preferredWidth: 190; elide: Text.ElideRight; color: "#64748b" }
-                Label { text: modelData.samples || 0; Layout.preferredWidth: 80; horizontalAlignment: Text.AlignRight }
-                Label { text: root.durationLabel(modelData.duration_seconds); Layout.preferredWidth: 90; horizontalAlignment: Text.AlignRight }
+                Label { Accessible.ignored: true; text: modelData.name || "Untitled session"; Layout.fillWidth: true; font.bold: true; elide: Text.ElideRight }
+                Label { Accessible.ignored: true; text: modelData.vehicle || "Unassigned"; Layout.preferredWidth: 170; elide: Text.ElideRight; color: "#64748b" }
+                Label { Accessible.ignored: true; text: modelData.started_at || "Unknown"; Layout.preferredWidth: 190; elide: Text.ElideRight; color: "#64748b" }
+                Label { Accessible.ignored: true; text: modelData.samples || 0; Layout.preferredWidth: 80; horizontalAlignment: Text.AlignRight }
+                Label { Accessible.ignored: true; text: root.durationLabel(modelData.duration_seconds); Layout.preferredWidth: 90; horizontalAlignment: Text.AlignRight }
             }
         }
     }
 
-    Dialog {
+    AccessibleDialog {
         id: renameDialog
+        opener: renameSessionButton
+        initialFocusItem: renameField
         anchors.centerIn: Overlay.overlay
         title: "Rename session"
         modal: true
@@ -83,8 +95,10 @@ ColumnLayout {
         onAccepted: appModel.rename_session(root.selectedSession.csv_path, renameField.text)
         TextField { id: renameField; width: 360 }
     }
-    Dialog {
+    AccessibleDialog {
         id: deleteDialog
+        opener: deleteSessionButton
+        initialStandardButton: Dialog.No
         anchors.centerIn: Overlay.overlay
         title: "Delete session?"
         modal: true

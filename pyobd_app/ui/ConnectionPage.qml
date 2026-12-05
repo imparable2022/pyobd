@@ -47,8 +47,9 @@ ScrollView {
                 anchors.margins: 20
                 spacing: 14
                 Label { text: "Adapter connection"; font.pixelSize: 20; font.bold: true; color: "#172033" }
-                ComboBox {
+                AccessibleComboBox {
                     id: transport
+                    accessibleName: "Connection transport"
                     Layout.fillWidth: true
                     model: ["Auto detect", "Demo", "USB / Serial", "Wi-Fi", "Bluetooth", "Custom URL"]
                     onCurrentTextChanged: {
@@ -56,19 +57,21 @@ ScrollView {
                             wifiAddress.text = "192.168.0.10"
                     }
                 }
-                TextField {
+                AccessibleTextField {
                     id: wifiAddress
+                    accessibleName: "Adapter IP address"
                     Layout.fillWidth: true
                     visible: transport.currentText === "Wi-Fi"
                     placeholderText: "Adapter IP address"
                     text: "192.168.0.10"
                 }
-                TextField { id: serialAddress; Layout.fillWidth: true; visible: transport.currentText === "USB / Serial"; placeholderText: "COM port or serial device (blank scans automatically)" }
-                TextField { id: bluetoothAddress; Layout.fillWidth: true; visible: transport.currentText === "Bluetooth"; placeholderText: "RFCOMM address or COM port" }
-                TextField { id: customAddress; Layout.fillWidth: true; visible: transport.currentText === "Custom URL"; placeholderText: "Connection URL" }
-                TextField { id: port; Layout.fillWidth: true; visible: transport.currentText === "Wi-Fi"; placeholderText: "Port"; text: "35000" }
-                ComboBox {
+                AccessibleTextField { id: serialAddress; accessibleName: "COM port or serial device"; Layout.fillWidth: true; visible: transport.currentText === "USB / Serial"; placeholderText: "COM port or serial device (blank scans automatically)" }
+                AccessibleTextField { id: bluetoothAddress; accessibleName: "Bluetooth RFCOMM address or COM port"; Layout.fillWidth: true; visible: transport.currentText === "Bluetooth"; placeholderText: "RFCOMM address or COM port" }
+                AccessibleTextField { id: customAddress; accessibleName: "Connection URL"; Layout.fillWidth: true; visible: transport.currentText === "Custom URL"; placeholderText: "Connection URL" }
+                AccessibleTextField { id: port; accessibleName: "Wi-Fi port"; Layout.fillWidth: true; visible: transport.currentText === "Wi-Fi"; placeholderText: "Port"; text: "35000" }
+                AccessibleComboBox {
                     id: baudrate
+                    accessibleName: "Baud rate"
                     Layout.fillWidth: true
                     visible: transport.currentText !== "Wi-Fi" && transport.currentText !== "Demo"
                     model: ["AUTO", "38400", "9600", "115200", "57600", "19200", "14400", "3000000", "2000000", "1000000", "250000", "230400", "128000", "500000", "460800", "576000", "921600", "1152000", "1500000", "2500000", "3500000", "4000000"]
@@ -76,9 +79,9 @@ ScrollView {
                 RowLayout {
                     Layout.fillWidth: true
                     visible: transport.currentText !== "Demo"
-                    TextField { id: timeout; Layout.fillWidth: true; placeholderText: "Connection timeout (seconds)"; text: "1.0" }
+                    AccessibleTextField { id: timeout; accessibleName: "Connection timeout in seconds"; Layout.fillWidth: true; placeholderText: "Connection timeout (seconds)"; text: "1.0" }
                     Label { text: "Reconnect attempts"; color: "#64748b" }
-                    SpinBox { id: retries; from: 1; to: 10; value: 5; editable: true }
+                    AccessibleSpinBox { id: retries; accessibleName: "Reconnect attempts"; from: 1; to: 10; value: 5; editable: true }
                 }
                 ColumnLayout {
                     Layout.fillWidth: true
@@ -125,9 +128,9 @@ ScrollView {
                 RowLayout {
                     Layout.fillWidth: true
                     Label { text: "Send mode"; color: "#64748b" }
-                    ComboBox { id: sendMode; Layout.fillWidth: true; model: ["FAST", "NORMAL"]; currentIndex: 1 }
+                    AccessibleComboBox { id: sendMode; accessibleName: "Send mode"; Layout.fillWidth: true; model: ["FAST", "NORMAL"]; currentIndex: 1 }
                     Label { text: "Measurements"; color: "#64748b" }
-                    ComboBox { id: measurements; Layout.fillWidth: true; model: ["IMPERIAL", "METRIC"] }
+                    AccessibleComboBox { id: measurements; accessibleName: "Measurements"; Layout.fillWidth: true; model: ["IMPERIAL", "METRIC"] }
                 }
                 CheckBox { text: "Auto-connect"; enabled: false }
                 RowLayout {
