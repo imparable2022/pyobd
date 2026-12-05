@@ -13,6 +13,7 @@ from PySide6.QtTest import QTest
 
 from pyobd_app.app_model import AppModel
 from pyobd_app.i18n import Languages
+from pyobd_app.tab_accessibility import install_sidebar, supported
 
 
 def run(language):
@@ -27,9 +28,12 @@ def run(language):
     engine = QQmlApplicationEngine()
     engine.rootContext().setContextProperty("appModel", model)
     engine.rootContext().setContextProperty("languages", languages)
+    engine.rootContext().setContextProperty("configureAccessibleSidebar", supported())
     engine.load(QUrl.fromLocalFile(str(Path("pyobd_app/ui/Main.qml").resolve())))
     assert engine.rootObjects()
     win = engine.rootObjects()[0]
+    install_sidebar(win)
+    win.show()
     win.requestActivate()
 
     def key(value, modifier=Qt.NoModifier):
@@ -54,8 +58,23 @@ def run(language):
         assert model.page == "Overview", "Tab alone must not change pages"
         assert QAccessible.queryAccessibleInterface(overview).state().selected, "Overview lost selection"
         assert not QAccessible.queryAccessibleInterface(dashboard).state().selected, "Focused Dashboard falsely selected"
+        if supported():
+            dashboard_ax = QAccessible.queryAccessibleInterface(dashboard)
+            overview_ax = QAccessible.queryAccessibleInterface(overview)
+            container = dashboard_ax.parent()
+            assert container.role() == QAccessible.Role.PageTabList
+            assert container.rect().isValid()
+            selection = container.selectionInterface()
+            assert selection is not None and selection.selectedItemCount() == 1
+            assert selection.selectedItem(0).object() == overview
+            assert selection.isSelected(overview_ax) and not selection.isSelected(dashboard_ax)
+            assert dashboard_ax.state().focused and not overview_ax.state().focused
         key(Qt.Key_Return)
         assert model.page == "Dashboard"
+        if supported():
+            assert selection.isSelected(dashboard_ax) and not selection.isSelected(overview_ax)
+            assert selection.select(overview_ax) and model.page == "Overview"
+            assert selection.select(dashboard_ax) and model.page == "Dashboard"
         assert QAccessible.queryAccessibleInterface(dashboard).state().selected, "Dashboard did not become selected"
         assert not QAccessible.queryAccessibleInterface(overview).state().selected, "Overview still selected"
         focus_tab("Graphs", "Gráficos")

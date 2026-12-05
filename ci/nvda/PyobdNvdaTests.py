@@ -34,16 +34,22 @@ def demo(page):
     from PySide6.QtQml import QQmlApplicationEngine
     from PySide6.QtQuickControls2 import QQuickStyle
     from pyobd_app.app_model import AppModel
+    from pyobd_app.tab_accessibility import install_sidebar, supported
 
     QQuickStyle.setStyle("Basic")
     app = QGuiApplication([])
     model = AppModel()
     engine = QQmlApplicationEngine()
     engine.rootContext().setContextProperty("appModel", model)
+    engine.rootContext().setContextProperty("configureAccessibleSidebar", supported())
     engine.load(QUrl.fromLocalFile(str(ROOT / "pyobd_app" / "ui" / "Main.qml")))
     if not engine.rootObjects():
         model.shutdown()
         return 2
+
+    window = engine.rootObjects()[0]
+    install_sidebar(window)
+    window.show()
 
     navigation_state = OUT / "navigation.json"
     if page in ("Navigation", "Tab Selection"):

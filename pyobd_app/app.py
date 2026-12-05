@@ -11,6 +11,7 @@ from PySide6.QtQuickControls2 import QQuickStyle
 from .app_info import APP_VERSION
 from .app_model import AppModel
 from .i18n import Languages
+from .tab_accessibility import install_sidebar, supported
 
 
 def main():
@@ -30,9 +31,15 @@ def main():
     engine = QQmlApplicationEngine()
     engine.rootContext().setContextProperty("appModel", model)
     engine.rootContext().setContextProperty("languages", languages)
+    configure_sidebar = sys.platform == "win32" and supported()
+    engine.rootContext().setContextProperty("configureAccessibleSidebar", configure_sidebar)
     engine.load(QUrl.fromLocalFile(str(Path(__file__).parent / "ui" / "Main.qml")))
     if not engine.rootObjects():
         return 1
+    window = engine.rootObjects()[0]
+    if configure_sidebar:
+        install_sidebar(window)
+    window.show()
     exit_code = app.exec()
     model.shutdown()
     del engine

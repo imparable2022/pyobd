@@ -1587,6 +1587,10 @@ Basado en el trabajo de Jure Poljsak, SeCons Ltd. y Charles Donour Sizemore</tra
     <context>
         <name>Main</name>
         <message>
+            <source>Navigation</source>
+            <translation>Navegación</translation>
+        </message>
+        <message>
             <location filename="../ui/Main.qml" line="12" />
             <source>pyOBD v%1 - Modified by Fare Brothers, LLC</source>
             <translation>pyOBD v%1 - Modificado por Fare Brothers, LLC</translation>

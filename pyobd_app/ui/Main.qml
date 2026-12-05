@@ -4,7 +4,7 @@ import QtQuick.Layouts
 
 ApplicationWindow {
     id: window
-    visible: true
+    visible: typeof configureAccessibleSidebar === "undefined" || !configureAccessibleSidebar
     width: 1440
     height: 900
     minimumWidth: 1050
@@ -63,6 +63,10 @@ ApplicationWindow {
 
                 ListView {
                     id: navigationList
+                    objectName: "pyobdNavigationTabList"
+                    Accessible.role: Accessible.PageTabList
+                    readonly property string tabListName: qsTr("Navigation")
+                    Accessible.name: tabListName
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     clip: true
@@ -70,7 +74,10 @@ ApplicationWindow {
                     model: ["Overview", "Dashboard", "Live Data", "Graphs", "Diagnostics", "Readiness", "Freeze Frame", "Vehicles", "Sessions", "Settings"]
                     delegate: Button {
                         id: navigationButton
+                        objectName: "pyobdNavigationTab"
                         required property string modelData
+                        required property int index
+                        readonly property int tabOrder: index
                         width: navigationList.width
                         height: 44
                         text: window.pageLabel(modelData)
@@ -82,7 +89,11 @@ ApplicationWindow {
                         Accessible.selected: appModel.page === navigationButton.modelData
                         Accessible.focusable: true
                         Accessible.focused: activeFocus
-                        onClicked: modelData === "Settings" ? appModel.open_settings("General") : appModel.select_page(modelData)
+                        function activateTab() {
+                            if (modelData === "Settings") appModel.open_settings("General")
+                            else appModel.select_page(modelData)
+                        }
+                        onClicked: activateTab()
                         Keys.onPressed: event => {
                             if (event.key !== Qt.Key_Return && event.key !== Qt.Key_Enter) return
                             event.accepted = true
