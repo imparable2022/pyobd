@@ -88,6 +88,10 @@ ApplicationWindow {
                         Accessible.name: text
                         Accessible.selectable: true
                         Accessible.selected: appModel.page === navigationButton.modelData
+                        // NVDA suppresses the native state on focus in a single-selection group.
+                        // Keep the real state and expose the open tab as a short description.
+                        Accessible.description: appModel.page !== navigationButton.modelData ? ""
+                            : (languages.choice || Qt.locale().name).startsWith("es") ? "Seleccionada" : "Selected"
                         Accessible.focusable: true
                         Accessible.focused: activeFocus
                         function activateTab() {
