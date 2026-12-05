@@ -1755,19 +1755,19 @@ Basado en el trabajo de Jure Poljsak, SeCons Ltd. y Charles Donour Sizemore</tra
         <name>ReadinessPage</name>
         <message>
             <location filename="../ui/ReadinessPage.qml" line="14" />
-            <location filename="../ui/ReadinessPage.qml" line="131" />
+            <location filename="../ui/ReadinessPage.qml" line="132" />
             <source>Ready</source>
             <translation>Listo</translation>
         </message>
         <message>
             <location filename="../ui/ReadinessPage.qml" line="15" />
-            <location filename="../ui/ReadinessPage.qml" line="132" />
+            <location filename="../ui/ReadinessPage.qml" line="133" />
             <source>Not ready</source>
             <translation>No listo</translation>
         </message>
         <message>
             <location filename="../ui/ReadinessPage.qml" line="16" />
-            <location filename="../ui/ReadinessPage.qml" line="133" />
+            <location filename="../ui/ReadinessPage.qml" line="134" />
             <source>Unsupported</source>
             <translation>No compatible</translation>
         </message>
@@ -1807,52 +1807,52 @@ Basado en el trabajo de Jure Poljsak, SeCons Ltd. y Charles Donour Sizemore</tra
             <translation>Fallos de encendido</translation>
         </message>
         <message>
-            <location filename="../ui/ReadinessPage.qml" line="152" />
+            <location filename="../ui/ReadinessPage.qml" line="153" />
             <source>Readiness shows which emissions monitors have completed. Clearing diagnostic codes resets readiness.</source>
             <translation>Aquí puedes ver qué monitores de emisiones ya completaron sus comprobaciones. Borrar los códigos de falla reinicia los monitores.</translation>
         </message>
         <message>
-            <location filename="../ui/ReadinessPage.qml" line="174" />
+            <location filename="../ui/ReadinessPage.qml" line="175" />
             <source>Readiness monitors</source>
             <translation>Monitores de emisiones</translation>
         </message>
         <message>
-            <location filename="../ui/ReadinessPage.qml" line="174" />
+            <location filename="../ui/ReadinessPage.qml" line="175" />
             <source>Readiness monitors, no results</source>
             <translation>Monitores de emisiones, sin resultados</translation>
         </message>
         <message>
-            <location filename="../ui/ReadinessPage.qml" line="213" />
+            <location filename="../ui/ReadinessPage.qml" line="214" />
             <source>Mode 06 misfire results are shown only for cylinder monitors supported by the vehicle.</source>
             <translation>El modo 06 solo muestra fallos de encendido de los cilindros cuyos monitores son compatibles con el vehículo.</translation>
         </message>
         <message>
-            <location filename="../ui/ReadinessPage.qml" line="232" />
+            <location filename="../ui/ReadinessPage.qml" line="233" />
             <source>Cylinder misfire results</source>
             <translation>Resultados de fallos de encendido por cilindro</translation>
         </message>
         <message>
-            <location filename="../ui/ReadinessPage.qml" line="232" />
+            <location filename="../ui/ReadinessPage.qml" line="233" />
             <source>Cylinder misfire results, no results</source>
             <translation>Resultados de fallos de encendido por cilindro, sin resultados</translation>
         </message>
         <message>
-            <location filename="../ui/ReadinessPage.qml" line="245" />
+            <location filename="../ui/ReadinessPage.qml" line="246" />
             <source>Cylinder %1, %2</source>
             <translation>Cilindro %1, %2</translation>
         </message>
         <message>
-            <location filename="../ui/ReadinessPage.qml" line="258" />
+            <location filename="../ui/ReadinessPage.qml" line="259" />
             <source>Cylinder </source>
             <translation>Cilindro </translation>
         </message>
         <message>
-            <location filename="../ui/ReadinessPage.qml" line="270" />
+            <location filename="../ui/ReadinessPage.qml" line="271" />
             <source>No supported per-cylinder misfire monitors</source>
             <translation>No hay monitores compatibles de fallos de encendido por cilindro</translation>
         </message>
         <message>
-            <location filename="../ui/ReadinessPage.qml" line="270" />
+            <location filename="../ui/ReadinessPage.qml" line="271" />
             <source>Connect to read misfire monitors</source>
             <translation>Conecta el vehículo para leer los monitores de fallos de encendido</translation>
         </message>
@@ -2026,125 +2026,125 @@ Basado en el trabajo de Jure Poljsak, SeCons Ltd. y Charles Donour Sizemore</tra
             <translation>Acerca de</translation>
         </message>
         <message>
-            <location filename="../ui/SettingsPage.qml" line="53" />
-            <location filename="../ui/SettingsPage.qml" line="58" />
+            <location filename="../ui/SettingsPage.qml" line="59" />
+            <location filename="../ui/SettingsPage.qml" line="64" />
             <source>Application language</source>
             <translation>Idioma del programa</translation>
         </message>
         <message>
-            <location filename="../ui/SettingsPage.qml" line="56" />
+            <location filename="../ui/SettingsPage.qml" line="62" />
             <source>System language</source>
             <translation>Idioma del sistema</translation>
         </message>
         <message>
-            <location filename="../ui/SettingsPage.qml" line="66" />
+            <location filename="../ui/SettingsPage.qml" line="72" />
             <source>Restart pyOBD to apply the language change.</source>
             <translation>Reinicia pyOBD para aplicar el cambio de idioma.</translation>
         </message>
         <message>
-            <location filename="../ui/SettingsPage.qml" line="81" />
+            <location filename="../ui/SettingsPage.qml" line="87" />
             <source>Performance</source>
             <translation>Rendimiento</translation>
         </message>
         <message>
-            <location filename="../ui/SettingsPage.qml" line="82" />
-            <location filename="../ui/SettingsPage.qml" line="85" />
+            <location filename="../ui/SettingsPage.qml" line="88" />
+            <location filename="../ui/SettingsPage.qml" line="91" />
             <source>Live-data polling interval</source>
             <translation>Intervalo de lectura de datos en vivo</translation>
         </message>
         <message>
-            <location filename="../ui/SettingsPage.qml" line="87" />
+            <location filename="../ui/SettingsPage.qml" line="93" />
             <source>Save</source>
             <translation>Guardar</translation>
         </message>
         <message>
-            <location filename="../ui/SettingsPage.qml" line="89" />
+            <location filename="../ui/SettingsPage.qml" line="95" />
             <source>The new polling interval applies on the next connection.</source>
             <translation>El nuevo intervalo de lectura se aplica en la próxima conexión.</translation>
         </message>
         <message>
-            <location filename="../ui/SettingsPage.qml" line="91" />
+            <location filename="../ui/SettingsPage.qml" line="97" />
             <source>Current polling: %1 · Vehicle worker: %2</source>
             <translation>Lectura actual: %1 · Servicio del vehículo: %2</translation>
         </message>
         <message>
-            <location filename="../ui/SettingsPage.qml" line="107" />
+            <location filename="../ui/SettingsPage.qml" line="113" />
             <source>Updates and logs</source>
             <translation>Actualizaciones y registros</translation>
         </message>
         <message>
-            <location filename="../ui/SettingsPage.qml" line="110" />
+            <location filename="../ui/SettingsPage.qml" line="116" />
             <source>Check for updates</source>
             <translation>Buscar actualizaciones</translation>
         </message>
         <message>
-            <location filename="../ui/SettingsPage.qml" line="111" />
+            <location filename="../ui/SettingsPage.qml" line="117" />
             <source>Open releases</source>
             <translation>Ver versiones</translation>
         </message>
         <message>
-            <location filename="../ui/SettingsPage.qml" line="115" />
+            <location filename="../ui/SettingsPage.qml" line="121" />
             <source>Log file</source>
             <translation>Archivo de registro</translation>
         </message>
         <message>
-            <location filename="../ui/SettingsPage.qml" line="119" />
+            <location filename="../ui/SettingsPage.qml" line="125" />
             <source>Open log folder</source>
             <translation>Abrir carpeta de registros</translation>
         </message>
         <message>
-            <location filename="../ui/SettingsPage.qml" line="121" />
+            <location filename="../ui/SettingsPage.qml" line="127" />
             <source>Recordings</source>
             <translation>Grabaciones</translation>
         </message>
         <message>
-            <location filename="../ui/SettingsPage.qml" line="125" />
+            <location filename="../ui/SettingsPage.qml" line="131" />
             <source>Open recordings folder</source>
             <translation>Abrir carpeta de grabaciones</translation>
         </message>
         <message>
-            <location filename="../ui/SettingsPage.qml" line="140" />
+            <location filename="../ui/SettingsPage.qml" line="146" />
             <source>Manufacturer PID packs</source>
             <translation>Paquetes de PID del fabricante</translation>
         </message>
         <message>
-            <location filename="../ui/SettingsPage.qml" line="142" />
+            <location filename="../ui/SettingsPage.qml" line="148" />
             <source>Install signed Fare Brothers pack and license files. Shared dashboards keep unavailable manufacturer gauges locked.</source>
             <translation>Instala paquetes y archivos de licencia firmados de Fare Brothers. Los tableros compartidos mantienen bloqueados los indicadores de fabricante que no están disponibles.</translation>
         </message>
         <message>
-            <location filename="../ui/SettingsPage.qml" line="148" />
+            <location filename="../ui/SettingsPage.qml" line="154" />
             <source>Install pack</source>
             <translation>Instalar paquete</translation>
         </message>
         <message>
-            <location filename="../ui/SettingsPage.qml" line="149" />
+            <location filename="../ui/SettingsPage.qml" line="155" />
             <source>Install license</source>
             <translation>Instalar licencia</translation>
         </message>
         <message>
-            <location filename="../ui/SettingsPage.qml" line="153" />
-            <location filename="../ui/SettingsPage.qml" line="155" />
+            <location filename="../ui/SettingsPage.qml" line="159" />
+            <location filename="../ui/SettingsPage.qml" line="161" />
             <source>Installation ID</source>
             <translation>ID de instalación</translation>
         </message>
         <message>
-            <location filename="../ui/SettingsPage.qml" line="173" />
+            <location filename="../ui/SettingsPage.qml" line="179" />
             <source>Install manufacturer PID pack</source>
             <translation>Instalar paquete de PID del fabricante</translation>
         </message>
         <message>
-            <location filename="../ui/SettingsPage.qml" line="175" />
+            <location filename="../ui/SettingsPage.qml" line="181" />
             <source>pyOBD Manufacturer Pack (*.pyobd-pack)</source>
             <translation>Paquete de fabricante de pyOBD (*.pyobd-pack)</translation>
         </message>
         <message>
-            <location filename="../ui/SettingsPage.qml" line="181" />
+            <location filename="../ui/SettingsPage.qml" line="187" />
             <source>Install manufacturer pack license</source>
             <translation>Instalar licencia del paquete del fabricante</translation>
         </message>
         <message>
-            <location filename="../ui/SettingsPage.qml" line="183" />
+            <location filename="../ui/SettingsPage.qml" line="189" />
             <source>pyOBD Pack License (*.pyobd-license)</source>
             <translation>Licencia de paquete de pyOBD (*.pyobd-license)</translation>
         </message>
@@ -2168,6 +2168,11 @@ Basado en el trabajo de Jure Poljsak, SeCons Ltd. y Charles Donour Sizemore</tra
             <location filename="../ui/TracePage.qml" line="12" />
             <source>Open log folder</source>
             <translation>Abrir carpeta de registros</translation>
+        </message>
+        <message>
+            <location filename="../ui/TracePage.qml" line="25" />
+            <source>Trace</source>
+            <translation>Registro técnico</translation>
         </message>
     </context>
     <context>
