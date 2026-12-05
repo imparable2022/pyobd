@@ -9,6 +9,15 @@ ColumnLayout {
     property int unsupportedCount: 0
     spacing: 10
 
+    function statusLabel(status) {
+        switch (status) {
+        case "Ready": return qsTr("Ready")
+        case "Not ready": return qsTr("Not ready")
+        case "Unsupported": return qsTr("Unsupported")
+        default: return status
+        }
+    }
+
     ListModel { id: monitorRows }
     ListModel { id: cylinderRows }
 
@@ -65,12 +74,12 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.margins: 18
         Label {
-            text: tabs.currentIndex === 0 ? "Readiness monitor status" : "Mode 06 misfire results"
+            text: tabs.currentIndex === 0 ? qsTr("Readiness monitor status") : qsTr("Mode 06 misfire results")
             color: "#64748b"
             Layout.fillWidth: true
         }
         Button {
-            text: "Refresh"
+            text: qsTr("Refresh")
             Accessible.role: Accessible.Button
             Accessible.name: tabs.currentIndex === 0 ? "Refresh readiness monitors" : "Refresh misfire results"
             highlighted: true
@@ -84,8 +93,8 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.leftMargin: 18
         Layout.rightMargin: 18
-        FocusTab { text: "Readiness" }
-        FocusTab { text: "Misfire Results"; onClicked: if (appModel.connected) appModel.refresh_misfire() }
+        FocusTab { text: qsTr("Readiness") }
+        FocusTab { text: qsTr("Misfire Results"); onClicked: if (appModel.connected) appModel.refresh_misfire() }
     }
 
     component FocusTab: TabButton {
@@ -119,9 +128,9 @@ ColumnLayout {
                 Layout.rightMargin: 18
                 Repeater {
                     model: [
-                        {name: "Ready", count: root.readyCount, colour: "#18864b"},
-                        {name: "Not Ready", count: root.notReadyCount, colour: "#c2410c"},
-                        {name: "Unsupported", count: root.unsupportedCount, colour: "#64748b"}
+                        {name: qsTr("Ready"), count: root.readyCount, colour: "#18864b"},
+                        {name: qsTr("Not ready"), count: root.notReadyCount, colour: "#c2410c"},
+                        {name: qsTr("Unsupported"), count: root.unsupportedCount, colour: "#64748b"}
                     ]
                     delegate: Rectangle {
                         required property var modelData
@@ -140,7 +149,7 @@ ColumnLayout {
                 }
             }
             Label {
-                text: "Readiness shows which emissions monitors have completed. Clearing diagnostic codes resets readiness."
+                text: qsTr("Readiness shows which emissions monitors have completed. Clearing diagnostic codes resets readiness.")
                 color: "#64748b"
                 Layout.fillWidth: true
                 Layout.leftMargin: 18
@@ -192,7 +201,7 @@ ColumnLayout {
                             anchors.margins: 15
                             Label { Accessible.ignored: true; text: monitorName; font.bold: true; color: "#172033"; wrapMode: Text.Wrap; Layout.fillWidth: true }
                             Item { Layout.fillHeight: true }
-                            Label { Accessible.ignored: true; text: monitorStatus; color: monitorStatus === "Ready" ? "#18864b" : monitorStatus === "Not ready" ? "#c2410c" : "#64748b"; font.bold: true }
+                            Label { Accessible.ignored: true; text: root.statusLabel(monitorStatus); color: monitorStatus === "Ready" ? "#18864b" : monitorStatus === "Not ready" ? "#c2410c" : "#64748b"; font.bold: true }
                         }
                     }
                 }
@@ -201,7 +210,7 @@ ColumnLayout {
 
         ColumnLayout {
             Label {
-                text: "Mode 06 misfire results are shown only for cylinder monitors supported by the vehicle."
+                text: qsTr("Mode 06 misfire results are shown only for cylinder monitors supported by the vehicle.")
                 color: "#64748b"
                 Layout.fillWidth: true
                 Layout.margins: 18
@@ -246,7 +255,7 @@ ColumnLayout {
                     RowLayout {
                         anchors.fill: parent
                         anchors.margins: 14
-                        Label { Accessible.ignored: true; text: "Cylinder " + cylinder; font.bold: true; color: "#172033"; Layout.fillWidth: true }
+                        Label { Accessible.ignored: true; text: qsTr("Cylinder ") + cylinder; font.bold: true; color: "#172033"; Layout.fillWidth: true }
                         Label {
                             Accessible.ignored: true
                             text: resultText
@@ -258,7 +267,7 @@ ColumnLayout {
                 Label {
                     anchors.centerIn: parent
                     visible: misfireList.count === 0
-                    text: appModel.connected ? "No supported per-cylinder misfire monitors" : "Connect to read misfire monitors"
+                    text: appModel.connected ? qsTr("No supported per-cylinder misfire monitors") : qsTr("Connect to read misfire monitors")
                     color: "#64748b"
                 }
             }
