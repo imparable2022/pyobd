@@ -41,27 +41,27 @@ ColumnLayout {
                 id: search
                 objectName: "liveSensorSearch"
                 Layout.fillWidth: true
-                placeholderText: "Search by sensor name or PID"
+                placeholderText: qsTr("Search by sensor name or PID")
                 Accessible.name: "Search by sensor name or PID"
                 onTextChanged: appModel.set_live_filter(text, favorites.checked)
             }
             CheckBox {
                 id: favorites
-                text: "Favorites only"
+                text: qsTr("Favorites only")
                 onToggled: appModel.set_live_filter(search.text, checked)
             }
-            Label { text: appModel.selectedLiveCount + " selected"; color: "#64748b" }
-            Button { text: "Clear"; enabled: appModel.selectedLiveCount > 0 && !appModel.recordingActive; onClicked: appModel.clear_live_selection() }
+            Label { text: qsTr("%n selected", "", appModel.selectedLiveCount); color: "#64748b" }
+            Button { text: qsTr("Clear"); enabled: appModel.selectedLiveCount > 0 && !appModel.recordingActive; onClicked: appModel.clear_live_selection() }
             Button {
                 id: recordButton
-                text: appModel.recordingActive ? "Stop recording" : "Record selected"
+                text: appModel.recordingActive ? qsTr("Stop recording") : qsTr("Record selected")
                 Accessible.name: text
                 enabled: appModel.recordingActive || appModel.selectedLiveCount > 0
                 highlighted: appModel.recordingActive
                 onClicked: appModel.recordingActive ? appModel.stop_recording() : recordingDialog.open()
             }
-            Button { text: "Open recordings"; onClicked: appModel.open_app_link("recordings") }
-            Button { text: "Add to graphs"; enabled: appModel.selectedLiveCount > 0; onClicked: appModel.add_selected_to_graphs() }
+            Button { text: qsTr("Open recordings"); onClicked: appModel.open_app_link("recordings") }
+            Button { text: qsTr("Add to graphs"); enabled: appModel.selectedLiveCount > 0; onClicked: appModel.add_selected_to_graphs() }
         }
     }
 
@@ -79,9 +79,9 @@ ColumnLayout {
             spacing: 12
             Item { Layout.preferredWidth: 34 }
             Item { Layout.preferredWidth: 38 }
-            Label { text: "PID"; Layout.preferredWidth: 72; color: "#64748b"; font.bold: true }
-            Label { text: "Sensor"; Layout.fillWidth: true; color: "#64748b"; font.bold: true }
-            Label { text: "Value"; Layout.preferredWidth: 180; horizontalAlignment: Text.AlignRight; color: "#64748b"; font.bold: true }
+            Label { text: qsTr("PID"); Layout.preferredWidth: 72; color: "#64748b"; font.bold: true }
+            Label { text: qsTr("Sensor"); Layout.fillWidth: true; color: "#64748b"; font.bold: true }
+            Label { text: qsTr("Value"); Layout.preferredWidth: 180; horizontalAlignment: Text.AlignRight; color: "#64748b"; font.bold: true }
         }
     }
 
@@ -265,7 +265,7 @@ ColumnLayout {
         Label {
             anchors.centerIn: parent
             visible: liveList.count === 0
-            text: appModel.connected ? "No supported PIDs match this filter" : "Connect an adapter to view live data"
+            text: appModel.connected ? qsTr("No supported PIDs match this filter") : qsTr("Connect an adapter to view live data")
             color: "#64748b"
             font.pixelSize: 16
         }
@@ -278,7 +278,7 @@ ColumnLayout {
         anchors.centerIn: Overlay.overlay
         width: 440
         modal: true
-        title: "New live-data recording"
+        title: qsTr("New live-data recording")
         onOpened: {
             for (const action of [Dialog.Save, Dialog.Cancel]) {
                 const button = standardButton(action)
@@ -290,17 +290,16 @@ ColumnLayout {
         onAccepted: appModel.start_recording(recordingName.text)
         ColumnLayout {
             anchors.fill: parent
-            Label { id: recordingNameLabel; text: "Recording name"; font.bold: true; Accessible.ignored: true }
+            Label { id: recordingNameLabel; text: qsTr("Recording name"); font.bold: true; Accessible.ignored: true }
             AccessibleTextField {
                 id: recordingName
                 accessibleName: recordingNameLabel.text
                 accessibleDescription: recordingDialog.title
                 Layout.fillWidth: true
-                text: "Live Data Session"
+                text: qsTr("Live Data Session")
                 selectByMouse: true
-
             }
-            Label { text: appModel.selectedLiveCount + " PID(s) will be recorded to CSV"; color: "#64748b" }
+            Label { text: qsTr("%n PID(s) will be recorded to CSV", "", appModel.selectedLiveCount); color: "#64748b" }
         }
     }
 
