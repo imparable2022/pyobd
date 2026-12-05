@@ -25,14 +25,15 @@ class Languages(QObject):
 
     def install(self, app):
         if (self._choice or QLocale.system().name()).split("_", 1)[0] != "es":
-            return
+            return "en"
         catalog = QTranslator(app)
         path = Path(__file__).parent / "resources" / "pyobd_es.qm"
         if not catalog.load(str(path)):
-            return
+            return "en"
         qt_catalog = QTranslator(app)
         folder = QLibraryInfo.path(QLibraryInfo.LibraryPath.TranslationsPath)
         if qt_catalog.load("qtbase_es", folder):
             app.installTranslator(qt_catalog)
         app.installTranslator(catalog)
         self._catalogs = (qt_catalog, catalog)
+        return "es"

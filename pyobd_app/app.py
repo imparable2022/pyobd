@@ -26,8 +26,7 @@ def main():
         app.setWindowIcon(QIcon(str(icon_path)))
 
     languages = Languages(app)
-    languages.install(app)
-    model = AppModel()
+    model = AppModel(language=languages.install(app))
     engine = QQmlApplicationEngine()
     engine.rootContext().setContextProperty("appModel", model)
     engine.rootContext().setContextProperty("languages", languages)

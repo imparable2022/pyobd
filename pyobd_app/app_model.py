@@ -28,6 +28,7 @@ from pyobd_app.services import (
     bluetooth_adapters, serial_adapters,
 )
 from pyobd_app.services.settings import DEFAULT_DASHBOARD_WIDGETS, DEFAULT_WIDGETS
+from pyobd_app.technical_text import diagnostic_description, label, searchable
 
 
 class AppModel(QObject):
@@ -45,8 +46,9 @@ class AppModel(QObject):
     performanceChanged = Signal()
     serviceEvent = Signal(object)
 
-    def __init__(self):
+    def __init__(self, language="en"):
         super().__init__()
+        self._language = language
         self._page = "Overview"
         self._settings_section = "General"
         self._connection = ConnectionState()
@@ -179,9 +181,10 @@ class AppModel(QObject):
 
     @Property("QVariantList", notify=stateChanged)
     def widgetCatalog(self):
-        catalog = [dict(item, type="pid") for item in self._supported_pids]
+        catalog = [dict(item, type="pid", name=label(self._language, "pid", item["name"]))
+                   for item in self._supported_pids]
         if not any(item.get("pid") == "ATRV" for item in catalog):
-            catalog.append({"pid": "ATRV", "name": "Adapter Voltage", "type": "pid"})
+            catalog.append({"pid": "ATRV", "name": label(self._language, "pid", "Adapter Voltage"), "type": "pid"})
         catalog.extend([
             {"pid": "@graph", "sourcePid": "010C", "name": "Engine RPM Graph", "type": "graph"},
             {"pid": "@health", "name": "Vehicle Health", "type": "health"},
@@ -261,11 +264,12 @@ class AppModel(QObject):
 
     @Property("QVariantList", notify=diagnosticsChanged)
     def diagnosticCodes(self):
-        return self._diagnostic_codes
+        return [dict(row, description=diagnostic_description(self._language, row["code"], row["description"]))
+                for row in self._diagnostic_codes]
 
     @Property("QVariantList", notify=diagnosticsChanged)
     def readinessResults(self):
-        return self._readiness
+        return [dict(row, name=label(self._language, "monitor", row["name"])) for row in self._readiness]
 
     @Property("QVariantList", notify=diagnosticsChanged)
     def misfireResults(self):
@@ -273,7 +277,7 @@ class AppModel(QObject):
 
     @Property("QVariantList", notify=diagnosticsChanged)
     def freezeFrameResults(self):
-        return self._freeze_frame
+        return [dict(row, name=label(self._language, "pid", row["name"])) for row in self._freeze_frame]
 
     @Property("QVariantList", notify=profileChanged)
     def vehicleProfiles(self):
@@ -929,9 +933,11 @@ class AppModel(QObject):
 
     @Slot(str, result="QVariantMap")
     def reading_for_pid(self, pid):
-        return dict(self._readings.get(pid, {
+        row = dict(self._readings.get(pid, {
             "pid": pid, "label": pid, "value": "---", "unit": "",
         }))
+        row["label"] = label(self._language, "pid", row["label"])
+        return row
 
     @Slot(str)
     def open_shortcut(self, destination):
@@ -1358,12 +1364,13 @@ class AppModel(QObject):
 
     @Slot(str, result="QVariantList")
     def lookup_diagnostic_codes(self, query):
-        query = query.strip().casefold()
-        return [
-            {"code": code, "description": description}
-            for code, description in sorted(pcodes.items())
-            if not query or query in code.casefold() or query in description.casefold()
-        ]
+        query = searchable(query.strip())
+        rows = []
+        for code, source in sorted(pcodes.items()):
+            description = diagnostic_description(self._language, code, source)
+            if not query or any(query in searchable(value) for value in (code, source, description)):
+                rows.append({"code": code, "description": description})
+        return rows
 
     @Slot()
     def clear_diagnostics(self):
@@ -1634,8 +1641,11 @@ class AppModel(QObject):
         rows = []
         for pid in self._supported_pids:
             number = pid.get("pid", "")
-            name = pid.get("name", number)
-            if self._live_search and self._live_search not in (name + " " + number).lower():
+            original_name = pid.get("name", number)
+            name = label(self._language, "pid", original_name)
+            if self._live_search and searchable(self._live_search) not in searchable(
+                " ".join((name, original_name, number))
+            ):
                 continue
             favorite = number in self._favorites
             if self._favorites_only and not favorite:

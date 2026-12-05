@@ -1,0 +1,394 @@
+{
+  "dtc": {
+    "P0001": {
+      "source": "Fuel Volume Regulator Control Circuit/Open",
+      "translation": "Circuito de control del regulador de caudal de combustible abierto"
+    },
+    "P0002": {
+      "source": "Fuel Volume Regulator Control Circuit Range/Performance",
+      "translation": "Circuito de control del regulador de caudal de combustible: rango o rendimiento"
+    },
+    "P0003": {
+      "source": "Fuel Volume Regulator Control Circuit Low",
+      "translation": "Circuito de control del regulador de caudal de combustible: señal baja"
+    },
+    "P0004": {
+      "source": "Fuel Volume Regulator Control Circuit High",
+      "translation": "Circuito de control del regulador de caudal de combustible: señal alta"
+    },
+    "P0005": {
+      "source": "Fuel Shutoff Valve 'A' Control Circuit/Open",
+      "translation": "Circuito de control de la válvula de corte de combustible A abierto"
+    },
+    "P0006": {
+      "source": "Fuel Shutoff Valve 'A' Control Circuit Low",
+      "translation": "Circuito de control de la válvula de corte de combustible A: señal baja"
+    },
+    "P0007": {
+      "source": "Fuel Shutoff Valve 'A' Control Circuit High",
+      "translation": "Circuito de control de la válvula de corte de combustible A: señal alta"
+    },
+    "P0008": {
+      "source": "Engine Position System Performance",
+      "translation": "Rendimiento del sistema de posición del motor"
+    },
+    "P0009": {
+      "source": "Engine Position System Performance",
+      "translation": "Rendimiento del sistema de posición del motor"
+    },
+    "P0010": {
+      "source": "'A' Camshaft Position Actuator Circuit",
+      "translation": "Circuito del actuador de posición del árbol de levas A"
+    },
+    "P0011": {
+      "source": "'A' Camshaft Position - Timing Over-Advanced or System Performance",
+      "translation": "Árbol de levas A: sincronización demasiado adelantada o problema de rendimiento"
+    },
+    "P0012": {
+      "source": "'A' Camshaft Position - Timing Over-Retarded",
+      "translation": "Árbol de levas A: sincronización demasiado atrasada"
+    },
+    "P0013": {
+      "source": "'B' Camshaft Position - Actuator Circuit",
+      "translation": "Circuito del actuador de posición del árbol de levas B"
+    },
+    "P0014": {
+      "source": "'B' Camshaft Position - Timing Over-Advanced or System Performance",
+      "translation": "Árbol de levas B: sincronización demasiado adelantada o problema de rendimiento"
+    },
+    "P0015": {
+      "source": "'B' Camshaft Position - Timing Over-Retarded",
+      "translation": "Árbol de levas B: sincronización demasiado atrasada"
+    },
+    "P0016": {
+      "source": "Crankshaft Position - Camshaft Position Correlation",
+      "translation": "Correlación entre las posiciones del cigüeñal y el árbol de levas"
+    },
+    "P0017": {
+      "source": "Crankshaft Position - Camshaft Position Correlation",
+      "translation": "Correlación entre las posiciones del cigüeñal y el árbol de levas"
+    },
+    "P0018": {
+      "source": "Crankshaft Position - Camshaft Position Correlation",
+      "translation": "Correlación entre las posiciones del cigüeñal y el árbol de levas"
+    },
+    "P0019": {
+      "source": "Crankshaft Position - Camshaft Position Correlation",
+      "translation": "Correlación entre las posiciones del cigüeñal y el árbol de levas"
+    },
+    "P0170": {
+      "source": "Fuel Trim",
+      "translation": "Corrección de la mezcla de combustible"
+    },
+    "P0171": {
+      "source": "System Too Lean",
+      "translation": "Mezcla demasiado pobre"
+    },
+    "P0172": {
+      "source": "System Too Rich",
+      "translation": "Mezcla demasiado rica"
+    },
+    "P0173": {
+      "source": "Fuel Trim",
+      "translation": "Corrección de la mezcla de combustible"
+    },
+    "P0174": {
+      "source": "System Too Lean",
+      "translation": "Mezcla demasiado pobre"
+    },
+    "P0175": {
+      "source": "System Too Rich",
+      "translation": "Mezcla demasiado rica"
+    },
+    "P0200": {
+      "source": "Injector Circuit/Open",
+      "translation": "Circuito del inyector abierto"
+    },
+    "P0201": {
+      "source": "Injector Circuit/Open - Cylinder 1",
+      "translation": "Circuito del inyector abierto, cilindro 1"
+    },
+    "P0202": {
+      "source": "Injector Circuit/Open - Cylinder 2",
+      "translation": "Circuito del inyector abierto, cilindro 2"
+    },
+    "P0203": {
+      "source": "Injector Circuit/Open - Cylinder 3",
+      "translation": "Circuito del inyector abierto, cilindro 3"
+    },
+    "P0204": {
+      "source": "Injector Circuit/Open - Cylinder 4",
+      "translation": "Circuito del inyector abierto, cilindro 4"
+    },
+    "P0205": {
+      "source": "Injector Circuit/Open - Cylinder 5",
+      "translation": "Circuito del inyector abierto, cilindro 5"
+    },
+    "P0206": {
+      "source": "Injector Circuit/Open - Cylinder 6",
+      "translation": "Circuito del inyector abierto, cilindro 6"
+    },
+    "P0207": {
+      "source": "Injector Circuit/Open - Cylinder 7",
+      "translation": "Circuito del inyector abierto, cilindro 7"
+    },
+    "P0208": {
+      "source": "Injector Circuit/Open - Cylinder 8",
+      "translation": "Circuito del inyector abierto, cilindro 8"
+    },
+    "P0209": {
+      "source": "Injector Circuit/Open - Cylinder 9",
+      "translation": "Circuito del inyector abierto, cilindro 9"
+    },
+    "P0210": {
+      "source": "Injector Circuit/Open - Cylinder 10",
+      "translation": "Circuito del inyector abierto, cilindro 10"
+    },
+    "P0211": {
+      "source": "Injector Circuit/Open - Cylinder 11",
+      "translation": "Circuito del inyector abierto, cilindro 11"
+    },
+    "P0212": {
+      "source": "Injector Circuit/Open - Cylinder 12",
+      "translation": "Circuito del inyector abierto, cilindro 12"
+    },
+    "P0297": {
+      "source": "Vehicle Overspeed Condition",
+      "translation": "Condición de exceso de velocidad del vehículo"
+    },
+    "P0298": {
+      "source": "Engine Oil Over Temperature",
+      "translation": "Temperatura excesiva del aceite del motor"
+    },
+    "P0299": {
+      "source": "Turbo/Super Charger Underboost",
+      "translation": "Presión de sobrealimentación insuficiente del turbocompresor o compresor"
+    },
+    "P0300": {
+      "source": "Random/Multiple Cylinder Misfire Detected",
+      "translation": "Se detectaron fallos de encendido aleatorios o en varios cilindros"
+    },
+    "P0301": {
+      "source": "Cylinder 1 Misfire Detected",
+      "translation": "Se detectó un fallo de encendido en el cilindro 1"
+    },
+    "P0302": {
+      "source": "Cylinder 2 Misfire Detected",
+      "translation": "Se detectó un fallo de encendido en el cilindro 2"
+    },
+    "P0303": {
+      "source": "Cylinder 3 Misfire Detected",
+      "translation": "Se detectó un fallo de encendido en el cilindro 3"
+    },
+    "P0304": {
+      "source": "Cylinder 4 Misfire Detected",
+      "translation": "Se detectó un fallo de encendido en el cilindro 4"
+    },
+    "P0305": {
+      "source": "Cylinder 5 Misfire Detected",
+      "translation": "Se detectó un fallo de encendido en el cilindro 5"
+    },
+    "P0306": {
+      "source": "Cylinder 6 Misfire Detected",
+      "translation": "Se detectó un fallo de encendido en el cilindro 6"
+    },
+    "P0307": {
+      "source": "Cylinder 7 Misfire Detected",
+      "translation": "Se detectó un fallo de encendido en el cilindro 7"
+    },
+    "P0308": {
+      "source": "Cylinder 8 Misfire Detected",
+      "translation": "Se detectó un fallo de encendido en el cilindro 8"
+    },
+    "P0309": {
+      "source": "Cylinder 9 Misfire Detected",
+      "translation": "Se detectó un fallo de encendido en el cilindro 9"
+    },
+    "P0310": {
+      "source": "Cylinder 10 Misfire Detected",
+      "translation": "Se detectó un fallo de encendido en el cilindro 10"
+    },
+    "P0311": {
+      "source": "Cylinder 11 Misfire Detected",
+      "translation": "Se detectó un fallo de encendido en el cilindro 11"
+    },
+    "P0312": {
+      "source": "Cylinder 12 Misfire Detected",
+      "translation": "Se detectó un fallo de encendido en el cilindro 12"
+    },
+    "P0324": {
+      "source": "Knock Control System Error",
+      "translation": "Error del sistema de control de detonación"
+    },
+    "P0400": {
+      "source": "Exhaust Gas Recirculation Flow",
+      "translation": "Flujo de recirculación de gases de escape (EGR)"
+    },
+    "P0401": {
+      "source": "Exhaust Gas Recirculation Flow Insufficient Detected",
+      "translation": "Flujo insuficiente de recirculación de gases de escape (EGR)"
+    },
+    "P0402": {
+      "source": "Exhaust Gas Recirculation Flow Excessive Detected",
+      "translation": "Flujo excesivo de recirculación de gases de escape (EGR)"
+    },
+    "P0403": {
+      "source": "Exhaust Gas Recirculation Control Circuit",
+      "translation": "Circuito de control de la recirculación de gases de escape (EGR)"
+    },
+    "P0404": {
+      "source": "Exhaust Gas Recirculation Control Circuit Range/Performance",
+      "translation": "Circuito de control de la recirculación de gases de escape (EGR): rango o rendimiento"
+    },
+    "P0420": {
+      "source": "Catalyst System Efficiency Below Threshold",
+      "translation": "Eficiencia del catalizador por debajo del umbral"
+    },
+    "P0421": {
+      "source": "Warm Up Catalyst Efficiency Below Threshold",
+      "translation": "Eficiencia del catalizador de calentamiento por debajo del umbral"
+    },
+    "P0422": {
+      "source": "Main Catalyst Efficiency Below Threshold",
+      "translation": "Eficiencia del catalizador principal por debajo del umbral"
+    },
+    "P0423": {
+      "source": "Heated Catalyst Efficiency Below Threshold",
+      "translation": "Eficiencia del catalizador calefactado por debajo del umbral"
+    },
+    "P0424": {
+      "source": "Heated Catalyst Temperature Below Threshold",
+      "translation": "Temperatura del catalizador calefactado por debajo del umbral"
+    },
+    "P0440": {
+      "source": "Evaporative Emission System",
+      "translation": "Sistema de control de emisiones evaporativas (EVAP)"
+    },
+    "P0441": {
+      "source": "Evaporative Emission System Incorrect Purge Flow",
+      "translation": "Flujo de purga incorrecto en el sistema EVAP"
+    },
+    "P0442": {
+      "source": "Evaporative Emission System Leak Detected (small leak)",
+      "translation": "Se detectó una fuga pequeña en el sistema EVAP"
+    },
+    "P0443": {
+      "source": "Evaporative Emission System Purge Control Valve Circuit",
+      "translation": "Circuito de la válvula de control de purga del sistema EVAP"
+    },
+    "P0444": {
+      "source": "Evaporative Emission System Purge Control Valve Circuit Open",
+      "translation": "Circuito abierto en la válvula de control de purga del sistema EVAP"
+    },
+    "P0445": {
+      "source": "Evaporative Emission System Purge Control Valve Circuit Shorted",
+      "translation": "Cortocircuito en la válvula de control de purga del sistema EVAP"
+    },
+    "P0446": {
+      "source": "Evaporative Emission System Vent Control Circuit",
+      "translation": "Circuito de control de ventilación del sistema EVAP"
+    },
+    "P0447": {
+      "source": "Evaporative Emission System Vent Control Circuit Open",
+      "translation": "Circuito de control de ventilación del sistema EVAP abierto"
+    },
+    "P0448": {
+      "source": "Evaporative Emission System Vent Control Circuit Shorted",
+      "translation": "Cortocircuito en el circuito de control de ventilación del sistema EVAP"
+    },
+    "P0449": {
+      "source": "Evaporative Emission System Vent Valve/Solenoid Circuit",
+      "translation": "Circuito de la válvula o solenoide de ventilación del sistema EVAP"
+    },
+    "P0455": {
+      "source": "Evaporative Emission System Leak Detected (large leak)",
+      "translation": "Se detectó una fuga grande en el sistema EVAP"
+    },
+    "P0456": {
+      "source": "Evaporative Emission System Leak Detected (very small leak)",
+      "translation": "Se detectó una fuga muy pequeña en el sistema EVAP"
+    },
+    "P0457": {
+      "source": "Evaporative Emission System Leak Detected (fuel cap loose/off)",
+      "translation": "Se detectó una fuga en el sistema EVAP: tapa del depósito floja o ausente"
+    },
+    "P0500": {
+      "source": "Vehicle Speed Sensor 'A'",
+      "translation": "Sensor de velocidad del vehículo A"
+    },
+    "P0562": {
+      "source": "System Voltage Low",
+      "translation": "Voltaje bajo del sistema"
+    },
+    "P0700": {
+      "source": "Transmission Control System (MIL Request)",
+      "translation": "Sistema de control de la transmisión: solicitud de encendido del testigo MIL"
+    }
+  },
+  "monitor": {
+    "Boost pressure": "Presión de sobrealimentación",
+    "Catalyst": "Catalizador",
+    "Comprehensive components": "Componentes integrales",
+    "EGR/VVT system": "Sistema EGR/VVT",
+    "Evaporative system": "Sistema de emisiones evaporativas",
+    "Exhaust gas sensor": "Sensor de gases de escape",
+    "Fuel system": "Sistema de combustible",
+    "Heated catalyst": "Catalizador calefactado",
+    "Misfire monitoring": "Fallos de encendido",
+    "NMHC catalyst": "Catalizador de hidrocarburos no metánicos (NMHC)",
+    "NOx/SCR aftertreatment": "Postratamiento de NOx/SCR",
+    "Oxygen sensor heater": "Calefactor del sensor de oxígeno",
+    "Oxygen sensors": "Sensores de oxígeno",
+    "Particulate matter filter": "Filtro de partículas",
+    "Secondary air system": "Sistema de aire secundario"
+  },
+  "pid": {
+    "Absolute Load Value": "Valor absoluto de carga",
+    "Adapter Voltage": "Voltaje del adaptador",
+    "Air Flow Rate (MAF)": "Caudal de aire (MAF)",
+    "Ambient Air Temperature": "Temperatura del aire ambiente",
+    "Barometric Pressure": "Presión barométrica",
+    "Calculated Engine Load": "Carga calculada del motor",
+    "Commanded EGR": "Recirculación de gases de escape solicitada (EGR)",
+    "Commanded Evaporative Purge": "Purga de vapores solicitada",
+    "Control Module Voltage": "Voltaje del módulo de control",
+    "DTC that triggered the freeze frame": "Código de falla que activó la captura de mediciones",
+    "Distance Traveled with MIL on": "Distancia recorrida con el testigo MIL encendido",
+    "Distance traveled since codes cleared": "Distancia recorrida desde el borrado de códigos",
+    "EGR Error": "Error de recirculación de gases de escape (EGR)",
+    "Engine Coolant Temperature": "Temperatura del refrigerante del motor",
+    "Engine Oil Temperature": "Temperatura del aceite del motor",
+    "Engine RPM": "Revoluciones del motor (RPM)",
+    "Engine Run Time": "Tiempo de funcionamiento del motor",
+    "Evaporative system vapor pressure": "Presión de vapor del sistema EVAP",
+    "Fuel Level Input": "Nivel de combustible",
+    "Fuel Pressure": "Presión de combustible",
+    "Fuel Rail Pressure (direct inject)": "Presión del riel de combustible (inyección directa)",
+    "Fuel Rail Pressure (relative to vacuum)": "Presión del riel de combustible (relativa al vacío)",
+    "Fuel Rate": "Caudal de combustible",
+    "Fuel System Status": "Estado del sistema de combustible",
+    "Intake Air Temp": "Temperatura del aire de admisión",
+    "Intake Manifold Pressure": "Presión del colector de admisión",
+    "Long Term Fuel Trim - Bank 1": "Corrección de combustible a largo plazo, banco 1",
+    "Long Term Fuel Trim - Bank 2": "Corrección de combustible a largo plazo, banco 2",
+    "Number of warm-ups since codes cleared": "Ciclos de calentamiento desde el borrado de códigos",
+    "O2 Sensors Present": "Sensores de oxígeno presentes",
+    "O2 Sensors Present (alternate)": "Sensores de oxígeno presentes (alternativo)",
+    "O2: Bank 1 - Sensor 1 Voltage": "Voltaje del sensor de oxígeno 1, banco 1",
+    "O2: Bank 1 - Sensor 2 Voltage": "Voltaje del sensor de oxígeno 2, banco 1",
+    "O2: Bank 1 - Sensor 3 Voltage": "Voltaje del sensor de oxígeno 3, banco 1",
+    "O2: Bank 1 - Sensor 4 Voltage": "Voltaje del sensor de oxígeno 4, banco 1",
+    "O2: Bank 2 - Sensor 1 Voltage": "Voltaje del sensor de oxígeno 1, banco 2",
+    "O2: Bank 2 - Sensor 2 Voltage": "Voltaje del sensor de oxígeno 2, banco 2",
+    "O2: Bank 2 - Sensor 3 Voltage": "Voltaje del sensor de oxígeno 3, banco 2",
+    "O2: Bank 2 - Sensor 4 Voltage": "Voltaje del sensor de oxígeno 4, banco 2",
+    "OBD Standards Compliance": "Cumplimiento de normas OBD",
+    "Secondary Air Status": "Estado del sistema de aire secundario",
+    "Short Term Fuel Trim - Bank 1": "Corrección de combustible a corto plazo, banco 1",
+    "Short Term Fuel Trim - Bank 2": "Corrección de combustible a corto plazo, banco 2",
+    "Status since DTCs cleared": "Estado desde el último borrado de códigos de falla",
+    "Throttle Position": "Posición de la mariposa del acelerador",
+    "Timing Advance": "Avance de encendido",
+    "Vehicle Speed": "Velocidad del vehículo"
+  }
+}

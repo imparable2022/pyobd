@@ -70,3 +70,10 @@ pyside6-lrelease -nounfinished pyobd_app/resources/pyobd_es.ts -qm pyobd_app/res
 
 Commit both files. Keep internal page identifiers, diagnostic codes, protocol
 names, and user-entered text separate from display labels.
+
+The Spanish interface includes a separate technical glossary in
+`pyobd_app/resources/technical_es.json`. Diagnostic translations apply only if
+the trouble code and its English source match. Untranslated entries and
+manufacturer-specific messages keep their original wording. Search accepts the
+code, the original description, or the Spanish wording where available; it
+does not require accents.
