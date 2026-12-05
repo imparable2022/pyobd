@@ -108,7 +108,7 @@ ColumnLayout {
         clip: true
         boundsBehavior: Flickable.StopAtBounds
         model: appModel.liveDataModel
-        activeFocusOnTab: true
+        activeFocusOnTab: count > 0
         Accessible.role: Accessible.List
         Accessible.name: qsTr("Live sensor readings")
         Accessible.description: count ? root.keyboardHint : appModel.connected
