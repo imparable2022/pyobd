@@ -229,7 +229,7 @@ ColumnLayout {
                 activeFocusOnTab: true
                 keyNavigationEnabled: true
                 Accessible.role: Accessible.List
-                Accessible.name: count ? "Cylinder misfire results" : "Cylinder misfire results, no results"
+                Accessible.name: count ? qsTr("Cylinder misfire results") : qsTr("Cylinder misfire results, no results")
                 Keys.onPressed: event => {
                     if (count === 0 || (event.key !== Qt.Key_Home && event.key !== Qt.Key_End))
                         return
@@ -242,7 +242,7 @@ ColumnLayout {
                     required property string resultText
                     required property real misfireCount
                     Accessible.role: Accessible.ListItem
-                    Accessible.name: "Cylinder " + cylinder + ", " + resultText
+                    Accessible.name: qsTr("Cylinder %1, %2").arg(cylinder).arg(resultText)
                     Accessible.focusable: true
                     Accessible.focused: activeFocus
                     focus: ListView.isCurrentItem
