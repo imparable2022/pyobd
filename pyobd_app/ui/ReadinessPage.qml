@@ -183,7 +183,7 @@ ColumnLayout {
                     required property string monitorName
                     required property string monitorStatus
                     Accessible.role: Accessible.ListItem
-                    Accessible.name: monitorName + ", " + monitorStatus
+                    Accessible.name: monitorName + ", " + root.statusLabel(monitorStatus)
                     Accessible.focusable: true
                     Accessible.focused: activeFocus
                     focus: GridView.isCurrentItem
