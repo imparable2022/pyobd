@@ -1,5 +1,7 @@
 # pyOBD 3
 
+[Documentación en español](README.es.md)
+
 > Modified by FareBrothers, LLC. Modifications made from 2026-04-05 onward.
 
 pyOBD is a modern, cross-platform OBD-II diagnostic application built with Qt/QML. It is based on [pyOBD by barracuda-fsh](https://github.com/barracuda-fsh/pyobd) and the original project by Donour Sizemore.

@@ -1,0 +1,36 @@
+name: Check bilingual Windows installer
+
+on:
+  push:
+    branches: [localization/es]
+    paths:
+      - 'packaging/windows/**'
+      - '.github/workflows/windows-localization-check.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  installer:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build a test installer with both languages
+        shell: pwsh
+        run: |
+          choco install innosetup --no-progress -y
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          # Exercise the production installer configuration without distributing
+          # a binary or running the application.
+          New-Item -ItemType Directory -Force dist/pyOBD,third-party-licenses | Out-Null
+          Copy-Item "$env:SystemRoot\System32\whoami.exe" dist/pyOBD/pyOBD.exe
+          Copy-Item THIRD_PARTY_NOTICES.md third-party-licenses/test-notice.md
+          $compiler = Join-Path ${env:ProgramFiles(x86)} "Inno Setup 6\ISCC.exe"
+          if (!(Test-Path $compiler)) { throw "Inno Setup 6 compiler not found" }
+          & $compiler /DAppVersion=0.0.0 packaging/windows/pyobd.iss
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if (!(Test-Path installer-dist/pyOBD-0.0.0-Windows-x64-Setup.exe)) {
+            throw "Installer was not produced"
+          }
