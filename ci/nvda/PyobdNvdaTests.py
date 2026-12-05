@@ -20,7 +20,8 @@ def configure_case(page):
     folders = {"Diagnostics": "diagnostics", "Freeze Frame": "freeze-frame",
                "Readiness": "readiness", "Live Data": "live-data",
                "Graphs": "graphs", "Code Lookup": "code-lookup",
-               "Recording Dialog": "recording-dialog", "Navigation": "navigation"}
+               "Recording Dialog": "recording-dialog", "Navigation": "navigation",
+               "Tab Selection": "tab-selection"}
     OUT = EVIDENCE / folders[page]
     OUT.mkdir(parents=True, exist_ok=True)
     FIXTURE = OUT / "fixture.json"
@@ -45,7 +46,7 @@ def demo(page):
         return 2
 
     navigation_state = OUT / "navigation.json"
-    if page == "Navigation":
+    if page in ("Navigation", "Tab Selection"):
         def write_navigation_state():
             temp = navigation_state.with_suffix(".tmp")
             temp.write_text(json.dumps({"page": model.page}), encoding="utf-8")
@@ -63,7 +64,7 @@ def demo(page):
         if not model.connected:
             return
         if not state["requested"]:
-            if page == "Navigation":
+            if page in ("Navigation", "Tab Selection"):
                 (OUT / "demo-ready").touch()
                 state["requested"] = True
                 timer.stop()
@@ -197,9 +198,9 @@ def start_demo(page="Diagnostics"):
     configure_case(page)
     records.clear()
     FIXTURE.unlink(missing_ok=True)
-    ready = OUT / "demo-ready" if page in ("Live Data", "Recording Dialog", "Navigation") else FIXTURE
+    ready = OUT / "demo-ready" if page in ("Live Data", "Recording Dialog", "Navigation", "Tab Selection") else FIXTURE
     ready.unlink(missing_ok=True)
-    if page == "Navigation":
+    if page in ("Navigation", "Tab Selection"):
         (OUT / "navigation.json").unlink(missing_ok=True)
     app_log = (OUT / "app.log").open("w", encoding="utf-8")
     process = subprocess.Popen([sys.executable, __file__, page], cwd=ROOT, stdout=app_log,
@@ -229,7 +230,7 @@ def start_demo(page="Diagnostics"):
         spoken = normalized(press("foreground window", "NVDA+t"))
         if foreground_is_demo() and re.search(r"\bpy\s*obd\s+v\s+\d", spoken):
             return
-        if page in ("Live Data", "Recording Dialog", "Navigation") and foreground_is_demo() and not switched:
+        if page in ("Live Data", "Recording Dialog", "Navigation", "Tab Selection") and foreground_is_demo() and not switched:
             # Windows sees pyOBD while NVDA still sees the previous window.
             press("refresh the actual foreground activation", "alt+tab")
             if not foreground_is_demo():
@@ -637,6 +638,50 @@ def verify_global_navigation():
         "verified sidebar navigation, page activation, expected focus and return from Live Data",
         pages=pages,
     )
+
+
+def verify_tab_selection():
+    def is_tab(label, speech):
+        return bool(re.search(r"\b" + label.casefold() + r"\s+tab\b", normalized(speech)))
+
+    def says_selected(speech):
+        return bool(re.search(r"\bselected\b", normalized(speech))) and not bool(
+            re.search(r"\bnot\s+selected\b", normalized(speech))
+        )
+
+    def snapshot(stage, expected_page):
+        hwnd = win32gui.GetForegroundWindow()
+        assert win32process.GetWindowThreadProcessId(hwnd)[1] == process.pid
+        result = subprocess.run(
+            ["powershell.exe", "-NoProfile", "-NonInteractive", "-File",
+             str(ROOT / "ci" / "nvda" / "tab-selection.ps1"), str(hwnd)],
+            capture_output=True, text=True, timeout=20, check=False,
+        )
+        assert result.returncode == 0, result.stderr
+        state = json.loads(result.stdout)
+        page = json.loads((OUT / "navigation.json").read_text(encoding="utf-8"))["page"]
+        record(stage, page=page, windows=state)
+        assert page == expected_page, f"{stage}: opened {page!r}, expected {expected_page!r}"
+        return state
+
+    reach_by_tab("Overview tab", lambda speech: is_tab("Overview", speech), maximum=30)
+    initial = press("read Overview", "NVDA+tab")
+    before = snapshot("Overview has focus", "Overview")
+    moved_speech = press("Tab to Dashboard without opening it", "tab")
+    moved = snapshot("Dashboard has focus; Overview is still open", "Overview")
+    press("open Dashboard with Enter", "enter")
+    after_speech = press("read Dashboard after Enter", "NVDA+tab")
+    after = snapshot("Dashboard is now open", "Dashboard")
+
+    assert before == {"Overview": {"focused": True, "selected": True},
+                      "Dashboard": {"focused": False, "selected": False}}, before
+    assert is_tab("Overview", initial) and says_selected(initial), initial
+    assert moved == {"Overview": {"focused": False, "selected": True},
+                     "Dashboard": {"focused": True, "selected": False}}, moved
+    assert is_tab("Dashboard", moved_speech) and not says_selected(moved_speech), moved_speech
+    assert after == {"Overview": {"focused": False, "selected": False},
+                     "Dashboard": {"focused": True, "selected": True}}, after
+    assert is_tab("Dashboard", after_speech) and says_selected(after_speech), after_speech
 
 
 def stop_demo():

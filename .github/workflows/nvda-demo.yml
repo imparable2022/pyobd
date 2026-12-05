@@ -1,7 +1,7 @@
 name: pyOBD Windows NVDA demo
 on:
   push:
-    branches: [accessibility/nvda-baseline]
+    branches: [accessibility/nvda-baseline, accessibility/tab-selection]
     paths:
       - 'pyobd_app/**'
       - 'ci/nvda/**'
@@ -24,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        journey: [navigation]
+        journey: ${{ github.ref_name == 'accessibility/tab-selection' && fromJSON('["tab-selection"]') || fromJSON('["navigation"]') }}
     steps:
       - uses: actions/checkout@v7
         with:

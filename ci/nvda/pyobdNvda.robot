@@ -49,3 +49,8 @@ Global sidebar navigation announces every section and preserves focus
     [Tags]    navigation
     Start Demo    Navigation
     Verify Global Navigation
+
+Focused sidebar tab is not selected until Enter opens it
+    [Tags]    tab-selection
+    Start Demo    Tab Selection
+    Verify Tab Selection
