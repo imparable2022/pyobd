@@ -1,8 +1,9 @@
 """Expose the sidebar's actual selection through Qt's supported selection API."""
 
-from PySide6.QtCore import QPointF, QRect, QTimer, Qt, qVersion
-from PySide6.QtGui import QAccessible, QAccessibleAnnouncementEvent, QAccessibleEvent, QAccessibleObject
+from PySide6.QtCore import QPointF, QRect, qVersion
+from PySide6.QtGui import QAccessible, QAccessibleEvent, QAccessibleObject
 from PySide6.QtQuick import QQuickItem
+from shiboken6 import VoidPtr
 
 try:
     from PySide6.QtGui import QAccessibleSelectionInterface
@@ -75,7 +76,9 @@ class AccessibleSidebar(QAccessibleObject):
     def interface_cast(self, kind):
         if kind == QAccessible.InterfaceType.SelectionInterface:
             return self._selection
-        return None
+        # The Windows UIA cache probes unrelated optional interfaces too.
+        # Return an explicit C++ null pointer for interfaces this group lacks.
+        return VoidPtr(0)
 
     def role(self):
         return QAccessible.Role.PageTabList
@@ -141,19 +144,4 @@ def install_sidebar(window):
             # This reports a real selection change without pretending focus moved.
             QAccessible.updateAccessibility(QAccessibleEvent(tab, QAccessible.Event.SelectionAdd))
 
-    def report_keyboard_return(tab, message):
-        def announce():
-            child = QAccessible.queryAccessibleInterface(tab)
-            if child is None or not child.state().focused or not child.state().selected:
-                return
-            reason = tab.property("focusReason")
-            if reason not in (Qt.FocusReason.TabFocusReason, Qt.FocusReason.BacktabFocusReason, 1, 2):
-                return
-            QAccessible.updateAccessibility(QAccessibleAnnouncementEvent(window, message))
-
-        # Respond after Windows has processed the real keyboard focus change.
-        QTimer.singleShot(120, tab, announce)
-
     item.tabOpened.connect(report_selection)
-    if hasattr(item, "selectedTabFocused"):
-        item.selectedTabFocused.connect(report_keyboard_return)
