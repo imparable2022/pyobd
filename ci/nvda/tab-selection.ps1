@@ -15,5 +15,21 @@ foreach ($tab in $tabs) {
     $pattern = $tab.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern)
     $result[$name] = @{ focused = $tab.Current.HasKeyboardFocus; selected = $pattern.Current.IsSelected }
 }
-if ($result.Count -ne 2) { throw 'Both expected tab items must be present in Windows UI Automation.' }
+if ($result.Count -ne 2) {
+    $walker = [System.Windows.Automation.TreeWalker]::RawViewWalker
+    $node = [System.Windows.Automation.AutomationElement]::FocusedElement
+    $chain = @()
+    for ($depth = 0; $node -and $depth -lt 8; $depth++) {
+        $children = @()
+        $child = $walker.GetFirstChild($node)
+        for ($i = 0; $child -and $i -lt 12; $i++) {
+            $children += "$($child.Current.ControlType.ProgrammaticName):$($child.Current.Name)"
+            $child = $walker.GetNextSibling($child)
+        }
+        $chain += "$($node.Current.ControlType.ProgrammaticName):$($node.Current.Name) [$($children -join ', ')]"
+        $node = $walker.GetParent($node)
+    }
+    $matched = $tabs | ForEach-Object { $_.Current.Name }
+    throw "Both tab items must be discoverable from the window. Matched: $($matched -join ', '); focus ancestry: $($chain -join ' -> ')"
+}
 $result | ConvertTo-Json -Compress

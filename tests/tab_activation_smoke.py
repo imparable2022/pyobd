@@ -64,6 +64,10 @@ def run(language):
             container = dashboard_ax.parent()
             assert container.role() == QAccessible.Role.PageTabList
             assert container.rect().isValid()
+            assert container.window() == win
+            assert container.parent().indexOfChild(container) >= 0
+            assert container.indexOfChild(overview_ax) >= 0
+            assert container.child(container.indexOfChild(overview_ax)).object() == overview
             selection = container.selectionInterface()
             assert selection is not None and selection.selectedItemCount() == 1
             assert selection.selectedItem(0).object() == overview

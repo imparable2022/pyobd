@@ -93,6 +93,16 @@ class AccessibleSidebar(QAccessibleObject):
         item = self.object()
         return QRect(item.mapToGlobal(QPointF()).toPoint(), item.size().toSize())
 
+    def window(self):
+        return self.object().window()
+
+    def childAt(self, x, y):
+        for index in range(self.childCount() - 1, -1, -1):
+            child = self.child(index)
+            if child is not None and child.rect().contains(x, y):
+                return child
+        return None
+
     def parent(self):
         return QAccessible.queryAccessibleInterface(self._parent_object)
 
